@@ -1,0 +1,1297 @@
+[
+  {
+    "id": "0-1",
+    "tier": 0,
+    "name": "HUB Upgrade 1",
+    "costs": [
+      {
+        "name": "Iron Rod",
+        "count": 10
+      }
+    ],
+    "unlocks": [
+      "Equipment Workshop",
+      "Portable Miner"
+    ]
+  },
+  {
+    "id": "0-2",
+    "tier": 0,
+    "name": "HUB Upgrade 2",
+    "costs": [
+      {
+        "name": "Iron Rod",
+        "count": 20
+      },
+      {
+        "name": "Iron Plate",
+        "count": 10
+      }
+    ],
+    "unlocks": [
+      "Smelter",
+      "Power Line",
+      "Copper Ingot",
+      "Wire",
+      "Cable"
+    ]
+  },
+  {
+    "id": "0-3",
+    "tier": 0,
+    "name": "HUB Upgrade 3",
+    "costs": [
+      {
+        "name": "Iron Plate",
+        "count": 20
+      },
+      {
+        "name": "Iron Rod",
+        "count": 20
+      },
+      {
+        "name": "Wire",
+        "count": 20
+      }
+    ],
+    "unlocks": [
+      "Constructor",
+      "Power Pole Mk.1",
+      "Concrete",
+      "Screws",
+      "Reinforced Iron Plate"
+    ]
+  },
+  {
+    "id": "0-4",
+    "tier": 0,
+    "name": "HUB Upgrade 4",
+    "costs": [
+      {
+        "name": "Iron Plate",
+        "count": 75
+      },
+      {
+        "name": "Cable",
+        "count": 20
+      },
+      {
+        "name": "Concrete",
+        "count": 10
+      }
+    ],
+    "unlocks": [
+      "Conveyor Pole",
+      "Conveyor Belt Mk.1"
+    ]
+  },
+  {
+    "id": "0-5",
+    "tier": 0,
+    "name": "HUB Upgrade 5",
+    "costs": [
+      {
+        "name": "Iron Rod",
+        "count": 75
+      },
+      {
+        "name": "Cable",
+        "count": 50
+      },
+      {
+        "name": "Concrete",
+        "count": 20
+      }
+    ],
+    "unlocks": [
+      "Miner Mk.1",
+      "Storage Container"
+    ]
+  },
+  {
+    "id": "0-6",
+    "tier": 0,
+    "name": "HUB Upgrade 6",
+    "costs": [
+      {
+        "name": "Iron Rod",
+        "count": 100
+      },
+      {
+        "name": "Iron Plate",
+        "count": 100
+      },
+      {
+        "name": "Wire",
+        "count": 100
+      },
+      {
+        "name": "Concrete",
+        "count": 50
+      }
+    ],
+    "unlocks": [
+      "Space Elevator",
+      "Biomass (Wood)",
+      "Biomass (Leaves)",
+      "Biomass Burner"
+    ]
+  },
+  {
+    "id": "1-1",
+    "tier": 1,
+    "name": "Base Building",
+    "costs": [
+      {
+        "name": "Concrete",
+        "count": 200
+      },
+      {
+        "name": "Iron Plate",
+        "count": 100
+      },
+      {
+        "name": "Iron Rod",
+        "count": 100
+      }
+    ],
+    "unlocks": [
+      "Lookout Tower",
+      "Foundation (1 m)",
+      "Foundation (2 m)",
+      "Foundation (4 m)",
+      "Ramp (1 m)",
+      "Ramp (2 m)",
+      "Ramp (4 m)",
+      "Basic Wall (4 m)",
+      "Basic Wall (1 m)"
+    ]
+  },
+  {
+    "id": "1-2",
+    "tier": 1,
+    "name": "Logistics",
+    "costs": [
+      {
+        "name": "Iron Plate",
+        "count": 150
+      },
+      {
+        "name": "Iron Rod",
+        "count": 150
+      },
+      {
+        "name": "Wire",
+        "count": 300
+      }
+    ],
+    "unlocks": [
+      "Conveyor Splitter",
+      "Conveyor Merger",
+      "Conveyor Lift Mk.1"
+    ]
+  },
+  {
+    "id": "1-3",
+    "tier": 1,
+    "name": "Field Research",
+    "costs": [
+      {
+        "name": "Wire",
+        "count": 300
+      },
+      {
+        "name": "Screws",
+        "count": 300
+      },
+      {
+        "name": "Iron Plate",
+        "count": 100
+      }
+    ],
+    "unlocks": [
+      "MAM",
+      "Object Scanner",
+      "Personal Storage Box"
+    ]
+  },
+  {
+    "id": "2-1",
+    "tier": 2,
+    "name": "Part Assembly",
+    "costs": [
+      {
+        "name": "Cable",
+        "count": 200
+      },
+      {
+        "name": "Iron Rod",
+        "count": 200
+      },
+      {
+        "name": "Screws",
+        "count": 500
+      },
+      {
+        "name": "Iron Plate",
+        "count": 300
+      }
+    ],
+    "unlocks": [
+      "Assembler",
+      "Copper Sheet",
+      "Rotor",
+      "Modular Frame",
+      "Smart Plating"
+    ]
+  },
+  {
+    "id": "2-2",
+    "tier": 2,
+    "name": "Obstacle Clearing",
+    "costs": [
+      {
+        "name": "Screws",
+        "count": 500
+      },
+      {
+        "name": "Cable",
+        "count": 100
+      },
+      {
+        "name": "Concrete",
+        "count": 100
+      }
+    ],
+    "unlocks": [
+      "Chainsaw",
+      "Solid Biofuel"
+    ]
+  },
+  {
+    "id": "2-3",
+    "tier": 2,
+    "name": "Jump Pads",
+    "costs": [
+      {
+        "name": "Rotor",
+        "count": 50
+      },
+      {
+        "name": "Iron Plate",
+        "count": 300
+      },
+      {
+        "name": "Cable",
+        "count": 150
+      }
+    ],
+    "unlocks": [
+      "Jump Pad",
+      "U-Jelly Landing Pad"
+    ]
+  },
+  {
+    "id": "2-4",
+    "tier": 2,
+    "name": "Resource Sink Bonus Program",
+    "costs": [
+      {
+        "name": "Concrete",
+        "count": 400
+      },
+      {
+        "name": "Wire",
+        "count": 500
+      },
+      {
+        "name": "Iron Rod",
+        "count": 200
+      },
+      {
+        "name": "Iron Plate",
+        "count": 200
+      }
+    ],
+    "unlocks": [
+      "AWESOME Sink",
+      "AWESOME Shop"
+    ]
+  },
+  {
+    "id": "2-5",
+    "tier": 2,
+    "name": "Logistics Mk.2",
+    "costs": [
+      {
+        "name": "Reinforced Iron Plate",
+        "count": 50
+      },
+      {
+        "name": "Concrete",
+        "count": 200
+      },
+      {
+        "name": "Iron Rod",
+        "count": 300
+      },
+      {
+        "name": "Iron Plate",
+        "count": 300
+      }
+    ],
+    "unlocks": [
+      "Conveyor Belt Mk.2",
+      "Stackable Conveyor Pole",
+      "Conveyor Lift Mk.2"
+    ]
+  },
+  {
+    "id": "3-1",
+    "tier": 3,
+    "name": "Coal Power",
+    "costs": [
+      {
+        "name": "Reinforced Iron Plate",
+        "count": 150
+      },
+      {
+        "name": "Rotor",
+        "count": 50
+      },
+      {
+        "name": "Cable",
+        "count": 500
+      }
+    ],
+    "unlocks": [
+      "Coal-Powered Generator",
+      "Water Extractor",
+      "Pipeline Mk.1",
+      "Pipeline Support",
+      "Pipeline Junction",
+      "Pipeline T-Junction",
+      "Pipeline Pump Mk.1",
+      "Fluid Buffer"
+    ]
+  },
+  {
+    "id": "3-2",
+    "tier": 3,
+    "name": "Vehicular Transport",
+    "costs": [
+      {
+        "name": "Modular Frame",
+        "count": 25
+      },
+      {
+        "name": "Rotor",
+        "count": 100
+      },
+      {
+        "name": "Cable",
+        "count": 200
+      },
+      {
+        "name": "Iron Plate",
+        "count": 400
+      }
+    ],
+    "unlocks": [
+      "Tractor",
+      "Truck Station",
+      "Tractor Vehicle Path",
+      "Universal Vehicle Path"
+    ]
+  },
+  {
+    "id": "3-3",
+    "tier": 3,
+    "name": "Basic Steel Production",
+    "costs": [
+      {
+        "name": "Modular Frame",
+        "count": 50
+      },
+      {
+        "name": "Rotor",
+        "count": 150
+      },
+      {
+        "name": "Concrete",
+        "count": 500
+      },
+      {
+        "name": "Wire",
+        "count": 1000
+      }
+    ],
+    "unlocks": [
+      "Foundry",
+      "Steel Ingot",
+      "Steel Beam",
+      "Steel Pipe",
+      "Versatile Framework"
+    ]
+  },
+  {
+    "id": "3-4",
+    "tier": 3,
+    "name": "Enhanced Asset Security",
+    "costs": [
+      {
+        "name": "Reinforced Iron Plate",
+        "count": 100
+      },
+      {
+        "name": "Iron Rod",
+        "count": 600
+      },
+      {
+        "name": "Wire",
+        "count": 1500
+      }
+    ],
+    "unlocks": [
+      "Xeno-Basher"
+    ]
+  },
+  {
+    "id": "4-1",
+    "tier": 4,
+    "name": "FICSIT Blueprints",
+    "costs": [
+      {
+        "name": "Modular Frame",
+        "count": 100
+      },
+      {
+        "name": "Steel Beam",
+        "count": 200
+      },
+      {
+        "name": "Cable",
+        "count": 500
+      },
+      {
+        "name": "Concrete",
+        "count": 1000
+      }
+    ],
+    "unlocks": [
+      "Blueprint Designer Mk.1"
+    ]
+  },
+  {
+    "id": "4-2",
+    "tier": 4,
+    "name": "Logistics Mk.3",
+    "costs": [
+      {
+        "name": "Steel Beam",
+        "count": 200
+      },
+      {
+        "name": "Steel Pipe",
+        "count": 200
+      },
+      {
+        "name": "Reinforced Iron Plate",
+        "count": 400
+      }
+    ],
+    "unlocks": [
+      "Industrial Storage Container",
+      "Conveyor Belt Mk.3",
+      "Conveyor Lift Mk.3",
+      "Stackable Pipeline Support"
+    ]
+  },
+  {
+    "id": "4-3",
+    "tier": 4,
+    "name": "Advanced Steel Production",
+    "costs": [
+      {
+        "name": "Steel Pipe",
+        "count": 100
+      },
+      {
+        "name": "Modular Frame",
+        "count": 100
+      },
+      {
+        "name": "Rotor",
+        "count": 200
+      },
+      {
+        "name": "Concrete",
+        "count": 500
+      }
+    ],
+    "unlocks": [
+      "Miner Mk.2",
+      "Encased Industrial Beam",
+      "Stator",
+      "Motor",
+      "Automated Wiring"
+    ]
+  },
+  {
+    "id": "4-4",
+    "tier": 4,
+    "name": "Expanded Power Infrastructure",
+    "costs": [
+      {
+        "name": "Encased Industrial Beam",
+        "count": 50
+      },
+      {
+        "name": "Steel Beam",
+        "count": 100
+      },
+      {
+        "name": "Modular Frame",
+        "count": 200
+      },
+      {
+        "name": "Wire",
+        "count": 2000
+      }
+    ],
+    "unlocks": [
+      "Power Storage",
+      "Power Tower",
+      "Power Tower Platform"
+    ]
+  },
+  {
+    "id": "4-5",
+    "tier": 4,
+    "name": "Hypertubes",
+    "costs": [
+      {
+        "name": "Encased Industrial Beam",
+        "count": 50
+      },
+      {
+        "name": "Steel Pipe",
+        "count": 300
+      },
+      {
+        "name": "Copper Sheet",
+        "count": 500
+      }
+    ],
+    "unlocks": [
+      "Hypertube Entrance",
+      "Hypertube",
+      "Hypertube Support",
+      "Stackable Hypertube Support",
+      "Hypertube Junction",
+      "Hypertube Branch"
+    ]
+  },
+  {
+    "id": "5-1",
+    "tier": 5,
+    "name": "Jetpack",
+    "costs": [
+      {
+        "name": "Motor",
+        "count": 50
+      },
+      {
+        "name": "Cable",
+        "count": 1000
+      },
+      {
+        "name": "Iron Plate",
+        "count": 1000
+      }
+    ],
+    "unlocks": [
+      "Jetpack"
+    ]
+  },
+  {
+    "id": "5-2",
+    "tier": 5,
+    "name": "Oil Processing",
+    "costs": [
+      {
+        "name": "Motor",
+        "count": 50
+      },
+      {
+        "name": "Encased Industrial Beam",
+        "count": 100
+      },
+      {
+        "name": "Steel Pipe",
+        "count": 500
+      },
+      {
+        "name": "Copper Sheet",
+        "count": 500
+      }
+    ],
+    "unlocks": [
+      "Petroleum Coke",
+      "Circuit Board",
+      "Oil Extractor",
+      "Refinery",
+      "Valve",
+      "Plastic",
+      "Rubber",
+      "Fuel"
+    ]
+  },
+  {
+    "id": "5-3",
+    "tier": 5,
+    "name": "Logistics Mk.4",
+    "costs": [
+      {
+        "name": "Rubber",
+        "count": 200
+      },
+      {
+        "name": "Encased Industrial Beam",
+        "count": 300
+      },
+      {
+        "name": "Modular Frame",
+        "count": 400
+      }
+    ],
+    "unlocks": [
+      "Conveyor Belt Mk.4",
+      "Conveyor Lift Mk.4",
+      "Truck",
+      "Fluid Truck",
+      "Fluid Truck Station",
+      "Truck Vehicle Path"
+    ]
+  },
+  {
+    "id": "5-4",
+    "tier": 5,
+    "name": "Fluid Packaging",
+    "costs": [
+      {
+        "name": "Plastic",
+        "count": 200
+      },
+      {
+        "name": "Steel Beam",
+        "count": 400
+      },
+      {
+        "name": "Copper Sheet",
+        "count": 1000
+      }
+    ],
+    "unlocks": [
+      "Packager",
+      "Empty Canister",
+      "Packaged Water",
+      "Packaged Oil",
+      "Packaged Fuel",
+      "Packaged Heavy Oil Residue",
+      "Packaged Liquid Biofuel",
+      "Liquid Biofuel"
+    ]
+  },
+  {
+    "id": "5-5",
+    "tier": 5,
+    "name": "Petroleum Power",
+    "costs": [
+      {
+        "name": "Motor",
+        "count": 100
+      },
+      {
+        "name": "Encased Industrial Beam",
+        "count": 100
+      },
+      {
+        "name": "Rubber",
+        "count": 200
+      },
+      {
+        "name": "Plastic",
+        "count": 200
+      }
+    ],
+    "unlocks": [
+      "Fuel-Powered Generator",
+      "Industrial Fluid Buffer"
+    ]
+  },
+  {
+    "id": "6-1",
+    "tier": 6,
+    "name": "Industrial Manufacturing",
+    "costs": [
+      {
+        "name": "Motor",
+        "count": 200
+      },
+      {
+        "name": "Modular Frame",
+        "count": 200
+      },
+      {
+        "name": "Plastic",
+        "count": 400
+      },
+      {
+        "name": "Cable",
+        "count": 1000
+      }
+    ],
+    "unlocks": [
+      "Manufacturer",
+      "Computer",
+      "Heavy Modular Frame",
+      "Modular Engine",
+      "Adaptive Control Unit"
+    ]
+  },
+  {
+    "id": "6-2",
+    "tier": 6,
+    "name": "Monorail Train Technology",
+    "costs": [
+      {
+        "name": "Motor",
+        "count": 250
+      },
+      {
+        "name": "Encased Industrial Beam",
+        "count": 500
+      },
+      {
+        "name": "Steel Beam",
+        "count": 1000
+      },
+      {
+        "name": "Steel Pipe",
+        "count": 1000
+      }
+    ],
+    "unlocks": [
+      "Electric Locomotive",
+      "Freight Car",
+      "Railway",
+      "Train Station",
+      "Freight Platform",
+      "Fluid Freight Platform",
+      "Empty Platform",
+      "Empty Platform With Catwalk",
+      "Buffer Stop"
+    ]
+  },
+  {
+    "id": "6-3",
+    "tier": 6,
+    "name": "Railway Signalling",
+    "costs": [
+      {
+        "name": "Computer",
+        "count": 50
+      },
+      {
+        "name": "Steel Pipe",
+        "count": 400
+      },
+      {
+        "name": "Copper Sheet",
+        "count": 1000
+      }
+    ],
+    "unlocks": [
+      "Block Signal",
+      "Path Signal"
+    ]
+  },
+  {
+    "id": "6-4",
+    "tier": 6,
+    "name": "Pipeline Engineering Mk.2",
+    "costs": [
+      {
+        "name": "Heavy Modular Frame",
+        "count": 50
+      },
+      {
+        "name": "Plastic",
+        "count": 1000
+      },
+      {
+        "name": "Rubber",
+        "count": 1000
+      }
+    ],
+    "unlocks": [
+      "Pipeline Mk.2",
+      "Pipeline Pump Mk.2"
+    ]
+  },
+  {
+    "id": "6-5",
+    "tier": 6,
+    "name": "FICSIT Blueprints Mk.2",
+    "costs": [
+      {
+        "name": "Heavy Modular Frame",
+        "count": 100
+      },
+      {
+        "name": "Computer",
+        "count": 100
+      },
+      {
+        "name": "Rubber",
+        "count": 400
+      },
+      {
+        "name": "Concrete",
+        "count": 1500
+      }
+    ],
+    "unlocks": [
+      "Blueprint Designer Mk.2"
+    ]
+  },
+  {
+    "id": "7-1",
+    "tier": 7,
+    "name": "Bauxite Refinement",
+    "costs": [
+      {
+        "name": "Computer",
+        "count": 100
+      },
+      {
+        "name": "Heavy Modular Frame",
+        "count": 100
+      },
+      {
+        "name": "Motor",
+        "count": 250
+      },
+      {
+        "name": "Rubber",
+        "count": 500
+      }
+    ],
+    "unlocks": [
+      "Alumina Solution",
+      "Packaged Alumina Solution",
+      "Aluminum Scrap",
+      "Aluminum Ingot",
+      "Alclad Aluminum Sheet",
+      "Aluminum Casing"
+    ]
+  },
+  {
+    "id": "7-2",
+    "tier": 7,
+    "name": "Hoverpack",
+    "costs": [
+      {
+        "name": "Alclad Aluminum Sheet",
+        "count": 100
+      },
+      {
+        "name": "Heavy Modular Frame",
+        "count": 100
+      },
+      {
+        "name": "Computer",
+        "count": 100
+      },
+      {
+        "name": "Motor",
+        "count": 250
+      }
+    ],
+    "unlocks": [
+      "Hoverpack"
+    ]
+  },
+  {
+    "id": "7-3",
+    "tier": 7,
+    "name": "Logistics Mk.5",
+    "costs": [
+      {
+        "name": "Alclad Aluminum Sheet",
+        "count": 200
+      },
+      {
+        "name": "Encased Industrial Beam",
+        "count": 400
+      },
+      {
+        "name": "Reinforced Iron Plate",
+        "count": 600
+      }
+    ],
+    "unlocks": [
+      "Conveyor Belt Mk.5",
+      "Conveyor Lift Mk.5"
+    ]
+  },
+  {
+    "id": "7-4",
+    "tier": 7,
+    "name": "Hazmat Suit",
+    "costs": [
+      {
+        "name": "Gas Filter",
+        "count": 50
+      },
+      {
+        "name": "Aluminum Casing",
+        "count": 100
+      },
+      {
+        "name": "Quickwire",
+        "count": 500
+      }
+    ],
+    "unlocks": [
+      "Hazmat Suit",
+      "Iodine-Infused Filter"
+    ]
+  },
+  {
+    "id": "7-5",
+    "tier": 7,
+    "name": "Control System Development",
+    "costs": [
+      {
+        "name": "Alclad Aluminum Sheet",
+        "count": 200
+      },
+      {
+        "name": "Aluminum Casing",
+        "count": 400
+      },
+      {
+        "name": "Computer",
+        "count": 200
+      },
+      {
+        "name": "Plastic",
+        "count": 1000
+      }
+    ],
+    "unlocks": [
+      "Sulfuric Acid",
+      "Packaged Sulfuric Acid",
+      "Battery",
+      "Radio Control Unit",
+      "Supercomputer",
+      "Assembly Director System",
+      "Blender"
+    ]
+  },
+  {
+    "id": "8-1",
+    "tier": 8,
+    "name": "Aeronautical Engineering",
+    "costs": [
+      {
+        "name": "Radio Control Unit",
+        "count": 50
+      },
+      {
+        "name": "Alclad Aluminum Sheet",
+        "count": 100
+      },
+      {
+        "name": "Aluminum Casing",
+        "count": 200
+      },
+      {
+        "name": "Motor",
+        "count": 300
+      }
+    ],
+    "unlocks": [
+      "Drone",
+      "Drone Port"
+    ]
+  },
+  {
+    "id": "8-2",
+    "tier": 8,
+    "name": "Nuclear Power",
+    "costs": [
+      {
+        "name": "Supercomputer",
+        "count": 50
+      },
+      {
+        "name": "Heavy Modular Frame",
+        "count": 200
+      },
+      {
+        "name": "Cable",
+        "count": 1000
+      },
+      {
+        "name": "Concrete",
+        "count": 2000
+      }
+    ],
+    "unlocks": [
+      "Encased Uranium Cell",
+      "Electromagnetic Control Rod",
+      "Uranium Fuel Rod",
+      "Nuclear Power Plant",
+      "Magnetic Field Generator"
+    ]
+  },
+  {
+    "id": "8-3",
+    "tier": 8,
+    "name": "Advanced Aluminum Production",
+    "costs": [
+      {
+        "name": "Radio Control Unit",
+        "count": 50
+      },
+      {
+        "name": "Aluminum Casing",
+        "count": 200
+      },
+      {
+        "name": "Alclad Aluminum Sheet",
+        "count": 400
+      },
+      {
+        "name": "Wire",
+        "count": 3000
+      }
+    ],
+    "unlocks": [
+      "Resource Well Pressurizer",
+      "Resource Well Extractor",
+      "Empty Fluid Tank",
+      "Packaged Nitrogen Gas",
+      "Heat Sink",
+      "Cooling System",
+      "Fused Modular Frame"
+    ]
+  },
+  {
+    "id": "8-4",
+    "tier": 8,
+    "name": "Leading-Edge Production",
+    "costs": [
+      {
+        "name": "Fused Modular Frame",
+        "count": 50
+      },
+      {
+        "name": "Supercomputer",
+        "count": 100
+      },
+      {
+        "name": "Steel Pipe",
+        "count": 1000
+      }
+    ],
+    "unlocks": [
+      "Turbo Motor",
+      "Miner Mk.3",
+      "Thermal Propulsion Rocket"
+    ]
+  },
+  {
+    "id": "8-5",
+    "tier": 8,
+    "name": "Particle Enrichment",
+    "costs": [
+      {
+        "name": "Turbo Motor",
+        "count": 50
+      },
+      {
+        "name": "Fused Modular Frame",
+        "count": 100
+      },
+      {
+        "name": "Cooling System",
+        "count": 200
+      },
+      {
+        "name": "Quickwire",
+        "count": 2500
+      }
+    ],
+    "unlocks": [
+      "Nitric Acid",
+      "Packaged Nitric Acid",
+      "Non-Fissile Uranium",
+      "Plutonium Pellet",
+      "Encased Plutonium Cell",
+      "Plutonium Fuel Rod",
+      "Particle Accelerator",
+      "Copper Powder",
+      "Pressure Conversion Cube",
+      "Nuclear Pasta"
+    ]
+  },
+  {
+    "id": "9-1",
+    "tier": 9,
+    "name": "Matter Conversion",
+    "costs": [
+      {
+        "name": "Fused Modular Frame",
+        "count": 100
+      },
+      {
+        "name": "Radio Control Unit",
+        "count": 250
+      },
+      {
+        "name": "Cooling System",
+        "count": 500
+      }
+    ],
+    "unlocks": [
+      "Converter",
+      "Ficsite Ingot (Iron)",
+      "Ficsite Trigon",
+      "Diamonds",
+      "Time Crystal",
+      "Biochemical Sculptor",
+      "Reanimated SAM",
+      "SAM Fluctuator"
+    ]
+  },
+  {
+    "id": "9-2",
+    "tier": 9,
+    "name": "Quantum Encoding",
+    "costs": [
+      {
+        "name": "Time Crystal",
+        "count": 50
+      },
+      {
+        "name": "Ficsite Trigon",
+        "count": 100
+      },
+      {
+        "name": "Turbo Motor",
+        "count": 200
+      },
+      {
+        "name": "Supercomputer",
+        "count": 400
+      }
+    ],
+    "unlocks": [
+      "Quantum Encoder",
+      "Excited Photonic Matter",
+      "Dark Matter Residue",
+      "Dark Matter Crystal",
+      "Superposition Oscillator",
+      "Neural-Quantum Processor",
+      "AI Expansion Server"
+    ]
+  },
+  {
+    "id": "9-3",
+    "tier": 9,
+    "name": "FICSIT Blueprints Mk.3",
+    "costs": [
+      {
+        "name": "Neural-Quantum Processor",
+        "count": 100
+      },
+      {
+        "name": "Time Crystal",
+        "count": 250
+      },
+      {
+        "name": "Ficsite Trigon",
+        "count": 500
+      },
+      {
+        "name": "Fused Modular Frame",
+        "count": 500
+      }
+    ],
+    "unlocks": [
+      "Blueprint Designer Mk.3"
+    ]
+  },
+  {
+    "id": "9-4",
+    "tier": 9,
+    "name": "Spatial Energy Regulation",
+    "costs": [
+      {
+        "name": "Superposition Oscillator",
+        "count": 100
+      },
+      {
+        "name": "Turbo Motor",
+        "count": 250
+      },
+      {
+        "name": "Radio Control Unit",
+        "count": 500
+      },
+      {
+        "name": "SAM Fluctuator",
+        "count": 1000
+      }
+    ],
+    "unlocks": [
+      "Main Portal",
+      "Satellite Portal",
+      "Singularity Cell",
+      "Ballistic Warp Drive"
+    ]
+  },
+  {
+    "id": "9-5",
+    "tier": 9,
+    "name": "Peak Efficiency",
+    "costs": [
+      {
+        "name": "Time Crystal",
+        "count": 250
+      },
+      {
+        "name": "Ficsite Trigon",
+        "count": 250
+      },
+      {
+        "name": "Alclad Aluminum Sheet",
+        "count": 5000
+      },
+      {
+        "name": "Iron Plate",
+        "count": 10000
+      }
+    ],
+    "unlocks": [
+      "Conveyor Belt Mk.6",
+      "Conveyor Lift Mk.6",
+      "Ficsonium",
+      "Ficsonium Fuel Rod"
+    ]
+  }
+]

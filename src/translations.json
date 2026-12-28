@@ -1,0 +1,3477 @@
+{
+ "Grondstof toevoegen": [
+  "Add resource",
+  "Rohstoff hinzufügen",
+  "Añadir recurso"
+ ],
+ "Zoek grondstof": [
+  "Search resources",
+  "Rohstoff suchen",
+  "Buscar recurso"
+ ],
+ "Gereed": [
+  "Done",
+  "Fertig",
+  "Listo"
+ ],
+ "Verwijder": [
+  "Remove",
+  "Entfernen",
+  "Quitar"
+ ],
+ "Kies de grondstoffen die je op de kaart wilt zien.": [
+  "Choose resources to show on the map.",
+  "Wähle die Rohstoffe für die Karte.",
+  "Elige los recursos que quieres ver en el mapa."
+ ],
+ "Projectnaam": [
+  "Project name",
+  "Projektname",
+  "Nombre del proyecto"
+ ],
+ "Wereldkaart": [
+  "World map",
+  "Weltkarte",
+  "Mapa del mundo"
+ ],
+ "Nieuw": [
+  "New",
+  "Neu",
+  "Nuevo"
+ ],
+ "Openen": [
+  "Open",
+  "Öffnen",
+  "Abrir"
+ ],
+ "Exporteren": [
+  "Export",
+  "Exportieren",
+  "Exportar"
+ ],
+ "Fabriek dupliceren": [
+  "Duplicate factory",
+  "Fabrik duplizieren",
+  "Duplicar fábrica"
+ ],
+ "Dupliceren": [
+  "Duplicate",
+  "Duplizieren",
+  "Duplicar"
+ ],
+ "Fabriek verwijderen": [
+  "Delete factory",
+  "Fabrik löschen",
+  "Eliminar fábrica"
+ ],
+ "Voortgang": [
+  "Progress",
+  "Fortschritt",
+  "Progreso"
+ ],
+ "Alleen bekijken · Kies Privé bouwen in je profiel voor een eigen plan.": [
+  "View only · Choose Build privately in your profile to start your own plan.",
+  "Nur ansehen · Wähle im Profil „Privat bauen“ für einen eigenen Plan.",
+  "Solo lectura · Elige Construir en privado en tu perfil para crear tu propio plan."
+ ],
+ "Recepten": [
+  "Recipes",
+  "Rezepte",
+  "Recetas"
+ ],
+ "Zoek product of recept": [
+  "Search products or recipes",
+  "Produkt oder Rezept suchen",
+  "Buscar producto o receta"
+ ],
+ "Machinefilter": [
+  "Machine filter",
+  "Maschinenfilter",
+  "Filtro de máquinas"
+ ],
+ "Alle machines": [
+  "All machines",
+  "Alle Maschinen",
+  "Todas las máquinas"
+ ],
+ "Geen recepten gevonden.": [
+  "No recipes found.",
+  "Keine Rezepte gefunden.",
+  "No se han encontrado recetas."
+ ],
+ "Voorbeeld laden": [
+  "Load example",
+  "Beispiel laden",
+  "Cargar ejemplo"
+ ],
+ "machines": [
+  "machines",
+  "Maschinen",
+  "máquinas"
+ ],
+ "verbindingen": [
+  "connections",
+  "Verbindungen",
+  "conexiones"
+ ],
+ "transportknelpunt": [
+  "transport bottleneck",
+  "Transportengpass",
+  "cuello de botella"
+ ],
+ "Overzicht sluiten": [
+  "Close overview",
+  "Übersicht schließen",
+  "Cerrar resumen"
+ ],
+ "Verbruik": [
+  "Consumption",
+  "Verbrauch",
+  "Consumo"
+ ],
+ "Opwekking": [
+  "Generation",
+  "Erzeugung",
+  "Generación"
+ ],
+ "Saldo": [
+  "Balance",
+  "Bilanz",
+  "Balance"
+ ],
+ "Verbruik bij volle belasting. Opwekking op basis van de aangevoerde brandstof en het water. Netbonussen en opstartvermogen zijn niet meegerekend.": [
+  "Full-load consumption. Generation depends on fuel and water supply. Grid bonuses and startup power are excluded.",
+  "Verbrauch bei Volllast. Erzeugung nach Brennstoff- und Wasserzufuhr. Ohne Netzboni und Anlaufleistung.",
+  "Consumo a plena carga. Generación según combustible y agua disponibles. Sin bonificaciones de red ni energía de arranque."
+ ],
+ "Kolencentrale": [
+  "Coal plant",
+  "Kohlekraftwerk",
+  "Central de carbón"
+ ],
+ "Stroomnet": [
+  "Power grid",
+  "Stromnetz",
+  "Red eléctrica"
+ ],
+ "Alle fabrieken": [
+  "All factories",
+  "Alle Fabriken",
+  "Todas las fábricas"
+ ],
+ "Alleen deze fabriek": [
+  "This factory only",
+  "Nur diese Fabrik",
+  "Solo esta fábrica"
+ ],
+ "Gedeeld net ·": [
+  "Shared grid ·",
+  "Gemeinsames Netz ·",
+  "Red compartida ·"
+ ],
+ "inclusief alle opgeslagen fabrieken en kopieën.": [
+  "including all saved factories and copies.",
+  "inklusive aller gespeicherten Fabriken und Kopien.",
+  "incluidas todas las fábricas guardadas y sus copias."
+ ],
+ "Er is geen extra centrale nodig voor deze selectie.": [
+  "No additional plant needed for this selection.",
+  "Keine weitere Anlage erforderlich.",
+  "No se necesita otra central."
+ ],
+ "Alleen advies · Je fabrieken blijven ongewijzigd.": [
+  "Advice only · Your factories stay unchanged.",
+  "Nur Empfehlung · Deine Fabriken bleiben unverändert.",
+  "Solo sugerencias · Tus fábricas no cambiarán."
+ ],
+ "Elk voorstel dekt op zichzelf het hele tekort.": [
+  "Each suggestion covers the entire shortfall.",
+  "Jeder Vorschlag deckt das gesamte Defizit.",
+  "Cada propuesta cubre todo el déficit."
+ ],
+ "MW netto": [
+  "MW net",
+  "MW netto",
+  "MW netos"
+ ],
+ "% klok per machine": [
+  "% clock per machine",
+  "% Takt pro Maschine",
+  "% de frecuencia por máquina"
+ ],
+ "totaal": [
+  "total",
+  "gesamt",
+  "total"
+ ],
+ "Reserve na aanpassing": [
+  "Remaining reserve",
+  "Verbleibende Reserve",
+  "Reserva restante"
+ ],
+ "Gebruik de bestaande bronkwaliteit en zet het aantal generatoren vast. Extra pompen zijn niet meegerekend.": [
+  "Keep the current node purity and fix the generator count. Extra pumps excluded.",
+  "Vorhandene Reinheit nutzen und Generatorzahl festlegen. Ohne zusätzliche Pumpen.",
+  "Mantén la pureza actual y fija la cantidad de generadores. Sin bombas adicionales."
+ ],
+ "Miner voor kolen": [
+  "Coal miner",
+  "Kohleförderer",
+  "Minero de carbón"
+ ],
+ "Kolenbron": [
+  "Coal node",
+  "Kohlevorkommen",
+  "Nodo de carbón"
+ ],
+ "Zuiverheid kolenbron": [
+  "Coal node purity",
+  "Reinheit des Kohlevorkommens",
+  "Pureza del carbón"
+ ],
+ "Onzuiver": [
+  "Impure",
+  "Unrein",
+  "Impuro"
+ ],
+ "Normaal": [
+  "Normal",
+  "Normal",
+  "Normal"
+ ],
+ "Puur": [
+  "Pure",
+  "Rein",
+  "Puro"
+ ],
+ "Netto": [
+  "Net",
+  "Netto",
+  "Neto"
+ ],
+ "MW reserve": [
+  "MW reserve",
+  "MW Reserve",
+  "MW de reserva"
+ ],
+ "Zonder extra pompen. Voor het opstarten is tijdelijk externe stroom nodig.": [
+  "No extra pumps. Startup requires temporary external power.",
+  "Ohne weitere Pumpen. Zum Start ist kurzzeitig externe Energie nötig.",
+  "Sin bombas adicionales. Se requiere energía externa para arrancar."
+ ],
+ "Vereist Coal Power en de gekozen miner.": [
+  "Requires Coal Power and the selected miner.",
+  "Erfordert Coal Power und den gewählten Miner.",
+  "Requiere Coal Power y el minero seleccionado."
+ ],
+ "Kolencentrale aanmaken": [
+  "Create coal plant",
+  "Kohlekraftwerk erstellen",
+  "Crear central de carbón"
+ ],
+ "Het tekort is te groot voor één groep van 9.999 generatoren.": [
+  "The shortfall exceeds one group of 9,999 generators.",
+  "Das Defizit übersteigt eine Gruppe von 9.999 Generatoren.",
+  "El déficit supera un grupo de 9999 generadores."
+ ],
+ "Andere generatoren bekijken": [
+  "See other generators",
+  "Andere Generatoren ansehen",
+  "Ver otros generadores"
+ ],
+ "Dit totaal geldt alleen als alle fabrieken op hetzelfde stroomnet zitten, inclusief eventuele kopieën.": [
+  "Only valid when all factories and copies share a power grid.",
+  "Nur gültig, wenn alle Fabriken und Kopien am gleichen Netz hängen.",
+  "Solo si todas las fábricas y sus copias comparten la red."
+ ],
+ "Vermogen per machinegroep": [
+  "Power by machine group",
+  "Leistung pro Maschinengruppe",
+  "Potencia por grupo"
+ ],
+ "Bouwlijst": [
+  "Build list",
+  "Bauliste",
+  "Lista de construcción"
+ ],
+ "% klok": [
+  "% clock",
+  "% Takt",
+  "% frecuencia"
+ ],
+ "Doorvoer en capaciteit per verbinding. Klik om het type te wijzigen.": [
+  "Throughput and capacity per connection. Click to change type.",
+  "Durchsatz und Kapazität pro Verbindung. Klicken zum Ändern.",
+  "Caudal y capacidad por conexión. Haz clic para cambiar el tipo."
+ ],
+ "Nog geen verbindingen.": [
+  "No connections yet.",
+  "Noch keine Verbindungen.",
+  "Aún no hay conexiones."
+ ],
+ "Geen tekorten op de materiaalingangen.": [
+  "All inputs are supplied.",
+  "Alle Eingänge versorgt.",
+  "Todas las entradas están abastecidas."
+ ],
+ "tekort": [
+  "shortfall",
+  "Defizit",
+  "déficit"
+ ],
+ "Terugkoppeling gevonden. Voor": [
+  "Feedback loop detected. For",
+  "Kreislauf erkannt. Für",
+  "Se detectó un bucle. Para"
+ ],
+ "kaarten wordt alleen de ingestelde capaciteit getoond.": [
+  "nodes only the set capacity is shown.",
+  "Knoten wird nur die eingestellte Kapazität angezeigt.",
+  "nodos solo se muestra la capacidad configurada."
+ ],
+ "/ min verwerkt": [
+  "/ min processed",
+  "/ min verarbeitet",
+  "/ min procesados"
+ ],
+ "→ IN": [
+  "→ IN",
+  "→ EIN",
+  "→ ENTRADA"
+ ],
+ "UIT →": [
+  "OUT →",
+  "AUS →",
+  "SALIDA →"
+ ],
+ "Nog vrij": [
+  "Available",
+  "Noch frei",
+  "Disponible"
+ ],
+ "Tekort": [
+  "Shortfall",
+  "Defizit",
+  "Déficit"
+ ],
+ "% benut": [
+  "% utilized",
+  "% ausgelastet",
+  "% utilizado"
+ ],
+ "/ min over": [
+  "/ min spare",
+  "/ min übrig",
+  "/ min sobrantes"
+ ],
+ "· Esc annuleert": [
+  "· Esc to cancel",
+  "· Esc zum Abbrechen",
+  "· Esc para cancelar"
+ ],
+ "Machine verbinden": [
+  "Connect machine",
+  "Maschine verbinden",
+  "Conectar máquina"
+ ],
+ "opties": [
+  "options",
+  "Optionen",
+  "opciones"
+ ],
+ "Keuzemenu sluiten": [
+  "Close menu",
+  "Menü schließen",
+  "Cerrar menú"
+ ],
+ "Zoek recept of machine": [
+  "Find recipe or machine",
+  "Rezept oder Maschine suchen",
+  "Buscar receta o máquina"
+ ],
+ "Ook nodig ·": [
+  "Also needed ·",
+  "Auch benötigt ·",
+  "También se necesita ·"
+ ],
+ "Geen passend recept gevonden.": [
+  "No matching recipe found.",
+  "Kein passendes Rezept gefunden.",
+  "No hay recetas compatibles."
+ ],
+ "Sluiten": [
+  "Close",
+  "Schließen",
+  "Cerrar"
+ ],
+ "Doorvoer": [
+  "Throughput",
+  "Durchsatz",
+  "Caudal"
+ ],
+ "Benodigd": [
+  "Required",
+  "Benötigt",
+  "Necesario"
+ ],
+ "Capaciteit": [
+  "Capacity",
+  "Kapazität",
+  "Capacidad"
+ ],
+ "Knelpunt ·": [
+  "Bottleneck ·",
+  "Engpass ·",
+  "Cuello de botella ·"
+ ],
+ "te weinig": [
+  "short",
+  "zu wenig",
+  "de menos"
+ ],
+ "Doorvoer onbekend door terugkoppeling.": [
+  "Unknown throughput due to feedback loop.",
+  "Durchsatz wegen Kreislauf unbekannt.",
+  "Caudal desconocido por bucle."
+ ],
+ "Automatisch": [
+  "Automatic",
+  "Automatisch",
+  "Automático"
+ ],
+ "Parallelle lijnen": [
+  "Parallel lines",
+  "Parallele Leitungen",
+  "Líneas paralelas"
+ ],
+ "Rood geeft een te lage capaciteit aan. Een stip boven het type betekent dat je het zelf hebt gekozen.": [
+  "Red means insufficient capacity. A dot marks a manual choice.",
+  "Rot bedeutet zu wenig Kapazität. Ein Punkt markiert die manuelle Auswahl.",
+  "Rojo indica capacidad insuficiente. Un punto marca una elección manual."
+ ],
+ "Verbinding verwijderen": [
+  "Remove connection",
+  "Verbindung entfernen",
+  "Eliminar conexión"
+ ],
+ "Sleep een lijn naar een andere poort. Bij een bezette poort wisselen de lijnen.": [
+  "Drag a line to another port. Occupied ports swap lines.",
+  "Ziehe eine Linie auf einen anderen Anschluss. Belegte Anschlüsse tauschen die Linien.",
+  "Arrastra una línea a otro puerto. Si está ocupado, las líneas se intercambian."
+ ],
+ "Verdeling": [
+  "Distribution",
+  "Verteilung",
+  "Distribución"
+ ],
+ "Gelijk": [
+  "Equal",
+  "Gleichmäßig",
+  "Uniforme"
+ ],
+ "Handmatig": [
+  "Manual",
+  "Manuell",
+  "Manual"
+ ],
+ "Naar vraag": [
+  "By demand",
+  "Nach Bedarf",
+  "Según demanda"
+ ],
+ "· doel": [
+  "· target",
+  "· Ziel",
+  "· objetivo"
+ ],
+ "Gelijk verdelen": [
+  "Split equally",
+  "Gleich verteilen",
+  "Repartir por igual"
+ ],
+ "De laatste andere uitgang vult aan tot 100%. Als je een tak toevoegt of verwijdert, wordt de verdeling weer gelijk.": [
+  "The last output fills the remainder. Adding or removing branches resets the split.",
+  "Der letzte Ausgang erhält den Rest. Bei Änderungen der Zweige wird wieder gleich verteilt.",
+  "La última salida recibe el resto. Al cambiar las ramas se restablece el reparto uniforme."
+ ],
+ "aangesloten ·": [
+  "connected ·",
+  "verbunden ·",
+  "conectadas ·"
+ ],
+ "% per uitgang": [
+  "% per output",
+  "% pro Ausgang",
+  "% por salida"
+ ],
+ "Onbekend": [
+  "Unknown",
+  "Unbekannt",
+  "Desconocido"
+ ],
+ "Vrij": [
+  "Free",
+  "Frei",
+  "Libre"
+ ],
+ "Handmatige doelen blijven vast. De tabel toont de werkelijke doorvoer na beperkingen.": [
+  "Manual targets stay fixed. Actual throughput includes limits.",
+  "Manuelle Ziele bleiben fest. Der Durchsatz berücksichtigt Grenzen.",
+  "Los objetivos manuales se mantienen. El caudal incluye los límites."
+ ],
+ "Alleen aangesloten uitgangen tellen mee. Wat een tak niet kan verwerken, gaat waar mogelijk naar de andere takken.": [
+  "Only connected outputs count. Excess is redistributed when possible.",
+  "Nur verbundene Ausgänge zählen. Überschüsse werden nach Möglichkeit verteilt.",
+  "Solo cuentan las salidas conectadas. Se redistribuye el excedente si es posible."
+ ],
+ "Alle takken vervoeren": [
+  "All branches carry",
+  "Alle Zweige transportieren",
+  "Todas las ramas transportan"
+ ],
+ ". Een Smart Splitter sorteert verschillende producten op één band. Gemengde banden worden nog niet ondersteund.": [
+  ". A Smart Splitter sorts products on one belt. Mixed belts are not yet supported.",
+  ". Ein Smart Splitter sortiert Produkte auf einem Band. Gemischte Bänder werden noch nicht unterstützt.",
+  ". Un Smart Splitter separa productos en una cinta. Aún no se admiten cintas mixtas."
+ ],
+ "Verwijder een zijtak om ongebruikte tussenstukken automatisch op te ruimen.": [
+  "Remove a branch to clean up unused junctions.",
+  "Entferne einen Zweig, um ungenutzte Knoten zu entfernen.",
+  "Elimina una rama para retirar las uniones sin usar."
+ ],
+ "Aantal automatisch": [
+  "Automatic count",
+  "Automatische Anzahl",
+  "Cantidad automática"
+ ],
+ "Machines": [
+  "Machines",
+  "Maschinen",
+  "Máquinas"
+ ],
+ "Volgt de aanvoer bij de eigen klok. Vul een aantal in om het vast te zetten.": [
+  "Matches supply at the current clock. Enter a count to lock it.",
+  "Folgt der Zufuhr bei aktuellem Takt. Anzahl zum Fixieren eingeben.",
+  "Se adapta al suministro y frecuencia actuales. Introduce una cantidad para fijarla."
+ ],
+ "Benutting": [
+  "Utilization",
+  "Auslastung",
+  "Utilización"
+ ],
+ "% · vermogen bij volle belasting": [
+  "% · full-load power",
+  "% · Leistung bei Volllast",
+  "% · potencia a plena carga"
+ ],
+ "Minerniveau": [
+  "Miner level",
+  "Miner-Stufe",
+  "Nivel del minero"
+ ],
+ "Zuiverheid": [
+  "Purity",
+  "Reinheit",
+  "Pureza"
+ ],
+ "Vereist Power Slugs · Overclock Production": [
+  "Requires Power Slugs · Overclock Production",
+  "Erfordert Power Slugs · Overclock Production",
+  "Requiere Power Slugs · Overclock Production"
+ ],
+ "Kloksnelheid %": [
+  "Clock speed %",
+  "Taktrate %",
+  "Frecuencia %"
+ ],
+ "Klokregelaar": [
+  "Clock control",
+  "Taktregler",
+  "Control de frecuencia"
+ ],
+ "Per machine · Klik voor de maximale klok.": [
+  "Per machine · Click for maximum clock.",
+  "Pro Maschine · Für maximalen Takt klicken.",
+  "Por máquina · Pulsa para usar la frecuencia máxima."
+ ],
+ "Stel de klok op de centrale drukregelaar in. Het verbruik daarvan staat apart.": [
+  "Set the clock on the central pressurizer. Its consumption is separate.",
+  "Takt am zentralen Druckerzeuger einstellen. Verbrauch separat.",
+  "Ajusta la frecuencia en el presurizador central. Su consumo se muestra por separado."
+ ],
+ "Vereist Alien Technology · Production Amplifier": [
+  "Requires Alien Technology · Production Amplifier",
+  "Erfordert Alien Technology · Production Amplifier",
+  "Requiere Alien Technology · Production Amplifier"
+ ],
+ "Per machine ·": [
+  "Per machine ·",
+  "Pro Maschine ·",
+  "Por máquina ·"
+ ],
+ "% productie": [
+  "% production",
+  "% Produktion",
+  "% producción"
+ ],
+ "Deze machine ondersteunt geen Somersloops.": [
+  "This machine does not support Somersloops.",
+  "Diese Maschine unterstützt keine Somersloops.",
+  "Esta máquina no admite Somersloops."
+ ],
+ "Fasedoel over één minuut.": [
+  "Phase target in one minute.",
+  "Phasenziel in einer Minute.",
+  "Objetivo de fase en un minuto."
+ ],
+ "Alleen basisvermogen, zonder netbonus.": [
+  "Base power only, excluding grid bonuses.",
+  "Nur Grundleistung ohne Netzbonus.",
+  "Solo potencia base, sin bonificación."
+ ],
+ "Op volle belasting vraagt deze groep": [
+  "At full load this group needs",
+  "Bei Volllast benötigt diese Gruppe",
+  "A plena carga este grupo necesita"
+ ],
+ "kolen/min en": [
+  "coal/min and",
+  "Kohle/min und",
+  "carbón/min y"
+ ],
+ "m³ water/min.": [
+  "m³ water/min.",
+  "m³ Wasser/min.",
+  "m³ de agua/min."
+ ],
+ "Kolenstroom ↗": [
+  "Coal power ↗",
+  "Kohlestrom ↗",
+  "Energía de carbón ↗"
+ ],
+ "Kopieer": [
+  "Copy",
+  "Kopieren",
+  "Copiar"
+ ],
+ "Verwijder machine": [
+  "Remove machine",
+  "Maschine entfernen",
+  "Eliminar máquina"
+ ],
+ "Uitlijnen": [
+  "Align",
+  "Ausrichten",
+  "Alinear"
+ ],
+ "Herstellen": [
+  "Restore",
+  "Wiederherstellen",
+  "Restaurar"
+ ],
+ "Automatisch in beeld": [
+  "Auto fit",
+  "Automatisch einpassen",
+  "Ajuste automático"
+ ],
+ "Sleep een lijn naar lege ruimte voor recepten": [
+  "Drag a line into empty space to see recipes",
+  "Für Rezepte eine Linie ins Leere ziehen",
+  "Arrastra una línea al espacio vacío para ver recetas"
+ ],
+ "Plan, bouw en beheer je wereld": [
+  "Plan, build and manage your world",
+  "Plane, baue und verwalte deine Welt",
+  "Planifica, construye y gestiona tu mundo"
+ ],
+ "Live voertuigen": [
+  "Live vehicles",
+  "Fahrzeuge live",
+  "Vehículos en directo"
+ ],
+ "Treinen": [
+  "Trains",
+  "Züge",
+  "Trenes"
+ ],
+ "Vrachtwagens": [
+  "Trucks",
+  "Lkw",
+  "Camiones"
+ ],
+ "Spelers": [
+  "Players",
+  "Spieler",
+  "Jugadores"
+ ],
+ "Opslag": [
+  "Storage",
+  "Lager",
+  "Almacenamiento"
+ ],
+ "Laatst bekende positie ·": [
+  "Last known position ·",
+  "Letzte bekannte Position ·",
+  "Última posición conocida ·"
+ ],
+ "Gebouwen ·": [
+  "Buildings ·",
+  "Gebäude ·",
+  "Edificios ·"
+ ],
+ "Gebouwgegevens ontbreken": [
+  "Building data unavailable",
+  "Gebäudedaten fehlen",
+  "Sin datos de edificios"
+ ],
+ "Geen gegevens voor": [
+  "No data for",
+  "Keine Daten für",
+  "Sin datos de"
+ ],
+ "Voertuig opzoeken": [
+  "Find vehicle",
+  "Fahrzeug suchen",
+  "Buscar vehículo"
+ ],
+ "Voertuig opzoeken…": [
+  "Find vehicle…",
+  "Fahrzeug suchen…",
+  "Buscar vehículo…"
+ ],
+ "Centreren": [
+  "Center",
+  "Zentrieren",
+  "Centrar"
+ ],
+ "Voertuig centreren": [
+  "Center vehicle",
+  "Fahrzeug zentrieren",
+  "Centrar vehículo"
+ ],
+ "Voertuig sluiten": [
+  "Close vehicle",
+  "Fahrzeug schließen",
+  "Cerrar vehículo"
+ ],
+ "Volgende halte": [
+  "Next stop",
+  "Nächster Halt",
+  "Próxima parada"
+ ],
+ "Leeg": [
+  "Empty",
+  "Leer",
+  "Vacío"
+ ],
+ "Gebouw centreren": [
+  "Center building",
+  "Gebäude zentrieren",
+  "Centrar edificio"
+ ],
+ "Gebouw sluiten": [
+  "Close building",
+  "Gebäude schließen",
+  "Cerrar edificio"
+ ],
+ "Gebouwen op deze plek": [
+  "Buildings here",
+  "Gebäude hier",
+  "Edificios aquí"
+ ],
+ "Inhoud onbekend": [
+  "Contents unknown",
+  "Inhalt unbekannt",
+  "Contenido desconocido"
+ ],
+ "Verbinding voor": [
+  "Connection for",
+  "Verbindung für",
+  "Conexión para"
+ ],
+ "Serverstandaard": [
+  "Server default",
+  "Serverstandard",
+  "Predeterminado del servidor"
+ ],
+ "Eigen IP-adres en poort": [
+  "Custom IP and port",
+  "Eigene IP und Port",
+  "IP y puerto propios"
+ ],
+ "IP-adres game-pc": [
+  "Gaming PC IP",
+  "IP des Spiel-PCs",
+  "IP del PC de juego"
+ ],
+ "Poort": [
+  "Port",
+  "Port",
+  "Puerto"
+ ],
+ "Gebruik een privé-IPv4-adres of een VPN-adres uit 100.64.0.0/10 en een poort van 1 t/m 65535.": [
+  "Use a private IPv4 address or VPN address in 100.64.0.0/10 and a port from 1 to 65535.",
+  "Private IPv4- oder VPN-Adresse aus 100.64.0.0/10 und Port 1 bis 65535 verwenden.",
+  "Usa una IPv4 privada o VPN en 100.64.0.0/10 y un puerto de 1 a 65535."
+ ],
+ "Laad je wereld en typ": [
+  "Load your world and type",
+  "Lade deine Welt und gib",
+  "Carga tu mundo y escribe"
+ ],
+ "in de spelchat. De test loopt vanaf de PioneerGrid-server en wijzigt je save niet.": [
+  "in game chat. The PioneerGrid server runs the test without changing your save.",
+  "im Spielchat ein. Der PioneerGrid-Server testet die Verbindung ohne Änderungen am Spielstand.",
+  "en el chat. El servidor de PioneerGrid comprueba la conexión sin modificar la partida."
+ ],
+ "FRM opslaan": [
+  "Save FRM",
+  "FRM speichern",
+  "Guardar FRM"
+ ],
+ "Verbonden met spelsessie “": [
+  "Connected to session “",
+  "Verbunden mit Sitzung „",
+  "Conectado a la sesión «"
+ ],
+ "Nog niet opgeslagen. Wijzigen van de FRM-bron stopt de ritregistratie en ontkoppelt treinen en vrachtwagens bij deze save.": [
+  "Unsaved. Changing the FRM source stops trip tracking and unlinks trains and trucks.",
+  "Ungespeichert. Wechsel der FRM-Quelle stoppt die Aufzeichnung und trennt Züge und Lkw.",
+  "Sin guardar. Cambiar la fuente FRM detiene el registro y desvincula trenes y camiones."
+ ],
+ "HUB-mijlpalen": [
+  "HUB milestones",
+  "HUB-Meilensteine",
+  "Hitos del HUB"
+ ],
+ "Mijlpalen sluiten": [
+  "Close milestones",
+  "Meilensteine schließen",
+  "Cerrar hitos"
+ ],
+ "Tiers": [
+  "Tiers",
+  "Stufen",
+  "Niveles"
+ ],
+ "Tier": [
+  "Tier",
+  "Stufe",
+  "Nivel"
+ ],
+ "Deze mijlpaal is afgerond.": [
+  "Milestone completed.",
+  "Meilenstein abgeschlossen.",
+  "Hito completado."
+ ],
+ "Deze mijlpaal is nog vergrendeld.": [
+  "This milestone is locked.",
+  "Dieser Meilenstein ist gesperrt.",
+  "Este hito está bloqueado."
+ ],
+ "Alle materialen zijn ingeleverd.": [
+  "All materials delivered.",
+  "Alle Materialien abgegeben.",
+  "Todos los materiales entregados."
+ ],
+ "Inventaris": [
+  "Inventory",
+  "Inventar",
+  "Inventario"
+ ],
+ "Alleen opslag": [
+  "Storage only",
+  "Nur Lager",
+  "Solo almacén"
+ ],
+ "Materiaal": [
+  "Material",
+  "Material",
+  "Material"
+ ],
+ "Totaal": [
+  "Total",
+  "Gesamt",
+  "Total"
+ ],
+ "Nog inleveren": [
+  "To deliver",
+  "Abzugeben",
+  "Por entregar"
+ ],
+ "Te maken": [
+  "To produce",
+  "Herzustellen",
+  "Por producir"
+ ],
+ "Netto/min": [
+  "Net/min",
+  "Netto/min",
+  "Neto/min"
+ ],
+ "Wachttijd": [
+  "Wait time",
+  "Wartezeit",
+  "Espera"
+ ],
+ "Geen materiaalkosten gemeld.": [
+  "No material costs reported.",
+  "Keine Materialkosten gemeldet.",
+  "Sin costes de materiales."
+ ],
+ "De schatting gaat uit van gelijktijdige productie na aftrek van machineverbruik. Alle getelde voorraad is beschikbaar voor deze mijlpaal. Transport en handwerk zijn niet meegerekend.": [
+  "Assumes simultaneous production minus machine consumption and all stock available for this milestone. Excludes transport and manual crafting.",
+  "Parallele Produktion abzüglich Maschinenverbrauch. Alle Bestände sind verfügbar. Ohne Transport und Handarbeit.",
+  "Supone producción simultánea menos consumo de máquinas y todas las existencias disponibles. Sin transporte ni fabricación manual."
+ ],
+ "Gegevens ontbreken. Kies eventueel ‘Alleen opslag’ om zonder inventaris te rekenen.": [
+  "Missing data. Choose Storage only to exclude inventory.",
+  "Daten fehlen. „Nur Lager“ schließt das Inventar aus.",
+  "Faltan datos. Usa Solo almacén para excluir el inventario."
+ ],
+ "Geen mijlpalen ontvangen.": [
+  "No milestones received.",
+  "Keine Meilensteine empfangen.",
+  "No se han recibido hitos."
+ ],
+ "Spelvoortgang koppelen": [
+  "Link game progress",
+  "Spielfortschritt verknüpfen",
+  "Vincular progreso"
+ ],
+ "Alleen vrijgaven worden overgenomen. Je fabrieken, kaart en originele save blijven intact.": [
+  "Only unlocks are imported. Factories, map and save stay intact.",
+  "Nur Freischaltungen werden importiert. Fabriken, Karte und Spielstand bleiben erhalten.",
+  "Solo se importan desbloqueos. Fábricas, mapa y partida se conservan."
+ ],
+ "Satisfactory-save": [
+  "Satisfactory save",
+  "Satisfactory-Spielstand",
+  "Partida de Satisfactory"
+ ],
+ ".sav inladen": [
+  "Load .sav",
+  ".sav laden",
+  "Cargar .sav"
+ ],
+ "Autosaves volgen": [
+  "Track autosaves",
+  "Autosaves verfolgen",
+  "Seguir autoguardados"
+ ],
+ "Live via FRM": [
+  "Live via FRM",
+  "Live über FRM",
+  "En directo por FRM"
+ ],
+ "Installeer of activeer": [
+  "Install or enable",
+  "Installiere oder aktiviere",
+  "Instala o activa"
+ ],
+ "in je actieve modprofiel.": [
+  "in your active mod profile.",
+  "im aktiven Mod-Profil.",
+  "en tu perfil de mods activo."
+ ],
+ "Start Satisfactory met mods en laad de wereld die je wilt koppelen.": [
+  "Launch Satisfactory with mods and load the world to link.",
+  "Starte Satisfactory mit Mods und lade die gewünschte Welt.",
+  "Inicia Satisfactory con mods y carga el mundo que quieras vincular."
+ ],
+ "Typ": [
+  "Type",
+  "Eingabe",
+  "Escribe"
+ ],
+ "in de spelchat. De standaardpoort is": [
+  "in game chat. Default port",
+  "im Spielchat. Standardport",
+  "en el chat. Puerto predeterminado"
+ ],
+ ". Stel het adres van je game-pc per wereld in via Mijn profiel → Mijn werelden → FRM.": [
+  ". Set the address under My profile → My worlds → FRM.",
+  ". Adresse unter Mein Profil → Meine Welten → FRM einstellen.",
+  ". Ajusta la dirección en Mi perfil → Mis mundos → FRM."
+ ],
+ "Handleiding van FRM ↗": [
+  "FRM guide ↗",
+  "FRM-Anleitung ↗",
+  "Guía FRM ↗"
+ ],
+ "PioneerGrid controleert de sessie en vrijgaven elke 15 seconden. Bij een andere sessienaam stopt het volgen. Zonder mod kun je een .sav inladen of autosaves volgen.": [
+  "PioneerGrid checks unlocks every 15 seconds and stops if the session name changes. Without mods, load a .sav or track autosaves.",
+  "PioneerGrid prüft alle 15 Sekunden und stoppt bei Sitzungswechsel. Ohne Mods eine .sav laden oder Autosaves verfolgen.",
+  "PioneerGrid comprueba los desbloqueos cada 15 segundos y se detiene si cambia la sesión. Sin mods, carga un .sav o sigue los autoguardados."
+ ],
+ "Voortgang lezen…": [
+  "Reading progress…",
+  "Fortschritt wird gelesen…",
+  "Leyendo progreso…"
+ ],
+ "Bestaande voortgang eenmalig vervangen, ook als vinkjes verdwijnen": [
+  "Replace current progress once, including removed selections",
+  "Fortschritt einmalig ersetzen, auch bei entfernten Markierungen",
+  "Sustituir el progreso una vez, aunque se pierdan selecciones"
+ ],
+ "Vrij plannen gaat uit.": [
+  "Free planning will turn off.",
+  "Freies Planen wird deaktiviert.",
+  "Se desactivará la planificación libre."
+ ],
+ "Zonder mod": [
+  "Without mods",
+  "Ohne Mods",
+  "Sin mods"
+ ],
+ "Kies een .sav of selecteer in Edge of Chrome de map van je speler onder": [
+  "Choose a .sav or use Edge or Chrome to select your player folder under",
+  "Wähle eine .sav oder in Edge oder Chrome den Spielerordner unter",
+  "Elige un .sav o selecciona en Edge o Chrome tu carpeta de jugador en"
+ ],
+ ". De nieuwste autosave bepaalt welke sessie je koppelt. Je browser leest het bestand lokaal.": [
+  ". Latest autosave determines the session. Your browser reads the file locally.",
+  ". Der letzte Autosave bestimmt die Sitzung. Der Browser liest lokal.",
+  ". El último autoguardado determina la sesión. El navegador lee el archivo localmente."
+ ],
+ "Volgen werkt zolang deze wereld openstaat in de editor of op de kaart. Na een herlaadbeurt moet je opnieuw koppelen. Automatische updates voegen alleen vrijgaven toe.": [
+  "Tracking runs while the editor or map is open. Reconnect after reloading. Automatic updates only add unlocks.",
+  "Verfolgung läuft in Editor und Karte. Nach Neuladen erneut verbinden. Updates fügen nur Freischaltungen hinzu.",
+  "El seguimiento funciona con el editor o mapa abierto. Vuelve a conectar al recargar. Solo se añaden desbloqueos."
+ ],
+ "De eigenaar beheert de ritregistratie.": [
+  "The owner manages trip tracking.",
+  "Der Besitzer verwaltet die Fahrten.",
+  "El propietario gestiona los viajes."
+ ],
+ "Meet treinen en vrachtwagens elke 5 s, ook met de browser dicht. Gemiddelde over maximaal 20 volledige rondes.": [
+  "Checks trains and trucks every 5 s even with the browser closed. Average of up to 20 rounds.",
+  "Erfasst Züge und Lkw alle 5 s auch bei geschlossenem Browser. Mittel aus bis zu 20 Runden.",
+  "Mide trenes y camiones cada 5 s incluso con el navegador cerrado. Promedio de hasta 20 vueltas."
+ ],
+ "Doorvoer is een schatting uit afnames van de lading. Laden en lossen tussen twee metingen kan ontbreken.": [
+  "Estimated from cargo decreases. Transfers between samples may be missed.",
+  "Geschätzt aus Ladungsabnahmen. Vorgänge zwischen Messungen können fehlen.",
+  "Estimación por disminuciones de carga. Pueden faltar transferencias entre mediciones."
+ ],
+ "Nog geen geschikte voertuigen voor deze lijn.": [
+  "No suitable vehicles yet.",
+  "Noch keine passenden Fahrzeuge.",
+  "Sin vehículos compatibles."
+ ],
+ "Volgende halte ·": [
+  "Next stop ·",
+  "Nächster Halt ·",
+  "Próxima parada ·"
+ ],
+ "Opgeslagen meting": [
+  "Saved reading",
+  "Gespeicherte Messung",
+  "Medición guardada"
+ ],
+ "Gem.": [
+  "Avg.",
+  "Ø",
+  "Prom."
+ ],
+ "Doorvoer ·": [
+  "Throughput ·",
+  "Durchsatz ·",
+  "Caudal ·"
+ ],
+ "met laadgegevens": [
+  "with cargo data",
+  "mit Ladungsdaten",
+  "con datos de carga"
+ ],
+ "Geen afname gemeten": [
+  "No decrease measured",
+  "Keine Abnahme gemessen",
+  "Sin reducción medida"
+ ],
+ "Laatste rit": [
+  "Last trip",
+  "Letzte Fahrt",
+  "Último viaje"
+ ],
+ "Live dashboard": [
+  "Live dashboard",
+  "Live-Dashboard",
+  "Panel en directo"
+ ],
+ "Tier 6 · demo ▾": [
+  "Tier 6 · demo ▾",
+  "Stufe 6 · Demo ▾",
+  "Nivel 6 · demo ▾"
+ ],
+ "t/m Tier": [
+  "up to Tier",
+  "bis Stufe",
+  "hasta nivel"
+ ],
+ "· planner": [
+  "· planner",
+  "· Planer",
+  "· planificador"
+ ],
+ "Nu vernieuwen": [
+  "Refresh now",
+  "Jetzt aktualisieren",
+  "Actualizar ahora"
+ ],
+ "Dashboard sluiten": [
+  "Close dashboard",
+  "Dashboard schließen",
+  "Cerrar panel"
+ ],
+ "Gesimuleerde productie en trends · Vernieuwt elke 10 seconden · Geen metingen opgeslagen": [
+  "Simulated production and trends · Updates every 10 seconds · No data saved",
+  "Simulierte Produktion und Trends · Alle 10 Sekunden aktualisiert · Keine Speicherung",
+  "Producción y tendencias simuladas · Actualización cada 10 segundos · Sin guardar datos"
+ ],
+ "Ritregistratie · Treinen en vrachtwagens": [
+  "Trip tracking · Trains and trucks",
+  "Fahrtenbuch · Züge und Lkw",
+  "Registro de viajes · Trenes y camiones"
+ ],
+ "· Actief ·": [
+  "· Active ·",
+  "· Aktiv ·",
+  "· Activo ·"
+ ],
+ "Ontbrekende gegevens ·": [
+  "Missing data ·",
+  "Fehlende Daten ·",
+  "Datos ausentes ·"
+ ],
+ "Productie en winning": [
+  "Production and extraction",
+  "Produktion und Abbau",
+  "Producción y extracción"
+ ],
+ "Stroomnetten": [
+  "Power grids",
+  "Stromnetze",
+  "Redes eléctricas"
+ ],
+ "Laatste 10 minuten · MW": [
+  "Last 10 minutes · MW",
+  "Letzte 10 Minuten · MW",
+  "Últimos 10 minutos · MW"
+ ],
+ "Stroommetingen": [
+  "Power readings",
+  "Strommessungen",
+  "Mediciones de energía"
+ ],
+ "Net": [
+  "Grid",
+  "Netz",
+  "Red"
+ ],
+ "Piekvraag": [
+  "Peak demand",
+  "Spitzenbedarf",
+  "Demanda máxima"
+ ],
+ "Accu": [
+  "Battery",
+  "Akku",
+  "Batería"
+ ],
+ "Wereld en transport": [
+  "World and transport",
+  "Welt und Transport",
+  "Mundo y transporte"
+ ],
+ "Ruimtelift": [
+  "Space elevator",
+  "Weltraumlift",
+  "Ascensor espacial"
+ ],
+ "Nog nodig": [
+  "Still needed",
+  "Noch benötigt",
+  "Faltan"
+ ],
+ "Geen gegevens over faseonderdelen.": [
+  "No phase component data.",
+  "Keine Phasendaten.",
+  "Sin datos de piezas de fase."
+ ],
+ "Storingen": [
+  "Faults",
+  "Störungen",
+  "Fallos"
+ ],
+ "Grootste voorraden": [
+  "Largest stocks",
+  "Größte Bestände",
+  "Mayores reservas"
+ ],
+ "Hier verschijnen de acht grootste voorraden in containers.": [
+  "Your eight largest container stocks appear here.",
+  "Hier erscheinen die acht größten Lagerbestände.",
+  "Aquí aparecen las ocho mayores reservas."
+ ],
+ "Stilstaande machines": [
+  "Idle machines",
+  "Stillstehende Maschinen",
+  "Máquinas inactivas"
+ ],
+ "Dashboard doorzoeken": [
+  "Search dashboard",
+  "Dashboard durchsuchen",
+  "Buscar en el panel"
+ ],
+ "Zoeken…": [
+  "Search…",
+  "Suchen…",
+  "Buscar…"
+ ],
+ "Verbruik telt alleen ingrediënten van productiemachines mee. Brandstof en transport vallen erbuiten.": [
+  "Consumption includes machine ingredients only. Excludes fuel and transport.",
+  "Verbrauch umfasst nur Maschinenzutaten. Ohne Brennstoff und Transport.",
+  "Consumo de ingredientes de máquinas. Sin combustible ni transporte."
+ ],
+ "Type": [
+  "Type",
+  "Typ",
+  "Tipo"
+ ],
+ "Actief": [
+  "Active",
+  "Aktiv",
+  "Activo"
+ ],
+ "Gepauzeerd": [
+  "Paused",
+  "Pausiert",
+  "En pausa"
+ ],
+ "Product": [
+  "Product",
+  "Produkt",
+  "Producto"
+ ],
+ "Voorraad": [
+  "Stock",
+  "Bestand",
+  "Existencias"
+ ],
+ "Productie": [
+  "Production",
+  "Produktion",
+  "Producción"
+ ],
+ "Maximum": [
+  "Maximum",
+  "Maximum",
+  "Máximo"
+ ],
+ "Productie ten opzichte van maximum": [
+  "Production vs maximum",
+  "Produktion im Verhältnis zum Maximum",
+  "Producción frente al máximo"
+ ],
+ "Geen gegevens voor deze selectie.": [
+  "No data for this selection.",
+  "Keine Daten für diese Auswahl.",
+  "No hay datos para esta selección."
+ ],
+ "Actieve spelsessie · Nieuwe meting iedere 10 seconden tijdens het bekijken of registreren. Deze metingen wijzigen je plannen niet.": [
+  "Active session · Updates every 10 seconds while viewing or recording. Plans stay unchanged.",
+  "Aktive Sitzung · Aktualisierung alle 10 Sekunden beim Anzeigen oder Aufzeichnen. Pläne bleiben unverändert.",
+  "Sesión activa · Cada 10 segundos al consultar o registrar. Tus planes no cambian."
+ ],
+ "Weergave": [
+  "View",
+  "Ansicht",
+  "Vista"
+ ],
+ "Planner": [
+  "Planner",
+  "Planer",
+  "Planificador"
+ ],
+ "Productiedashboard": [
+  "Production dashboard",
+  "Produktionsübersicht",
+  "Panel de producción"
+ ],
+ "Trendregistratie ingeschakeld": [
+  "Trend tracking enabled",
+  "Trendaufzeichnung aktiv",
+  "Registro de tendencias activo"
+ ],
+ "Mijn profiel": [
+  "My profile",
+  "Mein Profil",
+  "Mi perfil"
+ ],
+ "Uitnodigingen": [
+  "Invitations",
+  "Einladungen",
+  "Invitaciones"
+ ],
+ "Per machine bij 100% kloksnelheid": [
+  "Per machine at 100% clock",
+  "Pro Maschine bei 100 % Takt",
+  "Por máquina al 100 %"
+ ],
+ "Nieuwe wereld": [
+  "New world",
+  "Neue Welt",
+  "Nuevo mundo"
+ ],
+ "Naam van je save": [
+  "Save name",
+  "Name des Spielstands",
+  "Nombre de partida"
+ ],
+ "Wereld maken": [
+  "Create world",
+  "Welt erstellen",
+  "Crear mundo"
+ ],
+ "Lokale fabrieken overnemen": [
+  "Import local factories",
+  "Lokale Fabriken importieren",
+  "Importar fábricas locales"
+ ],
+ "Kopieer de oude fabrieken en voortgang van deze browser naar je profiel. De lokale gegevens blijven op deze pc staan.": [
+  "Copy local factories and progress into your profile. Local data stays on this PC.",
+  "Lokale Fabriken und Fortschritt ins Profil kopieren. Lokale Daten bleiben erhalten.",
+  "Copia fábricas y progreso a tu perfil. Los datos locales se conservan."
+ ],
+ "Als wereld importeren": [
+  "Import as world",
+  "Als Welt importieren",
+  "Importar como mundo"
+ ],
+ "Uitloggen": [
+  "Sign out",
+  "Abmelden",
+  "Cerrar sesión"
+ ],
+ "Opnieuw opslaan": [
+  "Retry save",
+  "Erneut speichern",
+  "Volver a guardar"
+ ],
+ "Bewaar deze eenmalige codes in je wachtwoordmanager. Met je wachtwoord en één code kun je een nieuwe authenticator koppelen. Daarna vervallen alle oude codes.": [
+  "Save these one-time codes in a password manager. Use one with your password to reconnect an authenticator. All old codes then expire.",
+  "Einmalcodes im Passwortmanager sichern. Mit Passwort und Code den Authenticator neu verbinden. Alte Codes verfallen dann.",
+  "Guarda estos códigos de un solo uso en tu gestor de contraseñas. Usa uno y tu contraseña para volver a vincular el autenticador. Los códigos anteriores caducarán."
+ ],
+ "Ik heb de codes opgeslagen": [
+  "I saved the codes",
+  "Codes gespeichert",
+  "He guardado los códigos"
+ ],
+ "Scan de QR-code met je authenticator-app. Vul de zescijferige code in om MFA te activeren.": [
+  "Scan the QR code with your authenticator. Enter the six-digit code to enable MFA.",
+  "QR-Code mit der Authenticator-App scannen. Sechsstelligen Code für MFA eingeben.",
+  "Escanea el QR con el autenticador. Introduce los seis dígitos para activar MFA."
+ ],
+ "MFA QR-code": [
+  "MFA QR code",
+  "MFA-QR-Code",
+  "Código QR de MFA"
+ ],
+ "Handmatig koppelen": [
+  "Link manually",
+  "Manuell verbinden",
+  "Vincular manualmente"
+ ],
+ "Wachtwoord": [
+  "Password",
+  "Passwort",
+  "Contraseña"
+ ],
+ "Gebruik 3–32 letters, cijfers, punten of streepjes voor je naam. In de volgende stap koppel je een authenticator-app.": [
+  "Use 3–32 letters, digits, dots, underscores or hyphens. Link your authenticator next.",
+  "Verwende 3–32 Buchstaben, Zahlen, Punkte oder Striche. Danach Authenticator verknüpfen.",
+  "Usa de 3 a 32 letras, números, puntos o guiones. Después vincula el autenticador."
+ ],
+ "Ander profiel gebruiken": [
+  "Use another profile",
+  "Anderes Profil verwenden",
+  "Usar otro perfil"
+ ],
+ "Editor": [
+  "Editor",
+  "Editor",
+  "Editor"
+ ],
+ "MIJN PROFIEL": [
+  "MY PROFILE",
+  "MEIN PROFIL",
+  "MI PERFIL"
+ ],
+ "Account": [
+  "Account",
+  "Konto",
+  "Cuenta"
+ ],
+ "Gebruikersnaam voor inloggen": [
+  "Login username",
+  "Anmeldename",
+  "Nombre de usuario"
+ ],
+ "Weergavenaam": [
+  "Display name",
+  "Anzeigename",
+  "Nombre visible"
+ ],
+ "Naam opslaan": [
+  "Save name",
+  "Namen speichern",
+  "Guardar nombre"
+ ],
+ "MFA actief": [
+  "MFA enabled",
+  "MFA aktiv",
+  "MFA activa"
+ ],
+ "Wachtwoord en authenticator": [
+  "Password and authenticator",
+  "Passwort und Authenticator",
+  "Contraseña y autenticador"
+ ],
+ "Mijn werelden": [
+  "My worlds",
+  "Meine Welten",
+  "Mis mundos"
+ ],
+ "· Gedeeld door": [
+  "· Shared by",
+  "· Geteilt von",
+  "· Compartido por"
+ ],
+ "Online": [
+  "Online",
+  "Online",
+  "En línea"
+ ],
+ "Klaar": [
+  "Done",
+  "Fertig",
+  "Listo"
+ ],
+ "HUB-MIJLPALEN": [
+  "HUB MILESTONES",
+  "HUB-MEILENSTEINE",
+  "HITOS DEL HUB"
+ ],
+ "BESCHIKBAAR": [
+  "AVAILABLE",
+  "VERFÜGBAR",
+  "DISPONIBLE"
+ ],
+ "recepten en machines": [
+  "recipes and machines",
+  "Rezepte und Maschinen",
+  "recetas y máquinas"
+ ],
+ "Snelle instelling": [
+  "Quick setup",
+  "Schnellauswahl",
+  "Ajuste rápido"
+ ],
+ "Hoogste afgeronde tier": [
+  "Highest completed tier",
+  "Höchste abgeschlossene Stufe",
+  "Nivel más alto completado"
+ ],
+ "Alles tonen · vrij plannen": [
+  "Show all · free planning",
+  "Alles zeigen · frei planen",
+  "Mostrar todo · planificación libre"
+ ],
+ "Geen mijlpalen voltooid": [
+  "No milestones completed",
+  "Keine Meilensteine abgeschlossen",
+  "Sin hitos completados"
+ ],
+ "Eigen selectie": [
+  "Custom selection",
+  "Eigene Auswahl",
+  "Selección personal"
+ ],
+ "Alles t/m Tier": [
+  "All through Tier",
+  "Alles bis Stufe",
+  "Todo hasta el nivel"
+ ],
+ "Vrij plannen staat aan. Vink een mijlpaal of onderzoek aan om de selectie voor deze wereld te gebruiken.": [
+  "Free planning is on. Select a milestone or research to use it in this world.",
+  "Freies Planen aktiv. Meilenstein oder Forschung für diese Welt auswählen.",
+  "Planificación libre activa. Selecciona un hito o investigación para usarlo en este mundo."
+ ],
+ "Selectie hervatten": [
+  "Resume selection",
+  "Auswahl fortsetzen",
+  "Retomar selección"
+ ],
+ "Je keuzes gelden voor alle fabrieken in deze wereld. Wijzigingen worden automatisch opgeslagen.": [
+  "Applies to all factories in this world. Changes are saved automatically.",
+  "Gilt für alle Fabriken dieser Welt. Änderungen werden automatisch gespeichert.",
+  "Se aplica a todas las fábricas del mundo. Los cambios se guardan automáticamente."
+ ],
+ "Vrij plannen": [
+  "Free planning",
+  "Freies Planen",
+  "Planificación libre"
+ ],
+ "Onderzoekstakken": [
+  "Research branches",
+  "Forschungszweige",
+  "Ramas de investigación"
+ ],
+ "Houd hier je vrijgaven bij. De kalender en geschenken in de spelwereld worden niet gesimuleerd.": [
+  "Track unlocks here. Calendar and gifts are not simulated.",
+  "Freischaltungen erfassen. Kalender und Geschenke werden nicht simuliert.",
+  "Registra desbloqueos. No se simulan el calendario ni los regalos."
+ ],
+ "nog niet vrij in": [
+  "not yet unlocked in",
+  "noch gesperrt in",
+  "aún bloqueado en"
+ ],
+ "Alternatieve recepten": [
+  "Alternate recipes",
+  "Alternative Rezepte",
+  "Recetas alternativas"
+ ],
+ "Compacted Coal en Polyester Fabric vind je bij MAM. In vrij plannen zijn alle alternatieven beschikbaar.": [
+  "Find Compacted Coal and Polyester Fabric in MAM. Free planning includes all alternatives.",
+  "Compacted Coal und Polyester Fabric sind im MAM. Freies Planen enthält alle Alternativen.",
+  "Compacted Coal y Polyester Fabric están en el MAM. La planificación libre incluye todas las alternativas."
+ ],
+ "Zoek een alternatief": [
+  "Search alternatives",
+  "Alternative suchen",
+  "Buscar alternativa"
+ ],
+ "Geen resultaten": [
+  "No results",
+  "Keine Ergebnisse",
+  "Sin resultados"
+ ],
+ "Vervoer": [
+  "Transport",
+  "Transport",
+  "Transporte"
+ ],
+ "Automatisch ·": [
+  "Automatic ·",
+  "Automatisch ·",
+  "Automático ·"
+ ],
+ "Trein": [
+  "Train",
+  "Zug",
+  "Tren"
+ ],
+ "Drone": [
+  "Drone",
+  "Drohne",
+  "Dron"
+ ],
+ "Parallelle": [
+  "Parallel",
+  "Parallel",
+  "Paralelas"
+ ],
+ "Aantal": [
+  "Count",
+  "Anzahl",
+  "Cantidad"
+ ],
+ "Wagons per trein voor dit product": [
+  "Wagons per train for this product",
+  "Wagen pro Zug für dieses Produkt",
+  "Vagones por tren para este producto"
+ ],
+ "m hemelsbreed": [
+  "m straight line",
+  "m Luftlinie",
+  "m en línea recta"
+ ],
+ "· opgehaald": [
+  "· retrieved",
+  "· abgerufen",
+  "· recibido"
+ ],
+ "Kaartschatting": [
+  "Map estimate",
+  "Kartenschätzung",
+  "Estimación del mapa"
+ ],
+ "min bij": [
+  "min at",
+  "min bei",
+  "min a"
+ ],
+ "km/u,": [
+  "km/h,",
+  "km/h,",
+  "km/h,"
+ ],
+ "× de afstand en": [
+  "× distance and",
+  "× Entfernung und",
+  "× distancia y"
+ ],
+ "s voor beide stops.": [
+  "s for both stops.",
+  "s für beide Halte.",
+  "s para ambas paradas."
+ ],
+ "Plaats beide fabrieken op verschillende plekken op de wereldkaart voor een schatting.": [
+  "Place both factories at different map locations for an estimate.",
+  "Beide Fabriken für die Schätzung an verschiedenen Orten platzieren.",
+  "Coloca las fábricas en lugares distintos para estimar la duración."
+ ],
+ "op kaart": [
+  "on map",
+  "auf Karte",
+  "en el mapa"
+ ],
+ "Gekoppeld · wacht op eerste volledige rit": [
+  "Linked · waiting for first full trip",
+  "Verbunden · erste Rundfahrt abwarten",
+  "Vinculado · esperando el primer viaje completo"
+ ],
+ "Voertuig loskoppelen": [
+  "Unlink vehicle",
+  "Fahrzeug trennen",
+  "Desvincular vehículo"
+ ],
+ "Ritten meten via FRM": [
+  "Track trips via FRM",
+  "Fahrten mit FRM erfassen",
+  "Medir viajes por FRM"
+ ],
+ "Automatisch via kaart": [
+  "Automatic via map",
+  "Automatisch per Karte",
+  "Automático por mapa"
+ ],
+ "Retourtijd in minuten · handmatig": [
+  "Round trip in minutes · manual",
+  "Umlaufzeit in Minuten · manuell",
+  "Ida y vuelta en minutos · manual"
+ ],
+ "Inclusief laden en lossen": [
+  "Including loading and unloading",
+  "Einschließlich Be- und Entladen",
+  "Incluye carga y descarga"
+ ],
+ "Per volle rit ·": [
+  "Per full trip ·",
+  "Pro voller Fahrt ·",
+  "Por viaje completo ·"
+ ],
+ "Stationlimiet in": [
+  "Station limit in",
+  "Stationslimit in",
+  "Límite de estación en"
+ ],
+ "Optioneel": [
+  "Optional",
+  "Optional",
+  "Opcional"
+ ],
+ "Gebruik de laagste doorvoer van beide stations, inclusief stilstand. Zonder limiet telt alleen het voertuig.": [
+  "Use the slower station including downtime. Without a limit only the vehicle counts.",
+  "Langsamste Station inklusive Stillstand verwenden. Ohne Limit zählt nur das Fahrzeug.",
+  "Usa la estación más lenta incluyendo paradas. Sin límite solo cuenta el vehículo."
+ ],
+ "Te vervoeren": [
+  "To transport",
+  "Zu transportieren",
+  "Por transportar"
+ ],
+ "Vul de retourtijd in.": [
+  "Enter round trip time.",
+  "Umlaufzeit eingeben.",
+  "Introduce el tiempo de ida y vuelta."
+ ],
+ "Verhoog de stationlimiet.": [
+  "Raise station limit.",
+  "Stationslimit erhöhen.",
+  "Aumenta el límite de estación."
+ ],
+ "Minimaal": [
+  "At least",
+  "Mindestens",
+  "Al menos"
+ ],
+ "nodig.": [
+  "required.",
+  "erforderlich.",
+  "necesarios."
+ ],
+ "Nog niet vrijgespeeld in deze save.": [
+  "Still locked in this save.",
+  "In diesem Spielstand noch gesperrt.",
+  "Aún bloqueado en esta partida."
+ ],
+ "Van": [
+  "From",
+  "Von",
+  "De"
+ ],
+ "Accepteren": [
+  "Accept",
+  "Annehmen",
+  "Aceptar"
+ ],
+ "Weigeren": [
+  "Decline",
+  "Ablehnen",
+  "Rechazar"
+ ],
+ "leden": [
+  "members",
+  "Mitglieder",
+  "miembros"
+ ],
+ "Nieuwe fabrieken in deze wereld zijn gedeeld. Privé bouwen maakt een afzonderlijke wereld met een kopie van de huidige voortgang.": [
+  "New factories here are shared. Build privately creates a separate world with a copy of current progress.",
+  "Neue Fabriken sind geteilt. Privat bauen erstellt eine eigene Welt mit kopiertem Fortschritt.",
+  "Las fábricas nuevas se comparten. Construir en privado crea un mundo aparte con una copia del progreso."
+ ],
+ "Privé bouwen": [
+  "Build privately",
+  "Privat bauen",
+  "Construir en privado"
+ ],
+ "Kijkers zien de plannen, kaart en live FRM-gegevens inclusief inventarissen. Spelers mogen samen bouwen en routes aanpassen. Beheerders beheren ook de voortgang, fabrieken en spelers. Alleen de eigenaar kan beheerders aanwijzen en FRM instellen.": [
+  "Viewers see plans, map and live data including inventories. Players can build and edit routes. Admins also manage progress, factories and players. Only owners assign admins and configure FRM.",
+  "Zuschauer sehen Pläne, Karte und Live-Daten mit Inventaren. Spieler bauen und bearbeiten Routen. Admins verwalten auch Fortschritt, Fabriken und Spieler. Nur Besitzer ernennen Admins und konfigurieren FRM.",
+  "Los espectadores ven planos, mapa y datos en directo con inventarios. Los jugadores construyen y editan rutas. Los administradores gestionan progreso, fábricas y jugadores. Solo el propietario nombra administradores y configura FRM."
+ ],
+ "Gebruikersnaam speler": [
+  "Player username",
+  "Spielername",
+  "Usuario del jugador"
+ ],
+ "PioneerGrid-gebruikersnaam": [
+  "PioneerGrid username",
+  "PioneerGrid-Benutzername",
+  "Usuario de PioneerGrid"
+ ],
+ "Rol voor uitnodiging": [
+  "Invitation role",
+  "Einladungsrolle",
+  "Rol de invitación"
+ ],
+ "Kijker": [
+  "Viewer",
+  "Zuschauer",
+  "Espectador"
+ ],
+ "Speler": [
+  "Player",
+  "Spieler",
+  "Jugador"
+ ],
+ "Beheerder": [
+  "Administrator",
+  "Administrator",
+  "Administrador"
+ ],
+ "Uitnodigen": [
+  "Invite",
+  "Einladen",
+  "Invitar"
+ ],
+ "Intrekken": [
+  "Revoke",
+  "Entziehen",
+  "Revocar"
+ ],
+ "Verlaten": [
+  "Leave",
+  "Verlassen",
+  "Salir"
+ ],
+ "Lokale kaarttegels ontbreken. Kies Schema om verder te gaan.": [
+  "Local map tiles missing. Select Schematic to continue.",
+  "Lokale Kartenkacheln fehlen. Schema auswählen.",
+  "Faltan teselas locales. Selecciona Esquema."
+ ],
+ "· Klik om te wijzigen": [
+  "· Click to edit",
+  "· Klicken zum Ändern",
+  "· Pulsa para editar"
+ ],
+ "Trendgrafiek": [
+  "Trend chart",
+  "Trenddiagramm",
+  "Gráfico de tendencias"
+ ],
+ "Spelsessie": [
+  "Game session",
+  "Spielsitzung",
+  "Sesión de juego"
+ ],
+ "Meetwaarde": [
+  "Metric",
+  "Messwert",
+  "Métrica"
+ ],
+ "Stroom": [
+  "Power",
+  "Strom",
+  "Energía"
+ ],
+ "Tijdvak": [
+  "Time range",
+  "Zeitraum",
+  "Periodo"
+ ],
+ "10 minuten": [
+  "10 minutes",
+  "10 Minuten",
+  "10 minutos"
+ ],
+ "1 uur": [
+  "1 hour",
+  "1 Stunde",
+  "1 hora"
+ ],
+ "24 uur": [
+  "24 hours",
+  "24 Stunden",
+  "24 horas"
+ ],
+ "7 dagen": [
+  "7 days",
+  "7 Tage",
+  "7 días"
+ ],
+ "30 dagen": [
+  "30 days",
+  "30 Tage",
+  "30 días"
+ ],
+ "Eerste meetpunt opgeslagen. De lijn verschijnt bij het volgende meetpunt.": [
+  "First sample saved. The line appears after the next sample.",
+  "Erster Messpunkt gespeichert. Linie ab der nächsten Messung.",
+  "Primera muestra guardada. La línea aparecerá con la siguiente."
+ ],
+ "meetpunten ·": [
+  "samples ·",
+  "Messpunkte ·",
+  "muestras ·"
+ ],
+ "Watertransport ·": [
+  "Water transport ·",
+  "Wassertransport ·",
+  "Transporte de agua ·"
+ ],
+ "Waterwinning komt beschikbaar bij Tier 3.": [
+  "Water extraction unlocks at Tier 3.",
+  "Wasserförderung ab Stufe 3.",
+  "Extracción de agua disponible en el nivel 3."
+ ],
+ "Minimaal bij gelijkmatige verdeling over de leidingen": [
+  "Minimum with equal pipe distribution",
+  "Minimum bei gleichmäßiger Verteilung",
+  "Mínimo con distribución uniforme"
+ ],
+ "Stijging vanaf de extractor (m)": [
+  "Elevation from extractor (m)",
+  "Höhe ab Extraktor (m)",
+  "Desnivel desde el extractor (m)"
+ ],
+ "Stijging vanaf de extractor": [
+  "Elevation from extractor",
+  "Höhe ab Extraktor",
+  "Desnivel desde el extractor"
+ ],
+ "Vul een hoogte van 0 tot 9999 m in.": [
+  "Enter a height from 0 to 9999 m.",
+  "Höhe von 0 bis 9999 m eingeben.",
+  "Introduce una altura entre 0 y 9999 m."
+ ],
+ "Tot 10 m kan de Water Extractor zelf voldoende druk leveren.": [
+  "The extractor provides up to 10 m of head.",
+  "Der Extraktor schafft bis zu 10 m Förderhöhe.",
+  "El extractor alcanza hasta 10 m de altura."
+ ],
+ "× pomp Mk.": [
+  "× pump Mk.",
+  "× Pumpe Mk.",
+  "× bomba Mk."
+ ],
+ "MW extra ·": [
+  "MW extra ·",
+  "MW zusätzlich ·",
+  "MW adicionales ·"
+ ],
+ "per leiding met maximaal": [
+  "per pipe with up to",
+  "pro Rohr mit bis zu",
+  "por tubería con hasta"
+ ],
+ "m tussenhoogte.": [
+  "m of elevation.",
+  "m Steigung.",
+  "m de desnivel."
+ ],
+ "Gebruik de hoogste stijging van het traject. Plaats de eerste pomp binnen de eerste 10 m en verdeel de rest over de klim. Alleen advies, het stroomverbruik blijft ongewijzigd.": [
+  "Use maximum elevation. Place the first pump within 10 m and spread the rest over the climb. Advice only, power use stays unchanged.",
+  "Maximale Steigung verwenden. Erste Pumpe innerhalb von 10 m setzen, weitere verteilen. Nur Empfehlung, Strombedarf bleibt gleich.",
+  "Usa el desnivel máximo. Coloca la primera bomba en 10 m y reparte las demás. Solo sugerencia, el consumo no cambia."
+ ],
+ "Pompen en opvoerhoogte ↗": [
+  "Pumps and head lift ↗",
+  "Pumpen und Förderhöhe ↗",
+  "Bombas y altura ↗"
+ ],
+ "Een Water Extractor heeft één uitgang en levert tot 10 m opvoerhoogte. Klik op de waterlijn om een stijging te berekenen.": [
+  "Each extractor has one output and 10 m of head. Click the pipe to calculate elevation.",
+  "Ein Ausgang und 10 m Förderhöhe pro Extraktor. Leitung zur Berechnung anklicken.",
+  "Una salida y 10 m de altura por extractor. Pulsa la tubería para calcular el desnivel."
+ ],
+ "Leidingen op de wiki ↗": [
+  "Pipes on the wiki ↗",
+  "Rohre im Wiki ↗",
+  "Tuberías en la wiki ↗"
+ ],
+ "Dashboard indelen": [
+  "Edit dashboard",
+  "Dashboard anpassen",
+  "Editar panel"
+ ],
+ "Standaardindeling": [
+  "Default layout",
+  "Standardlayout",
+  "Diseño predeterminado"
+ ],
+ "Sleep een widget naar een andere plek of gebruik de pijlen. De breedte geldt voor grote schermen.": [
+  "Move widgets by dragging or using arrows. Width applies to large screens.",
+  "Widgets mit Maus oder Pfeilen verschieben. Breite gilt für große Bildschirme.",
+  "Arrastra los widgets o usa las flechas. El ancho se aplica a pantallas grandes."
+ ],
+ "Widget toevoegen": [
+  "Add widget",
+  "Widget hinzufügen",
+  "Añadir widget"
+ ],
+ "Alle widgets staan op je dashboard.": [
+  "All widgets are on your dashboard.",
+  "Alle Widgets sind auf dem Dashboard.",
+  "Todos los widgets están en el panel."
+ ],
+ "· Stoppen": [
+  "· Stop",
+  "· Stoppen",
+  "· Detener"
+ ],
+ "Profiel en werelden": [
+  "Profile and worlds",
+  "Profil und Welten",
+  "Perfil y mundos"
+ ],
+ "Fabrieksoverzicht": [
+  "Factory overview",
+  "Fabrikübersicht",
+  "Resumen de fábricas"
+ ],
+ "Actieve fabriek": [
+  "Active factory",
+  "Aktive Fabrik",
+  "Fábrica activa"
+ ],
+ "· Fabrieksoverzicht": [
+  "· Factory overview",
+  "· Fabrikübersicht",
+  "· Resumen de fábricas"
+ ],
+ "Terug naar de fabriek": [
+  "Back to factory",
+  "Zurück zur Fabrik",
+  "Volver a la fábrica"
+ ],
+ "Nieuwe fabriek": [
+  "New factory",
+  "Neue Fabrik",
+  "Nueva fábrica"
+ ],
+ "Transport": [
+  "Transport",
+  "Transport",
+  "Transporte"
+ ],
+ "Sleep van een": [
+  "Drag from a",
+  "Ziehe vom",
+  "Arrastra desde una"
+ ],
+ "uitgang rechts": [
+  "right output",
+  "rechten Ausgang",
+  "salida derecha"
+ ],
+ "naar de": [
+  "to the",
+  "zum",
+  "a la"
+ ],
+ "ingang links": [
+  "left input",
+  "linken Eingang",
+  "entrada izquierda"
+ ],
+ "van hetzelfde product. Laat die ingang in de fabriek vrij. Terugkoppelingen zijn niet mogelijk.": [
+  "of the same product. Keep that input free inside the factory. Loops are not supported.",
+  "für dasselbe Produkt. Eingang in der Fabrik frei lassen. Keine Kreisläufe.",
+  "del mismo producto. Deja libre la entrada en la fábrica. No se admiten bucles."
+ ],
+ "Bij gedeeld aanbod krijgen de bovenste routes voorrang. Op de lijn staat doorvoer / capaciteit. Klik erop om het vervoer te kiezen.": [
+  "Upper routes take priority. Lines show throughput / capacity. Click to choose transport.",
+  "Obere Routen haben Vorrang. Linien zeigen Durchsatz / Kapazität. Transport per Klick wählen.",
+  "Las rutas superiores tienen prioridad. Las líneas muestran caudal / capacidad. Pulsa para elegir transporte."
+ ],
+ "Limiet in": [
+  "Limit in",
+  "Limit in",
+  "Límite en"
+ ],
+ "Route verwijderen": [
+  "Delete route",
+  "Route löschen",
+  "Eliminar ruta"
+ ],
+ "Plan niet leesbaar": [
+  "Unreadable plan",
+  "Plan nicht lesbar",
+  "Plano ilegible"
+ ],
+ "Open de fabriek om machines toe te voegen.": [
+  "Open factory to add machines.",
+  "Fabrik öffnen, um Maschinen hinzuzufügen.",
+  "Abre la fábrica para añadir máquinas."
+ ],
+ "locaties": [
+  "locations",
+  "Orte",
+  "ubicaciones"
+ ],
+ "Verkend gebied": [
+  "Explored area",
+  "Erkundetes Gebiet",
+  "Área explorada"
+ ],
+ "Toon hele wereld": [
+  "Show entire world",
+  "Ganze Welt zeigen",
+  "Mostrar todo el mundo"
+ ],
+ "Tot 150 m rond alle spelers · gedeeld per wereld": [
+  "Up to 150 m around all players · shared per world",
+  "Bis 150 m um alle Spieler · pro Welt geteilt",
+  "Hasta 150 m alrededor de todos los jugadores · compartido por mundo"
+ ],
+ "Grondstoffen": [
+  "Resources",
+  "Rohstoffe",
+  "Recursos"
+ ],
+ "IJzer + pure kolen": [
+  "Iron + pure coal",
+  "Eisen + reine Kohle",
+  "Hierro + carbón puro"
+ ],
+ "Wis": [
+  "Clear",
+  "Leeren",
+  "Borrar"
+ ],
+ "Nog geen grondstoffen ontdekt.": [
+  "No resources discovered yet.",
+  "Noch keine Rohstoffe entdeckt.",
+  "Aún no se han descubierto recursos."
+ ],
+ "Terrein · FICSIT Atlas ↗": [
+  "Terrain · FICSIT Atlas ↗",
+  "Gelände · FICSIT Atlas ↗",
+  "Terreno · FICSIT Atlas ↗"
+ ],
+ "Kaartdata · Satisfactory Calculator ↗": [
+  "Map data · Satisfactory Calculator ↗",
+  "Kartendaten · Satisfactory Calculator ↗",
+  "Datos del mapa · Satisfactory Calculator ↗"
+ ],
+ "Pin wissen": [
+  "Remove pin",
+  "Markierung löschen",
+  "Quitar marcador"
+ ],
+ "Kaartlaag": [
+  "Map layer",
+  "Kartenebene",
+  "Capa del mapa"
+ ],
+ "Terrein": [
+  "Terrain",
+  "Gelände",
+  "Terreno"
+ ],
+ "Reliëf": [
+  "Relief",
+  "Relief",
+  "Relieve"
+ ],
+ "Schema": [
+  "Schematic",
+  "Schema",
+  "Esquema"
+ ],
+ "Wegen": [
+  "Roads",
+  "Straßen",
+  "Carreteras"
+ ],
+ "Open een spelsessie met FRM of bekijk de hele wereld.": [
+  "Start a game session with FRM or view the entire world.",
+  "Spielsitzung mit FRM starten oder ganze Welt ansehen.",
+  "Inicia una sesión con FRM o mira el mundo entero."
+ ],
+ "Sleep om te verplaatsen · Klik om te openen": [
+  "Drag to move · Click to open",
+  "Ziehen zum Verschieben · Klicken zum Öffnen",
+  "Arrastra para mover · Pulsa para abrir"
+ ],
+ "Inzoomen": [
+  "Zoom in",
+  "Vergrößern",
+  "Acercar"
+ ],
+ "Uitzoomen": [
+  "Zoom out",
+  "Verkleinern",
+  "Alejar"
+ ],
+ "Hele kaart": [
+  "Fit map",
+  "Ganze Karte",
+  "Ajustar mapa"
+ ],
+ "Klik op de locatie van je fabriek": [
+  "Click your factory location",
+  "Klicke auf den Fabrikstandort",
+  "Pulsa la ubicación de tu fábrica"
+ ],
+ "m hoogte": [
+  "m elevation",
+  "m Höhe",
+  "m de altura"
+ ],
+ "m in vogelvlucht naar": [
+  "m straight line to",
+  "m Luftlinie bis",
+  "m en línea recta hasta"
+ ],
+ "Bekijk omgeving": [
+  "View surroundings",
+  "Umgebung ansehen",
+  "Ver alrededores"
+ ],
+ "● Onzuiver · ⬤ Normaal · ◉ Puur　 Scrol om te zoomen. Sleep een fabriek om te verplaatsen. Klik om te openen. Bronlocaties kunnen afwijken bij willekeurige verdeling.": [
+  "● Impure · ⬤ Normal · ◉ Pure　 Scroll to zoom. Drag factories to move. Click to open. Randomized nodes may differ.",
+  "● Unrein · ⬤ Normal · ◉ Rein　 Scrollen zum Zoomen. Fabriken ziehen oder anklicken. Zufällige Vorkommen können abweichen.",
+  "● Impuro · ⬤ Normal · ◉ Puro　 Desplaza para ampliar. Arrastra fábricas para mover o pulsa para abrir. Los nodos aleatorios pueden variar."
+ ],
+ "Taal": [
+  "Language",
+  "Sprache",
+  "Idioma"
+ ],
+ "Net ·": [
+  "Grid ·",
+  "Netz ·",
+  "Red ·"
+ ],
+ "In": [
+  "In",
+  "Ein",
+  "Entrada"
+ ],
+ "Uit": [
+  "Off",
+  "Aus",
+  "Salida"
+ ],
+ "materiaaltekort": [
+  "material shortage",
+  "Materialmangel",
+  "falta de material"
+ ],
+ "Geen extra": [
+  "No extra",
+  "Keine weiteren",
+  "Sin extras"
+ ],
+ "Naamloos": [
+  "Untitled",
+  "Unbenannt",
+  "Sin nombre"
+ ],
+ "· hier": [
+  "· here",
+  "· hier",
+  "· aquí"
+ ],
+ "Loslaten om lijnen te wisselen": [
+  "Drop to swap lines",
+  "Loslassen zum Tauschen",
+  "Suelta para intercambiar líneas"
+ ],
+ "Loslaten om te verplaatsen": [
+  "Drop to move",
+  "Loslassen zum Verschieben",
+  "Suelta para mover"
+ ],
+ "Sleep naar een andere uitgang": [
+  "Drag to another output",
+  "Auf anderen Ausgang ziehen",
+  "Arrastra a otra salida"
+ ],
+ "Sleep naar een andere ingang": [
+  "Drag to another input",
+  "Auf anderen Eingang ziehen",
+  "Arrastra a otra entrada"
+ ],
+ "Verwerken met": [
+  "Process with",
+  "Verarbeiten mit",
+  "Procesar con"
+ ],
+ "Produceren met": [
+  "Produce with",
+  "Herstellen mit",
+  "Producir con"
+ ],
+ "beschikbaar": [
+  "available",
+  "verfügbar",
+  "disponible"
+ ],
+ "nodig": [
+  "needed",
+  "benötigt",
+  "pendientes"
+ ],
+ "· bij 100% klok": [
+  "· at 100% clock",
+  "· bei 100 % Takt",
+  "· al 100 %"
+ ],
+ "Volledig verbonden · suggesties voor de hele aansluiting": [
+  "Fully connected · suggestions for the whole port",
+  "Vollständig verbunden · Vorschläge für den Anschluss",
+  "Conectado · sugerencias para el puerto"
+ ],
+ "Uitgang splitter": [
+  "Splitter output",
+  "Verteilerausgang",
+  "Salida del divisor"
+ ],
+ "Ingang merger": [
+  "Merger input",
+  "Zusammenführereingang",
+  "Entrada del combinador"
+ ],
+ "Uitgangen": [
+  "Outputs",
+  "Ausgänge",
+  "Salidas"
+ ],
+ "Ingangen": [
+  "Inputs",
+  "Eingänge",
+  "Entradas"
+ ],
+ "Naar": [
+  "To",
+  "Nach",
+  "A"
+ ],
+ "Lading": [
+  "Cargo",
+  "Ladung",
+  "Carga"
+ ],
+ "Lading deels onbekend": [
+  "Partial cargo data",
+  "Ladung teilweise unbekannt",
+  "Carga parcialmente desconocida"
+ ],
+ "Lading onbekend": [
+  "Cargo unknown",
+  "Ladung unbekannt",
+  "Carga desconocida"
+ ],
+ "Testen…": [
+  "Testing…",
+  "Prüfen…",
+  "Probando…"
+ ],
+ "Verbinding testen": [
+  "Test connection",
+  "Verbindung testen",
+  "Probar conexión"
+ ],
+ "Opslaan…": [
+  "Saving…",
+  "Speichern…",
+  "Guardando…"
+ ],
+ "FRM-instellingen opgeslagen": [
+  "FRM settings saved",
+  "FRM-Einstellungen gespeichert",
+  "Ajustes FRM guardados"
+ ],
+ "Verbinding onderbroken · laatste meting": [
+  "Disconnected · last reading",
+  "Getrennt · letzte Messung",
+  "Desconectado · última medición"
+ ],
+ "Ophalen…": [
+  "Loading…",
+  "Laden…",
+  "Cargando…"
+ ],
+ "Kies speler": [
+  "Select player",
+  "Spieler wählen",
+  "Elegir jugador"
+ ],
+ "Niet beschikbaar": [
+  "Unavailable",
+  "Nicht verfügbar",
+  "No disponible"
+ ],
+ "Andere": [
+  "Other",
+  "Andere",
+  "Otro"
+ ],
+ "Volgen gestopt": [
+  "Tracking stopped",
+  "Verfolgung gestoppt",
+  "Seguimiento detenido"
+ ],
+ "FRM niet bereikbaar of geen actieve wereld": [
+  "FRM unreachable or no active world",
+  "FRM nicht erreichbar oder keine aktive Welt",
+  "FRM inaccesible o sin mundo activo"
+ ],
+ "FRM verbonden": [
+  "FRM connected",
+  "FRM verbunden",
+  "FRM conectado"
+ ],
+ "Live monitoring vereist FICSIT Remote Monitoring": [
+  "Live monitoring requires FICSIT Remote Monitoring",
+  "Live-Daten erfordern FICSIT Remote Monitoring",
+  "Se requiere FICSIT Remote Monitoring"
+ ],
+ "Opnieuw proberen": [
+  "Retry",
+  "Erneut versuchen",
+  "Reintentar"
+ ],
+ "Verbinding controleren": [
+  "Check connection",
+  "Verbindung prüfen",
+  "Comprobar conexión"
+ ],
+ "Je huidige selectie wordt vervangen.": [
+  "Your current selection will be replaced.",
+  "Aktuelle Auswahl wird ersetzt.",
+  "Se reemplazará la selección."
+ ],
+ "Alleen nieuwe vrijgaven worden toegevoegd.": [
+  "Only new unlocks will be added.",
+  "Nur neue Freischaltungen werden hinzugefügt.",
+  "Solo se añaden nuevos desbloqueos."
+ ],
+ "Voortgang toepassen": [
+  "Apply progress",
+  "Fortschritt anwenden",
+  "Aplicar progreso"
+ ],
+ "Toepassen en volgen": [
+  "Apply and track",
+  "Anwenden und verfolgen",
+  "Aplicar y seguir"
+ ],
+ "Volgen stoppen": [
+  "Stop tracking",
+  "Verfolgung stoppen",
+  "Detener seguimiento"
+ ],
+ "Annuleren": [
+  "Cancel",
+  "Abbrechen",
+  "Cancelar"
+ ],
+ "Even geduld…": [
+  "Please wait…",
+  "Bitte warten…",
+  "Espera…"
+ ],
+ "Ritregistratie stoppen": [
+  "Stop trip tracking",
+  "Fahrtenbuch stoppen",
+  "Detener registro de viajes"
+ ],
+ "Ritregistratie starten": [
+  "Start trip tracking",
+  "Fahrtenbuch starten",
+  "Registrar viajes"
+ ],
+ "Actief op de server": [
+  "Running on server",
+  "Auf dem Server aktiv",
+  "Activo en el servidor"
+ ],
+ "Gestopt": [
+  "Stopped",
+  "Gestoppt",
+  "Detenido"
+ ],
+ "Vrachtwagen": [
+  "Truck",
+  "Lkw",
+  "Camión"
+ ],
+ "Wacht op vertrek": [
+  "Waiting for departure",
+  "Warte auf Abfahrt",
+  "Esperando salida"
+ ],
+ "trajecten": [
+  "legs",
+  "Abschnitte",
+  "tramos"
+ ],
+ "rit": [
+  "trip",
+  "Fahrt",
+  "viaje"
+ ],
+ "ritten": [
+  "trips",
+  "Fahrten",
+  "viajes"
+ ],
+ "ronde": [
+  "round",
+  "Runde",
+  "vuelta"
+ ],
+ "rondes": [
+  "rounds",
+  "Runden",
+  "vueltas"
+ ],
+ "Geen volledige laadgegevens": [
+  "Incomplete cargo data",
+  "Unvollständige Ladungsdaten",
+  "Datos de carga incompletos"
+ ],
+ "Wacht op de eerste ronde": [
+  "Waiting for first round",
+  "Warte auf erste Runde",
+  "Esperando primera vuelta"
+ ],
+ "Gekoppeld": [
+  "Linked",
+  "Verbunden",
+  "Vinculado"
+ ],
+ "Koppel aan lijn": [
+  "Link to route",
+  "Mit Route verbinden",
+  "Vincular a ruta"
+ ],
+ "Demo-overzicht": [
+  "Demo overview",
+  "Demo-Übersicht",
+  "Resumen de demo"
+ ],
+ "Live overzicht": [
+  "Live overview",
+  "Live-Übersicht",
+  "Resumen en directo"
+ ],
+ "Trends": [
+  "Trends",
+  "Trends",
+  "Tendencias"
+ ],
+ "Indelen afronden": [
+  "Finish editing",
+  "Bearbeitung beenden",
+  "Finalizar edición"
+ ],
+ "Indelen": [
+  "Customize",
+  "Anpassen",
+  "Personalizar"
+ ],
+ "Demo stoppen": [
+  "Stop demo",
+  "Demo beenden",
+  "Detener demo"
+ ],
+ "Demomodus": [
+  "Demo mode",
+  "Demomodus",
+  "Modo demo"
+ ],
+ "Verbinding verbroken · laatste meting": [
+  "Disconnected · last reading",
+  "Getrennt · letzte Messung",
+  "Sin conexión · última medición"
+ ],
+ "Niet verbonden": [
+  "Disconnected",
+  "Nicht verbunden",
+  "Desconectado"
+ ],
+ "Trendopslag actief voor": [
+  "Recording trends for",
+  "Trendaufzeichnung für",
+  "Registrando tendencias de"
+ ],
+ "Trendopslag uit": [
+  "Trend recording off",
+  "Trendaufzeichnung aus",
+  "Registro de tendencias desactivado"
+ ],
+ "Registratie stoppen": [
+  "Stop recording",
+  "Aufzeichnung stoppen",
+  "Detener registro"
+ ],
+ "Metingen opslaan": [
+  "Record readings",
+  "Messungen speichern",
+  "Guardar mediciones"
+ ],
+ "Stroom per 10 seconden · Producten per minuut · Ook tijdens het plannen in deze wereld": [
+  "Power every 10 seconds · Products every minute · Also while planning in this world",
+  "Strom alle 10 Sekunden · Produkte jede Minute · Auch beim Planen in dieser Welt",
+  "Energía cada 10 segundos · Productos cada minuto · También al planificar en este mundo"
+ ],
+ "Geen actieve FRM-verbinding": [
+  "No active FRM connection",
+  "Keine aktive FRM-Verbindung",
+  "Sin conexión activa a FRM"
+ ],
+ "Sessie ophalen…": [
+  "Loading session…",
+  "Sitzung wird geladen…",
+  "Cargando sesión…"
+ ],
+ "FRM offline ·": [
+  "FRM offline ·",
+  "FRM offline ·",
+  "FRM sin conexión ·"
+ ],
+ "FRM offline": [
+  "FRM offline",
+  "FRM offline",
+  "FRM sin conexión"
+ ],
+ "Verbinden…": [
+  "Connecting…",
+  "Verbinden…",
+  "Conectando…"
+ ],
+ "Opnieuw verbinden": [
+  "Reconnect",
+  "Neu verbinden",
+  "Reconectar"
+ ],
+ "· onvolledig": [
+  "· incomplete",
+  "· unvollständig",
+  "· incompleto"
+ ],
+ "actief": [
+  "active",
+  "aktiv",
+  "activo"
+ ],
+ "— / — actief": [
+  "— / — active",
+  "— / — aktiv",
+  "— / — activo"
+ ],
+ "Grafiek na de volgende meting": [
+  "Chart after next reading",
+  "Diagramm nach nächster Messung",
+  "Gráfico tras la próxima medición"
+ ],
+ "Geen stroomgegevens": [
+  "No power data",
+  "Keine Stromdaten",
+  "Sin datos eléctricos"
+ ],
+ "· Uitgevallen": [
+  "· Tripped",
+  "· Ausgefallen",
+  "· Desconectada"
+ ],
+ "Geen gemelde storingen.": [
+  "No faults reported.",
+  "Keine Störungen gemeldet.",
+  "Sin fallos registrados."
+ ],
+ "Uitgevallen stroomnetten en ontspoorde treinen.": [
+  "Tripped grids and derailed trains.",
+  "Stromausfälle und entgleiste Züge.",
+  "Redes caídas y trenes descarrilados."
+ ],
+ "Geen stilstand gemeld.": [
+  "No downtime reported.",
+  "Kein Stillstand gemeldet.",
+  "Sin paradas."
+ ],
+ "Niet-producerende machines per type, inclusief gepauzeerde machines.": [
+  "Idle machines by type, including paused ones.",
+  "Inaktive Maschinen nach Typ, einschließlich Pausen.",
+  "Máquinas inactivas por tipo, incluidas las pausadas."
+ ],
+ "Alles": [
+  "All",
+  "Alle",
+  "Todo"
+ ],
+ "Onvolledige meting. Saldo onbekend.": [
+  "Incomplete reading. Balance unknown.",
+  "Messung unvollständig. Bilanz unbekannt.",
+  "Medición incompleta. Balance desconocido."
+ ],
+ "Tekorten staan vooraan.": [
+  "Shortages first.",
+  "Defizite zuerst.",
+  "Déficits primero."
+ ],
+ "In balans": [
+  "Balanced",
+  "Ausgeglichen",
+  "En equilibrio"
+ ],
+ "Overschot": [
+  "Surplus",
+  "Überschuss",
+  "Excedente"
+ ],
+ "Producten": [
+  "Products",
+  "Produkte",
+  "Productos"
+ ],
+ "Generatoren": [
+  "Generators",
+  "Generatoren",
+  "Generadores"
+ ],
+ "Opslagcontainers": [
+  "Storage containers",
+  "Lagercontainer",
+  "Contenedores"
+ ],
+ "Ontspoord": [
+  "Derailed",
+  "Entgleist",
+  "Descarrilados"
+ ],
+ "Voertuigen": [
+  "Vehicles",
+  "Fahrzeuge",
+  "Vehículos"
+ ],
+ "Drones": [
+  "Drones",
+  "Drohnen",
+  "Drones"
+ ],
+ "AWESOME-coupons": [
+  "AWESOME coupons",
+  "AWESOME-Coupons",
+  "Cupones AWESOME"
+ ],
+ "Actieve machines": [
+  "Active machines",
+  "Aktive Maschinen",
+  "Máquinas activas"
+ ],
+ "Producten, machines en opslag": [
+  "Products, machines and storage",
+  "Produkte, Maschinen und Lager",
+  "Productos, máquinas y almacenes"
+ ],
+ "Beveiligd profiel": [
+  "Protected profile",
+  "Geschütztes Profil",
+  "Perfil protegido"
+ ],
+ "bij": [
+  "at",
+  "bei",
+  "de"
+ ],
+ "fabriek": [
+  "factory",
+  "Fabrik",
+  "fábrica"
+ ],
+ "fabrieken": [
+  "factories",
+  "Fabriken",
+  "fábricas"
+ ],
+ "Vul een herstelcode in om je authenticator opnieuw te koppelen.": [
+  "Enter a recovery code to reconnect your authenticator.",
+  "Wiederherstellungscode zum erneuten Verbinden eingeben.",
+  "Introduce un código de recuperación para volver a vincular el autenticador."
+ ],
+ "Vul de zescijferige code uit je authenticator-app in.": [
+  "Enter the six-digit authenticator code.",
+  "Sechsstelligen Authenticator-Code eingeben.",
+  "Introduce el código de seis dígitos del autenticador."
+ ],
+ "Gebruikersnaam": [
+  "Username",
+  "Benutzername",
+  "Usuario"
+ ],
+ "Profielnaam": [
+  "Profile name",
+  "Profilname",
+  "Nombre de perfil"
+ ],
+ "Herstelcode": [
+  "Recovery code",
+  "Wiederherstellungscode",
+  "Código de recuperación"
+ ],
+ "Authenticatorcode": [
+  "Authenticator code",
+  "Authenticator-Code",
+  "Código del autenticador"
+ ],
+ "Code bevestigen": [
+  "Confirm code",
+  "Code bestätigen",
+  "Confirmar código"
+ ],
+ "Verder": [
+  "Continue",
+  "Weiter",
+  "Continuar"
+ ],
+ "Herstelcode controleren": [
+  "Verify recovery code",
+  "Wiederherstellungscode prüfen",
+  "Verificar código de recuperación"
+ ],
+ "Inloggen": [
+  "Sign in",
+  "Anmelden",
+  "Iniciar sesión"
+ ],
+ "MFA instellen": [
+  "Set up MFA",
+  "MFA einrichten",
+  "Configurar MFA"
+ ],
+ "Authenticatorcode gebruiken": [
+  "Use authenticator code",
+  "Authenticator-Code verwenden",
+  "Usar código del autenticador"
+ ],
+ "Herstelcode gebruiken": [
+  "Use recovery code",
+  "Wiederherstellungscode verwenden",
+  "Usar código de recuperación"
+ ],
+ "Nieuw profiel maken": [
+  "Create profile",
+  "Profil erstellen",
+  "Crear perfil"
+ ],
+ "Terug naar inloggen": [
+  "Back to sign in",
+  "Zur Anmeldung",
+  "Volver al inicio de sesión"
+ ],
+ "wereld": [
+  "world",
+  "Welt",
+  "mundo"
+ ],
+ "werelden": [
+  "worlds",
+  "Welten",
+  "mundos"
+ ],
+ "Opgeslagen": [
+  "Saved",
+  "Gespeichert",
+  "Guardado"
+ ],
+ "Nog niet opgeslagen": [
+  "Not saved yet",
+  "Noch nicht gespeichert",
+  "Sin guardar"
+ ],
+ "Selectie wissen": [
+  "Clear selection",
+  "Auswahl löschen",
+  "Borrar selección"
+ ],
+ "Hele tier aanvinken": [
+  "Select entire tier",
+  "Ganze Stufe wählen",
+  "Seleccionar nivel"
+ ],
+ "Alles aanvinken": [
+  "Select all",
+  "Alle auswählen",
+  "Seleccionar todo"
+ ],
+ "Tankwagen": [
+  "Tanker",
+  "Tankwagen",
+  "Cisterna"
+ ],
+ "leidingen": [
+  "pipes",
+  "Rohre",
+  "tuberías"
+ ],
+ "banden": [
+  "belts",
+  "Bänder",
+  "cintas"
+ ],
+ "treinen": [
+  "trains",
+  "Züge",
+  "trenes"
+ ],
+ "wagens": [
+  "trucks",
+  "Lkw",
+  "camiones"
+ ],
+ "geen retourtijd": [
+  "no round trip time",
+  "keine Umlaufzeit",
+  "sin tiempo de ida y vuelta"
+ ],
+ "Verplaats": [
+  "Move",
+  "Verschieben",
+  "Mover"
+ ],
+ "Plaats": [
+  "Place",
+  "Platzieren",
+  "Colocar"
+ ],
+ "Retourtijden uit FRM": [
+  "FRM round trips",
+  "FRM-Umlaufzeiten",
+  "Tiempos de FRM"
+ ],
+ "Het station begrenst de aanvoer.": [
+  "Station limits supply.",
+  "Station begrenzt Zufuhr.",
+  "La estación limita el suministro."
+ ],
+ "De voertuigcapaciteit telt nog niet mee.": [
+  "Vehicle capacity not included yet.",
+  "Fahrzeugkapazität noch nicht berücksichtigt.",
+  "La capacidad del vehículo aún no se incluye."
+ ],
+ "Capaciteit voldoende": [
+  "Sufficient capacity",
+  "Ausreichende Kapazität",
+  "Capacidad suficiente"
+ ],
+ "Geen geplande aanvoer": [
+  "No planned supply",
+  "Keine geplante Zufuhr",
+  "Sin suministro previsto"
+ ],
+ "Spelers uitnodigen": [
+  "Invite players",
+  "Spieler einladen",
+  "Invitar jugadores"
+ ],
+ "Lid": [
+  "Member",
+  "Mitglied",
+  "Miembro"
+ ],
+ "Uitgenodigd": [
+  "Invited",
+  "Eingeladen",
+  "Invitado"
+ ],
+ "Geen doorvoer berekend": [
+  "No throughput calculated",
+  "Kein Durchsatz berechnet",
+  "Sin caudal calculado"
+ ],
+ "Voorbeeldgegevens": [
+  "Sample data",
+  "Beispieldaten",
+  "Datos de ejemplo"
+ ],
+ "30 dagen bewaard": [
+  "Stored for 30 days",
+  "30 Tage gespeichert",
+  "Se guarda 30 días"
+ ],
+ "Voorbeeld per": [
+  "Sample per",
+  "Beispiel pro",
+  "Ejemplo por"
+ ],
+ "Gemiddelden per": [
+  "Averages per",
+  "Durchschnitte pro",
+  "Promedios por"
+ ],
+ "Geen meetpunten in dit tijdvak. Kies een ander tijdvak of start de registratie.": [
+  "No data in this period. Change the period or start recording.",
+  "Keine Messpunkte. Zeitraum ändern oder Aufzeichnung starten.",
+  "No hay datos. Cambia el periodo o inicia el registro."
+ ],
+ "Meetgegevens laden…": [
+  "Loading readings…",
+  "Messdaten werden geladen…",
+  "Cargando datos…"
+ ],
+ "of": [
+  "or",
+  "oder",
+  "o"
+ ],
+ "Controle mislukt": [
+  "Check failed",
+  "Prüfung fehlgeschlagen",
+  "Error de comprobación"
+ ],
+ "· Knelpunt": [
+  "· Bottleneck",
+  "· Engpass",
+  "· Cuello de botella"
+ ],
+ "· Tijd nodig": [
+  "· Time needed",
+  "· Zeit erforderlich",
+  "· Tiempo necesario"
+ ],
+ "Uitvoer · vrij": [
+  "Output · available",
+  "Ausgang · verfügbar",
+  "Salida · disponible"
+ ],
+ "Invoer · binnen": [
+  "Input · received",
+  "Eingang · erhalten",
+  "Entrada · recibida"
+ ],
+ "van totaal": [
+  "of total",
+  "von gesamt",
+  "del total"
+ ],
+ "van benodigd": [
+  "of required",
+  "von benötigt",
+  "de lo necesario"
+ ],
+ "Verplaatsen": [
+  "Move",
+  "Verschieben",
+  "Mover"
+ ],
+ "Fabriek plaatsen": [
+  "Place factory",
+  "Fabrik platzieren",
+  "Colocar fábrica"
+ ],
+ "Verkenning niet beschikbaar": [
+  "Exploration unavailable",
+  "Erkundung nicht verfügbar",
+  "Exploración no disponible"
+ ],
+ "Nog geen gebied verkend": [
+  "No area explored yet",
+  "Noch kein Gebiet erkundet",
+  "Sin zonas exploradas"
+ ],
+ "Je gebruikersnaam": [
+  "Your username",
+  "Dein Benutzername",
+  "Tu usuario"
+ ],
+ "Je profielnaam": [
+  "Your profile name",
+  "Dein Profilname",
+  "Tu nombre de perfil"
+ ],
+ "Je wachtwoord": [
+  "Your password",
+  "Dein Passwort",
+  "Tu contraseña"
+ ],
+ "Minimaal 15 tekens": [
+  "At least 15 characters",
+  "Mindestens 15 Zeichen",
+  "Mínimo 15 caracteres"
+ ],
+ "20 tekens": [
+  "20 characters",
+  "20 Zeichen",
+  "20 caracteres"
+ ],
+ "Tweede stap": [
+  "Second step",
+  "Zweiter Schritt",
+  "Segundo paso"
+ ],
+ "Profiel maken": [
+  "Create profile",
+  "Profil erstellen",
+  "Crear perfil"
+ ],
+ "Koppel je authenticator": [
+  "Link authenticator",
+  "Authenticator verbinden",
+  "Vincular autenticador"
+ ],
+ "Bewaar je herstelcodes": [
+  "Save recovery codes",
+  "Wiederherstellungscodes sichern",
+  "Guardar códigos de recuperación"
+ ],
+ "Beschikbaar": [
+  "Available",
+  "Verfügbar",
+  "Disponible"
+ ],
+ "Afgerond": [
+  "Completed",
+  "Abgeschlossen",
+  "Completado"
+ ],
+ "Vergrendeld": [
+  "Locked",
+  "Gesperrt",
+  "Bloqueado"
+ ],
+ "Voldoende": [
+  "Enough",
+  "Ausreichend",
+  "Suficiente"
+ ],
+ "Geen groei": [
+  "No growth",
+  "Kein Zuwachs",
+  "Sin crecimiento"
+ ],
+ "Geen eindtijd · onvoldoende netto productie": [
+  "No ETA · insufficient net production",
+  "Kein Endzeitpunkt · zu wenig Nettoproduktion",
+  "Sin hora prevista · producción neta insuficiente"
+ ],
+ "Eindtijd onbekend": [
+  "ETA unknown",
+  "Endzeit unbekannt",
+  "Hora desconocida"
+ ],
+ "Alle materialen beschikbaar": [
+  "All materials available",
+  "Alle Materialien verfügbar",
+  "Todos los materiales disponibles"
+ ],
+ "Inhoud": [
+  "Contents",
+  "Inhalt",
+  "Contenido"
+ ],
+ "Invoerbuffer": [
+  "Input buffer",
+  "Eingangspuffer",
+  "Búfer de entrada"
+ ],
+ "Uitvoerbuffer": [
+  "Output buffer",
+  "Ausgangspuffer",
+  "Búfer de salida"
+ ],
+ "Winning": [
+  "Extraction",
+  "Abbau",
+  "Extracción"
+ ],
+ "Inactief": [
+  "Idle",
+  "Inaktiv",
+  "Inactivo"
+ ],
+ "Generator": [
+  "Generator",
+  "Generator",
+  "Generador"
+ ],
+ "Stilstaand": [
+  "Stopped",
+  "Stillstand",
+  "Detenido"
+ ],
+ "Onderweg": [
+  "En route",
+  "Unterwegs",
+  "En ruta"
+ ],
+ "Aan het laden of lossen": [
+  "Loading or unloading",
+  "Be- oder Entladen",
+  "Cargando o descargando"
+ ],
+ "Materialen op peil": [
+  "Materials sufficient",
+  "Materialien ausreichend",
+  "Materiales suficientes"
+ ],
+ "Volgende milestone": [
+  "Next milestone",
+  "Nächster Meilenstein",
+  "Siguiente hito"
+ ],
+ "Voorraadprognose": [
+  "Inventory forecast",
+  "Bestandsprognose",
+  "Previsión de existencias"
+ ],
+ "Energiereserve": [
+  "Power reserve",
+  "Leistungsreserve",
+  "Reserva de energía"
+ ],
+ "Productieproblemen": [
+  "Production issues",
+  "Produktionsprobleme",
+  "Problemas de producción"
+ ],
+ "Fabrieksefficiëntie": [
+  "Factory efficiency",
+  "Fabrikeffizienz",
+  "Eficiencia de la fábrica"
+ ],
+ "Logistiek": [
+  "Logistics",
+  "Logistik",
+  "Logística"
+ ],
+ "Multiplayer": [
+  "Multiplayer",
+  "Mehrspieler",
+  "Multijugador"
+ ],
+ "Groei": [
+  "Growth",
+  "Wachstum",
+  "Crecimiento"
+ ],
+ "Grondstoffenadvies": [
+  "Resource guidance",
+  "Rohstoffempfehlungen",
+  "Recursos recomendados"
+ ],
+ "Waarschuwingen": [
+  "Warnings",
+  "Warnungen",
+  "Avisos"
+ ],
+ "Controleer invoer": [
+  "Check input",
+  "Zufuhr prüfen",
+  "Revisa la entrada"
+ ],
+ "Controleer stroom en uitvoer": [
+  "Check power and output",
+  "Strom und Ausgabe prüfen",
+  "Revisa la energía y la salida"
+ ],
+ "Geen stroom": [
+  "No power",
+  "Kein Strom",
+  "Sin energía"
+ ],
+ "Zekering uitgevallen": [
+  "Fuse tripped",
+  "Sicherung ausgelöst",
+  "Fusible fundido"
+ ],
+ "Piek boven capaciteit": [
+  "Peak exceeds capacity",
+  "Spitze über Kapazität",
+  "Pico superior a la capacidad"
+ ],
+ "Weinig reserve": [
+  "Low reserve",
+  "Geringe Reserve",
+  "Reserva baja"
+ ],
+ "Bijna leeg": [
+  "Almost empty",
+  "Fast leer",
+  "Casi vacío"
+ ],
+ "Geen betrouwbare eindtijd": [
+  "No reliable ETA",
+  "Keine zuverlässige Zeitangabe",
+  "Sin estimación fiable"
+ ],
+ "Nog geen meting": [
+  "No readings yet",
+  "Noch keine Messung",
+  "Sin mediciones"
+ ],
+ "Opslag + team": [
+  "Storage + team",
+  "Lager + Team",
+  "Almacén + equipo"
+ ],
+ "Basisrecepten · geschatte grondstoffen": [
+  "Base recipes · estimated resources",
+  "Standardrezepte · geschätzte Rohstoffe",
+  "Recetas básicas · recursos estimados"
+ ],
+ "Snelste eerst, anders kleinste tekort": [
+  "Fastest first, otherwise smallest shortage",
+  "Zuerst schnellste, sonst geringste Fehlmenge",
+  "Primero el más rápido o el menor déficit"
+ ],
+ "Geen beschikbare mijlpaalgegevens": [
+  "No available milestone data",
+  "Keine verfügbaren Meilensteindaten",
+  "Sin datos de hitos disponibles"
+ ],
+ "Kleinste reserve": [
+  "Lowest reserve",
+  "Kleinste Reserve",
+  "Reserva mínima"
+ ],
+ "Capaciteit min piekvraag · 100% klok": [
+  "Capacity minus peak demand · 100% clock",
+  "Kapazität abzüglich Spitzenlast · 100 % Takt",
+  "Capacidad menos demanda máxima · 100 % de velocidad"
+ ],
+ "Minimaal 30 seconden opslagmetingen nodig": [
+  "At least 30 seconds of storage readings needed",
+  "Mindestens 30 Sekunden Bestandsdaten erforderlich",
+  "Se necesitan 30 segundos de mediciones"
+ ],
+ "Opslagverandering": [
+  "Stock change",
+  "Bestandsänderung",
+  "Cambio de existencias"
+ ],
+ "Vul de capaciteit in voor de vultijd": [
+  "Enter capacity to estimate fill time",
+  "Kapazität für Füllzeit eingeben",
+  "Indica la capacidad para estimar el llenado"
+ ],
+ "Vol over": [
+  "Full in",
+  "Voll in",
+  "Lleno en"
+ ],
+ "Leeg over": [
+  "Empty in",
+  "Leer in",
+  "Vacío en"
+ ],
+ "Geen voorraad": [
+  "No stock",
+  "Kein Bestand",
+  "Sin existencias"
+ ],
+ "Productie / maximum per product": [
+  "Output / maximum per product",
+  "Produktion / Maximum je Produkt",
+  "Producción / máximo por producto"
+ ],
+ "Geen productiegegevens": [
+  "No production data",
+  "Keine Produktionsdaten",
+  "Sin datos de producción"
+ ],
+ "Geen gemelde problemen": [
+  "No reported issues",
+  "Keine gemeldeten Probleme",
+  "Sin problemas notificados"
+ ],
+ "HUB-materialen in inventarissen": [
+  "HUB materials in inventories",
+  "HUB-Materialien im Inventar",
+  "Materiales del HUB en inventarios"
+ ],
+ "Geen spelersgegevens": [
+  "No player data",
+  "Keine Spielerdaten",
+  "Sin datos de jugadores"
+ ],
+ "Stilstand": [
+  "Stationary",
+  "Stillstand",
+  "Detenido"
+ ],
+ "Retour": [
+  "Round trip",
+  "Umlauf",
+  "Ida y vuelta"
+ ],
+ "Geen lossing gemeten": [
+  "No unloading measured",
+  "Keine Entladung gemessen",
+  "Sin descarga registrada"
+ ],
+ "Wacht op volledige rit": [
+  "Waiting for a full trip",
+  "Warte auf vollständige Fahrt",
+  "Esperando un recorrido completo"
+ ],
+ "Geen gemeten routes": [
+  "No recorded routes",
+  "Keine erfassten Routen",
+  "Sin rutas registradas"
+ ],
+ "Hemelsbreed vanaf": [
+  "Straight-line distance from",
+  "Luftlinie ab",
+  "Distancia en línea recta desde"
+ ],
+ "Geen bekende locatie": [
+  "No known location",
+  "Kein bekannter Ort",
+  "Sin ubicación conocida"
+ ],
+ "Geen berekende grondstofvraag": [
+  "No calculated resource demand",
+  "Kein berechneter Rohstoffbedarf",
+  "Sin demanda de recursos calculada"
+ ],
+ "Eerste tot laatste meting": [
+  "First to last reading",
+  "Erste bis letzte Messung",
+  "Primera a última medición"
+ ],
+ "Activeer trendopslag voor productiegeschiedenis": [
+  "Enable trend recording for production history",
+  "Trendaufzeichnung für Produktionsverlauf aktivieren",
+  "Activa el registro de tendencias para ver el historial"
+ ],
+ "Filter": [
+  "Filter",
+  "Filter",
+  "Filtro"
+ ],
+ "Machinetype": [
+  "Machine type",
+  "Maschinentyp",
+  "Tipo de máquina"
+ ],
+ "Status": [
+  "Status",
+  "Status",
+  "Estado"
+ ],
+ "Inactief zonder pauze": [
+  "Idle, excluding paused",
+  "Inaktiv ohne Pause",
+  "Inactivo sin pausa"
+ ],
+ "Alle miners": [
+  "All miners",
+  "Alle Miner",
+  "Todas las mineras"
+ ],
+ "Status onbekend": [
+  "Unknown status",
+  "Status unbekannt",
+  "Estado desconocido"
+ ],
+ "Geen stroomaansluiting": [
+  "Disconnected from power",
+  "Kein Stromanschluss",
+  "Sin conexión eléctrica"
+ ],
+ "Uitvoerbuffer vol": [
+  "Output buffer full",
+  "Ausgabepuffer voll",
+  "Salida llena"
+ ],
+ "Geen recept geselecteerd": [
+  "No recipe selected",
+  "Kein Rezept ausgewählt",
+  "Sin receta seleccionada"
+ ],
+ "Oorzaak onbekend": [
+  "Unknown cause",
+  "Ursache unbekannt",
+  "Causa desconocida"
+ ],
+ "Controleer invoer, stroom en uitvoer": [
+  "Check input, power and output",
+  "Zufuhr, Strom und Ausgabe prüfen",
+  "Revisa la entrada, la energía y la salida"
+ ],
+ "Machines bekijken": [
+  "View machines",
+  "Maschinen anzeigen",
+  "Ver máquinas"
+ ],
+ "Geen machinedetails beschikbaar": [
+  "Machine details unavailable",
+  "Keine Maschinendetails verfügbar",
+  "Detalles de máquinas no disponibles"
+ ],
+ "Toon op kaart": [
+  "Show on map",
+  "Auf Karte zeigen",
+  "Mostrar en el mapa"
+ ],
+ "Deze locatie is nog niet verkend.": [
+  "This location has not been explored yet.",
+  "Dieser Ort wurde noch nicht erkundet.",
+  "Esta ubicación aún no se ha explorado."
+ ],
+ "Laatste meting": [
+  "Last reading",
+  "Letzte Messung",
+  "Última medición"
+ ]
+}

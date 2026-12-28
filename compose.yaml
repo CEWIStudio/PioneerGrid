@@ -1,0 +1,28 @@
+services:
+  accounts:
+    build:
+      context: .
+      target: accounts
+    environment:
+      PIONEERGRID_ORIGIN: ${PIONEERGRID_ORIGIN:-}
+      FRM_ALLOWED: ${FRM_ALLOWED:-}
+      FRM_URL: ${FRM_URL:-http://host.docker.internal:8080}
+      PORT_PUBLIC: ${PIONEERGRID_PORT:-5180}
+    volumes:
+      - profiles:/data
+      - keys:/keys
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    read_only: true
+  editor:
+    depends_on: [accounts]
+    build: .
+    volumes:
+      - ./public/maps:/usr/share/nginx/html/maps:ro
+    ports:
+      - "127.0.0.1:${PIONEERGRID_PORT:-5180}:80"
+    restart: unless-stopped
+volumes:
+  profiles:
+  keys:

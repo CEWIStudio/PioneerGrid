@@ -1,0 +1,51 @@
+import {chromium} from 'playwright-core'
+import {register,url} from './profile.test.mjs'
+import assert from 'node:assert/strict'
+assert.equal(url,'http://127.0.0.1:5181')
+const browser=await chromium.launch({channel:'msedge',headless:true})
+const p=await browser.newPage({viewport:{width:1600,height:950}})
+const errors=[]
+p.on('pageerror',e=>errors.push(e.message))
+p.setDefaultTimeout(6000)
+const click=name=>p.getByRole('button',{name,exact:true}).click()
+const tiles=p.locator('[data-widget=active]')
+const table=p.locator('[data-widget=products]')
+const saved=()=>p.locator('.palette').getByText('Opgeslagen',{exact:true}).waitFor()
+const names=['Miner Mk.1','Miner Mk.2','Miner Mk.3','Constructor']
+const types=names.map((name,i)=>({name,count:i+2,active:i+1,paused:0,power:4}))
+async function choose(i,label){
+ const tile=tiles.nth(i)
+ await tile.getByLabel('Filter',{exact:true}).click()
+ await tile.getByLabel('Machinetype').selectOption({label})
+ await tile.getByLabel('Filter',{exact:true}).click()
+}
+try{
+ await p.route('**/api/dashboard',r=>r.fulfill({json:{session:'Test',at:Date.now(),missing:[],grids:[],types,products:[]}}))
+ await register(p)
+ await click('Productiedashboard')
+ await click('Indelen')
+ await choose(0,'Alle miners')
+ await tiles.first().getByText('6 / 9 actief').waitFor()
+ await tiles.first().getByTitle('Dupliceren').click()
+ await tiles.nth(1).getByText('6 / 9 actief').waitFor()
+ await choose(1,'Constructor')
+ await tiles.nth(1).getByText('4 / 5 actief').waitFor()
+ await tiles.nth(1).getByLabel('Actieve machines eerder').click()
+ await p.locator('.palette').getByText('Actieve machines',{exact:true}).click()
+ await tiles.nth(2).getByText('10 / 14 actief').waitFor()
+ await tiles.nth(2).getByLabel('Actieve machines verbergen').click()
+ await table.first().getByTitle('Dupliceren').click()
+ await table.first().getByText('Machines',{exact:true}).click()
+ await table.first().getByLabel('Dashboard doorzoeken').fill('Miner')
+ assert.equal(await table.nth(1).getByLabel('Dashboard doorzoeken').inputValue(),'')
+ await saved()
+ await p.reload()
+ await click('Productiedashboard')
+ await tiles.nth(0).getByText('4 / 5 actief').waitFor()
+ await tiles.nth(1).getByText('6 / 9 actief').waitFor()
+ assert.equal(await tiles.count(),2)
+ assert.equal(await table.first().getByLabel('Dashboard doorzoeken').inputValue(),'Miner')
+ assert.equal(await table.nth(1).getByLabel('Dashboard doorzoeken').inputValue(),'')
+ assert.deepEqual(errors,[])
+ console.log('Duplicate, three Miner tiers, Constructor, reorder, remove, independent tables and persistence OK')
+}finally{await browser.close()}

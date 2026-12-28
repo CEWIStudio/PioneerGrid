@@ -1,0 +1,2247 @@
+{
+ "hub": {
+  "Schematic_Tutorial1_C": "0-1",
+  "Schematic_Tutorial1_5_C": "0-2",
+  "Schematic_Tutorial2_C": "0-3",
+  "Schematic_Tutorial3_C": "0-4",
+  "Schematic_Tutorial4_C": "0-5",
+  "Schematic_Tutorial5_C": "0-6",
+  "Schematic_3-4_C": "3-3",
+  "Schematic_1-1_C": "1-1",
+  "Schematic_5-1_C": "5-2",
+  "Schematic_4-4_C": "4-5",
+  "Schematic_2-5_C": "2-4",
+  "Schematic_3-1_C": "3-1",
+  "Schematic_4-1_C": "4-3",
+  "Schematic_6-5_C": "6-4",
+  "Schematic_8-5_C": "8-5",
+  "Schematic_7-2_C": "7-3",
+  "Schematic_9-1_C": "9-1",
+  "Schematic_9-2_C": "9-2",
+  "Schematic_8-2_C": "8-3",
+  "Schematic_8-1_C": "8-2",
+  "Schematic_8-4_C": "8-4",
+  "Schematic_7-4_C": "8-1",
+  "Schematic_7-1_C": "7-1",
+  "Schematic_5-4_C": "5-4",
+  "Schematic_5-2_C": "6-1",
+  "Schematic_2-1_C": "2-1",
+  "Schematic_2-2_C": "2-2",
+  "Schematic_7-3_C": "7-4",
+  "Schematic_9-5_C": "9-5",
+  "Schematic_9-4_C": "9-4",
+  "Schematic_9-3_C": "9-3",
+  "Schematic_8-3_C": "7-2",
+  "Schematic_7-5_C": "7-5",
+  "Schematic_6-7_C": "6-3",
+  "Schematic_6-6_C": "6-5",
+  "Schematic_6-3_C": "6-2",
+  "Schematic_6-2_C": "5-1",
+  "Schematic_5-5_C": "5-5",
+  "Schematic_5-3_C": "4-2",
+  "Schematic_4-5_C": "4-1",
+  "Schematic_4-3_C": "4-4",
+  "Schematic_4-2_C": "3-4",
+  "Schematic_3-3_C": "3-2",
+  "Schematic_3-2_C": "2-5",
+  "Schematic_2-3_C": "2-3",
+  "Schematic_1-3_C": "1-3",
+  "Schematic_1-2_C": "1-2",
+  "Schematic_6-1_C": "5-3"
+ },
+ "alternates": {
+  "Schematic_Alternate_EnrichedCoal_C": "Compacted Coal",
+  "Schematic_Alternate_Wire2_C": "Caterium Wire",
+  "Schematic_Alternate_Wire1_C": "Iron Wire",
+  "Schematic_Alternate_UraniumCell1_C": "Infused Uranium Cell",
+  "Schematic_Alternate_TurboMotor1_C": "Turbo Electric Motor",
+  "Schematic_Alternate_Stator_C": "Quickwire Stator",
+  "Schematic_Alternate_Silica_C": "Cheap Silica",
+  "Schematic_Alternate_Screw2_C": "Steel Screw",
+  "Schematic_Alternate_Screw_C": "Cast Screw",
+  "Schematic_Alternate_Rotor_C": "Steel Rotor",
+  "Schematic_Alternate_ReinforcedSteelPlate_C": "Encased Industrial Pipe",
+  "Schematic_Alternate_ReinforcedIronPlate2_C": "Stitched Iron Plate",
+  "Schematic_Alternate_ReinforcedIronPlate1_C": "Bolted Iron Plate",
+  "Schematic_Alternate_RadioControlUnit1_C": "Radio Connection Unit",
+  "Schematic_Alternate_Quickwire_C": "Fused Quickwire",
+  "Schematic_Alternate_Plastic1_C": "Recycled Plastic",
+  "Schematic_Alternate_NuclearFuelRod1_C": "Uranium Fuel Unit",
+  "Schematic_Alternate_Motor1_C": "Rigor Motor",
+  "Schematic_Alternate_ModularFrame_C": "Steeled Frame",
+  "Schematic_Alternate_IngotSteel2_C": "Compacted Steel Ingot",
+  "Schematic_Alternate_IngotSteel1_C": "Solid Steel Ingot",
+  "Schematic_Alternate_IngotIron_C": "Iron Alloy Ingot",
+  "Schematic_Alternate_HighSpeedConnector_C": "Silicon High-Speed Connector",
+  "Schematic_Alternate_HeavyModularFrame_C": "Heavy Encased Frame",
+  "Schematic_Alternate_HeatSink1_C": "Heat Exchanger",
+  "Schematic_Alternate_Gunpowder1_C": "Fine Black Powder",
+  "Schematic_Alternate_ElectromagneticControlRod1_C": "Electromagnetic Connection Rod",
+  "Schematic_Alternate_CrystalOscillator_C": "Insulated Crystal Oscillator",
+  "Schematic_Alternate_Concrete_C": "Fine Concrete",
+  "Schematic_Alternate_Computer2_C": "Crystal Computer",
+  "Schematic_Alternate_Computer1_C": "Caterium Computer",
+  "Schematic_Alternate_Coal2_C": "Biocoal",
+  "Schematic_Alternate_Coal1_C": "Charcoal",
+  "Schematic_Alternate_CircuitBoard2_C": "Caterium Circuit Board",
+  "Schematic_Alternate_CircuitBoard1_C": "Silicon Circuit Board",
+  "Schematic_Alternate_Cable2_C": "Quickwire Cable",
+  "Schematic_Alternate_Cable1_C": "Insulated Cable",
+  "Schematic_Alternate_Silica_Distilled_C": "Distilled Silica",
+  "Schematic_Alternate_Quartz_Purified_C": "Quartz Purification",
+  "Schematic_Alternate_Quartz_Fused_C": "Fused Quartz Crystal",
+  "Schematic_Alternate_IronIngot_Leached_C": "Leached Iron ingot",
+  "Schematic_Alternate_IronIngot_Basic_C": "Basic Iron Ingot",
+  "Schematic_Alternate_CopperIngot_Tempered_C": "Tempered Copper Ingot",
+  "Schematic_Alternate_CopperIngot_Leached_C": "Leached Copper Ingot",
+  "Schematic_Alternate_CateriumIngot_Tempered_C": "Tempered Caterium Ingot",
+  "Schematic_Alternate_CateriumIngot_Leached_C": "Leached Caterium Ingot",
+  "Schematic_Alternate_SteelPipe_Molded_C": "Molded Steel Pipe",
+  "Schematic_Alternate_SteelPipe_Iron_C": "Iron Pipe",
+  "Schematic_Alternate_SteelCastedPlate_C": "Steel Cast Plate",
+  "Schematic_Alternate_SteelBeam_Molded_C": "Molded Beam",
+  "Schematic_Alternate_SteelBeam_Aluminum_C": "Aluminum Beam",
+  "Schematic_Alternate_AluminumRod_C": "Aluminum Rod",
+  "Schematic_Alternate_AILimiter_Plastic_C": "Plastic AI Limiter",
+  "Schematic_Alternate_TurboPressureMotor_C": "Turbo Pressure Motor",
+  "Schematic_Alternate_TurboBlendFuel_C": "Turbo Blend Fuel",
+  "Schematic_Alternate_SuperStateComputer_C": "Super-State Computer",
+  "Schematic_Alternate_SloppyAlumina_C": "Sloppy Alumina",
+  "Schematic_Alternate_RadioControlSystem_C": "Radio Control System",
+  "Schematic_Alternate_PlutoniumFuelUnit_C": "Plutonium Fuel Unit",
+  "Schematic_Alternate_OCSupercomputer_C": "OC Supercomputer",
+  "Schematic_Alternate_InstantScrap_C": "Instant Scrap",
+  "Schematic_Alternate_InstantPlutoniumCell_C": "Instant Plutonium Cell",
+  "Schematic_Alternate_HeatFusedFrame_C": "Heat-Fused Frame",
+  "Schematic_Alternate_FertileUranium_C": "Fertile Uranium",
+  "Schematic_Alternate_ElectricMotor_C": "Electric Motor",
+  "Schematic_Alternate_DilutedFuel_C": "Diluted Fuel",
+  "Schematic_Alternate_CoolingDevice_C": "Cooling Device",
+  "Schematic_Alternate_ClassicBattery_C": "Classic Battery",
+  "Schematic_Alternate_AutomatedMiner_C": "Automated Miner",
+  "Schematic_Alternate_AlcladCasing_C": "Alclad Casing",
+  "Schematic_Alternate_WetConcrete_C": "Wet Concrete",
+  "Schematic_Alternate_TurboHeavyFuel_C": "Turbo Heavy Fuel",
+  "Schematic_Alternate_SteelRod_C": "Steel Rod",
+  "Schematic_Alternate_SteelCanister_C": "Steel Canister",
+  "Schematic_Alternate_SteamedCopperSheet_C": "Steamed Copper Sheet",
+  "Schematic_Alternate_RubberConcrete_C": "Rubber Concrete",
+  "Schematic_Alternate_RecycledRubber_C": "Recycled Rubber",
+  "Schematic_Alternate_PureQuartzCrystal_C": "Pure Quartz Crystal",
+  "Schematic_Alternate_PureIronIngot_C": "Pure Iron Ingot",
+  "Schematic_Alternate_PureCopperIngot_C": "Pure Copper Ingot",
+  "Schematic_Alternate_PureCateriumIngot_C": "Pure Caterium Ingot",
+  "Schematic_Alternate_PureAluminumIngot_C": "Pure Aluminum Ingot",
+  "Schematic_Alternate_PolymerResin_C": "Polymer Resin",
+  "Schematic_Alternate_PlasticSmartPlating_C": "Plastic Smart Plating",
+  "Schematic_Alternate_HighSpeedWiring_C": "Automated Speed Wiring",
+  "Schematic_Alternate_HeavyOilResidue_C": "Heavy Oil Residue",
+  "Schematic_Alternate_HeavyFlexibleFrame_C": "Heavy Flexible Frame",
+  "Schematic_Alternate_FusedWire_C": "Fused Wire",
+  "Schematic_Alternate_FlexibleFramework_C": "Flexible Framework",
+  "Schematic_Alternate_ElectrodeCircuitBoard_C": "Electrode Circuit Board",
+  "Schematic_Alternate_ElectroAluminumScrap_C": "Electrode Aluminum Scrap",
+  "Schematic_Alternate_DilutedPackagedFuel_C": "Diluted Packaged Fuel",
+  "Schematic_Alternate_CopperRotor_C": "Copper Rotor",
+  "Schematic_Alternate_CopperAlloyIngot_C": "Copper Alloy Ingot",
+  "Schematic_Alternate_CokeSteelIngot_C": "Coke Steel Ingot",
+  "Schematic_Alternate_CoatedIronPlate_C": "Coated Iron Plate",
+  "Schematic_Alternate_CoatedIronCanister_C": "Coated Iron Canister",
+  "Schematic_Alternate_CoatedCable_C": "Coated Cable",
+  "Schematic_Alternate_BoltedFrame_C": "Bolted Frame",
+  "Schematic_Alternate_AdheredIronPlate_C": "Adhered Iron Plate",
+  "Schematic_Alternate_RocketFuel_Nitro_C": "Nitro Rocket Fuel",
+  "Schematic_Alternate_IonizedFuel_Dark_C": "Dark-Ion Fuel",
+  "Schematic_Alternate_Diamond_Turbo_C": "Turbo Diamonds",
+  "Schematic_Alternate_Diamond_Pink_C": "Pink Diamonds",
+  "Schematic_Alternate_Diamond_Petroleum_C": "Petroleum Diamonds",
+  "Schematic_Alternate_Diamond_OilBased_C": "Oil-Based Diamonds",
+  "Schematic_Alternate_Diamond_Cloudy_C": "Cloudy Diamonds",
+  "Schematic_Alternate_DarkMatter_Trap_C": "Dark Matter Trap",
+  "Schematic_Alternate_DarkMatter_Crystallization_C": "Dark Matter Crystallization"
+ },
+ "research": [
+  {
+   "id": "Research_ACarapace_0_C",
+   "group": "Alien Organisms",
+   "name": "Hog Research",
+   "costs": [
+    {
+     "name": "Hog Remains",
+     "count": 1
+    }
+   ],
+   "unlocks": [
+    "Hog Protein"
+   ]
+  },
+  {
+   "id": "Research_ACarapace_2_C",
+   "group": "Alien Organisms",
+   "name": "The Rebar Gun",
+   "costs": [
+    {
+     "name": "Rotor",
+     "count": 25
+    },
+    {
+     "name": "Reinforced Iron Plate",
+     "count": 50
+    },
+    {
+     "name": "Screws",
+     "count": 500
+    }
+   ],
+   "unlocks": [
+    "Rebar Gun",
+    "Iron Rebar"
+   ]
+  },
+  {
+   "id": "Research_ACarapace_3_C",
+   "group": "Alien Organisms",
+   "name": "Expanded Toolbelt",
+   "costs": [
+    {
+     "name": "Alien DNA Capsule",
+     "count": 5
+    },
+    {
+     "name": "Steel Beam",
+     "count": 500
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_AO_DNACapsule_C",
+   "group": "Alien Organisms",
+   "name": "Bio-Organic Properties",
+   "costs": [
+    {
+     "name": "Alien Protein",
+     "count": 5
+    }
+   ],
+   "unlocks": [
+    "Alien DNA Capsule",
+    "Biomass (Alien Protein)"
+   ]
+  },
+  {
+   "id": "Research_AO_Hatcher_C",
+   "group": "Alien Organisms",
+   "name": "Hatcher Research",
+   "costs": [
+    {
+     "name": "Hatcher Remains",
+     "count": 1
+    }
+   ],
+   "unlocks": [
+    "Hatcher Protein"
+   ]
+  },
+  {
+   "id": "Research_AO_Pre_Rebar_C",
+   "group": "Alien Organisms",
+   "name": "Structural Analysis",
+   "costs": [
+    {
+     "name": "Alien DNA Capsule",
+     "count": 5
+    },
+    {
+     "name": "Iron Rod",
+     "count": 100
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_AO_Stinger_C",
+   "group": "Alien Organisms",
+   "name": "Stinger Research",
+   "costs": [
+    {
+     "name": "Stinger Remains",
+     "count": 1
+    }
+   ],
+   "unlocks": [
+    "Stinger Protein"
+   ]
+  },
+  {
+   "id": "Research_AOrganisms_2_C",
+   "group": "Alien Organisms",
+   "name": "Hostile Organism Detection",
+   "costs": [
+    {
+     "name": "Alien DNA Capsule",
+     "count": 10
+    },
+    {
+     "name": "Crystal Oscillator",
+     "count": 5
+    },
+    {
+     "name": "High-Speed Connector",
+     "count": 5
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_AOrgans_0_C",
+   "group": "Alien Organisms",
+   "name": "Spitter Research",
+   "costs": [
+    {
+     "name": "Spitter Remains",
+     "count": 1
+    }
+   ],
+   "unlocks": [
+    "Spitter Protein"
+   ]
+  },
+  {
+   "id": "Research_AOrgans_2_C",
+   "group": "Alien Organisms",
+   "name": "Protein Inhaler",
+   "costs": [
+    {
+     "name": "Alien Protein",
+     "count": 2
+    },
+    {
+     "name": "Beryl Nut",
+     "count": 20
+    },
+    {
+     "name": "Rotor",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "Protein Inhaler"
+   ]
+  },
+  {
+   "id": "Research_AOrgans_3_C",
+   "group": "Alien Organisms",
+   "name": "Inflated Pocket Dimension",
+   "costs": [
+    {
+     "name": "Alien Protein",
+     "count": 3
+    },
+    {
+     "name": "Cable",
+     "count": 1000
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Alien_ActiveSAM_C",
+   "group": "Alien Technology",
+   "name": "SAM Reanimation",
+   "costs": [
+    {
+     "name": "SAM",
+     "count": 20
+    }
+   ],
+   "unlocks": [
+    "Reanimated SAM"
+   ]
+  },
+  {
+   "id": "Research_Alien_BoosterBlocker_C",
+   "group": "Alien Technology",
+   "name": "Alien Energy Harnessing",
+   "costs": [
+    {
+     "name": "SAM Fluctuator",
+     "count": 10
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Alien_BoosterFuel_C",
+   "group": "Alien Technology",
+   "name": "Alien Power Matrix",
+   "costs": [
+    {
+     "name": "Singularity Cell",
+     "count": 50
+    },
+    {
+     "name": "Power Shard",
+     "count": 100
+    },
+    {
+     "name": "SAM Fluctuator",
+     "count": 500
+    }
+   ],
+   "unlocks": [
+    "Alien Power Matrix"
+   ]
+  },
+  {
+   "id": "Research_Alien_CentralInventory_C",
+   "group": "Alien Technology",
+   "name": "Manual Depot Uploader",
+   "costs": [
+    {
+     "name": "Mercer Sphere",
+     "count": 3
+    },
+    {
+     "name": "Computer",
+     "count": 17
+    },
+    {
+     "name": "SAM Fluctuator",
+     "count": 29
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Alien_CentralStackExpansion_01_C",
+   "group": "Alien Technology",
+   "name": "Depot Expansion (200%)",
+   "costs": [
+    {
+     "name": "Mercer Sphere",
+     "count": 3
+    },
+    {
+     "name": "SAM Fluctuator",
+     "count": 47
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Alien_CentralStackExpansion_02_C",
+   "group": "Alien Technology",
+   "name": "Depot Expansion (300%)",
+   "costs": [
+    {
+     "name": "Mercer Sphere",
+     "count": 7
+    },
+    {
+     "name": "SAM Fluctuator",
+     "count": 103
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Alien_CentralStackExpansion_03_C",
+   "group": "Alien Technology",
+   "name": "Depot Expansion (400%)",
+   "costs": [
+    {
+     "name": "Mercer Sphere",
+     "count": 13
+    },
+    {
+     "name": "SAM Fluctuator",
+     "count": 151
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Alien_CentralStackExpansion_04_C",
+   "group": "Alien Technology",
+   "name": "Depot Expansion (500%)",
+   "costs": [
+    {
+     "name": "Mercer Sphere",
+     "count": 23
+    },
+    {
+     "name": "SAM Fluctuator",
+     "count": 199
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Alien_CentralStorage_C",
+   "group": "Alien Technology",
+   "name": "Dimensional Depot",
+   "costs": [
+    {
+     "name": "Mercer Sphere",
+     "count": 1
+    },
+    {
+     "name": "SAM Fluctuator",
+     "count": 11
+    }
+   ],
+   "unlocks": [
+    "Dimensional Depot Uploader"
+   ]
+  },
+  {
+   "id": "Research_Alien_CentralUploadBoost_01_C",
+   "group": "Alien Technology",
+   "name": "Upload Upgrade: 30/min",
+   "costs": [
+    {
+     "name": "Mercer Sphere",
+     "count": 3
+    },
+    {
+     "name": "SAM Fluctuator",
+     "count": 47
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Alien_CentralUploadBoost_02_C",
+   "group": "Alien Technology",
+   "name": "Upload Upgrade: 60/min",
+   "costs": [
+    {
+     "name": "Mercer Sphere",
+     "count": 7
+    },
+    {
+     "name": "SAM Fluctuator",
+     "count": 103
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Alien_CentralUploadBoost_03_C",
+   "group": "Alien Technology",
+   "name": "Upload Upgrade: 120/min",
+   "costs": [
+    {
+     "name": "Mercer Sphere",
+     "count": 13
+    },
+    {
+     "name": "SAM Fluctuator",
+     "count": 151
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Alien_CentralUploadBoost_04_C",
+   "group": "Alien Technology",
+   "name": "Upload Upgrade: 240/min",
+   "costs": [
+    {
+     "name": "Mercer Sphere",
+     "count": 23
+    },
+    {
+     "name": "SAM Fluctuator",
+     "count": 199
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Alien_MercerSphere_C",
+   "group": "Alien Technology",
+   "name": "Mercer Sphere Analysis",
+   "costs": [
+    {
+     "name": "Mercer Sphere",
+     "count": 1
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Alien_PortalPotty_C",
+   "group": "Alien Technology",
+   "name": "SPWN",
+   "costs": [
+    {
+     "name": "Mercer Sphere",
+     "count": 1
+    },
+    {
+     "name": "SAM Fluctuator",
+     "count": 11
+    },
+    {
+     "name": "Steel Pipe",
+     "count": 20
+    }
+   ],
+   "unlocks": [
+    "SPWN"
+   ]
+  },
+  {
+   "id": "Research_Alien_PowerBooster_C",
+   "group": "Alien Technology",
+   "name": "Power Augmenter",
+   "costs": [
+    {
+     "name": "Somersloop",
+     "count": 1
+    },
+    {
+     "name": "SAM Fluctuator",
+     "count": 100
+    },
+    {
+     "name": "Computer",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "Alien Power Augmenter"
+   ]
+  },
+  {
+   "id": "Research_Alien_ProductionBooster_C",
+   "group": "Alien Technology",
+   "name": "Production Amplifier",
+   "costs": [
+    {
+     "name": "Somersloop",
+     "count": 1
+    },
+    {
+     "name": "SAM Fluctuator",
+     "count": 100
+    },
+    {
+     "name": "Circuit Board",
+     "count": 50
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Alien_SAM_C",
+   "group": "Alien Technology",
+   "name": "SAM Analysis",
+   "costs": [
+    {
+     "name": "SAM",
+     "count": 10
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Alien_SAMFluctuator_C",
+   "group": "Alien Technology",
+   "name": "SAM Fluctuator",
+   "costs": [
+    {
+     "name": "Reanimated SAM",
+     "count": 10
+    },
+    {
+     "name": "Steel Pipe",
+     "count": 100
+    },
+    {
+     "name": "Wire",
+     "count": 200
+    }
+   ],
+   "unlocks": [
+    "SAM Fluctuator"
+   ]
+  },
+  {
+   "id": "Research_Alien_Somersloop_C",
+   "group": "Alien Technology",
+   "name": "Somersloop Analysis",
+   "costs": [
+    {
+     "name": "Somersloop",
+     "count": 1
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Caterium_0_C",
+   "group": "Caterium",
+   "name": "Caterium",
+   "costs": [
+    {
+     "name": "Caterium Ore",
+     "count": 10
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Caterium_1_C",
+   "group": "Caterium",
+   "name": "Caterium Ingots",
+   "costs": [
+    {
+     "name": "Caterium Ore",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "Caterium Ingot"
+   ]
+  },
+  {
+   "id": "Research_Caterium_2_1_C",
+   "group": "Caterium",
+   "name": "Zipline",
+   "costs": [
+    {
+     "name": "Quickwire",
+     "count": 100
+    },
+    {
+     "name": "Cable",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "Zipline"
+   ]
+  },
+  {
+   "id": "Research_Caterium_2_C",
+   "group": "Caterium",
+   "name": "Quickwire",
+   "costs": [
+    {
+     "name": "Caterium Ingot",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "Quickwire"
+   ]
+  },
+  {
+   "id": "Research_Caterium_3_1_C",
+   "group": "Caterium",
+   "name": "Inflated Pocket Dimension",
+   "costs": [
+    {
+     "name": "Silica",
+     "count": 200
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Caterium_3_2_C",
+   "group": "Caterium",
+   "name": "Stun Rebar",
+   "costs": [
+    {
+     "name": "Quickwire",
+     "count": 50
+    },
+    {
+     "name": "Iron Rebar",
+     "count": 10
+    }
+   ],
+   "unlocks": [
+    "Stun Rebar"
+   ]
+  },
+  {
+   "id": "Research_Caterium_3_C",
+   "group": "Caterium",
+   "name": "Caterium Electronics",
+   "costs": [
+    {
+     "name": "Quickwire",
+     "count": 100
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Caterium_4_1_1_C",
+   "group": "Caterium",
+   "name": "Smart Splitter",
+   "costs": [
+    {
+     "name": "AI Limiter",
+     "count": 10
+    },
+    {
+     "name": "Reinforced Iron Plate",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "Smart Splitter"
+   ]
+  },
+  {
+   "id": "Research_Caterium_4_1_2_C",
+   "group": "Caterium",
+   "name": "Power Switch",
+   "costs": [
+    {
+     "name": "Steel Beam",
+     "count": 100
+    },
+    {
+     "name": "AI Limiter",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "Power Switch"
+   ]
+  },
+  {
+   "id": "Research_Caterium_4_1_C",
+   "group": "Caterium",
+   "name": "AI Limiter",
+   "costs": [
+    {
+     "name": "Quickwire",
+     "count": 200
+    },
+    {
+     "name": "Copper Sheet",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "AI Limiter"
+   ]
+  },
+  {
+   "id": "Research_Caterium_4_2_C",
+   "group": "Caterium",
+   "name": "Power Poles Mk.2",
+   "costs": [
+    {
+     "name": "Quickwire",
+     "count": 300
+    }
+   ],
+   "unlocks": [
+    "Power Pole Mk.2"
+   ]
+  },
+  {
+   "id": "Research_Caterium_4_3_C",
+   "group": "Caterium",
+   "name": "Blade Runners",
+   "costs": [
+    {
+     "name": "Silica",
+     "count": 50
+    },
+    {
+     "name": "Modular Frame",
+     "count": 10
+    }
+   ],
+   "unlocks": [
+    "Blade Runners"
+   ]
+  },
+  {
+   "id": "Research_Caterium_5_1_C",
+   "group": "Caterium",
+   "name": "Priority Power Switch",
+   "costs": [
+    {
+     "name": "High-Speed Connector",
+     "count": 25
+    },
+    {
+     "name": "Quickwire",
+     "count": 500
+    }
+   ],
+   "unlocks": [
+    "Priority Power Switch"
+   ]
+  },
+  {
+   "id": "Research_Caterium_5_2_C",
+   "group": "Caterium",
+   "name": "Upgraded Power Connectors",
+   "costs": [
+    {
+     "name": "Computer",
+     "count": 15
+    },
+    {
+     "name": "High-Speed Connector",
+     "count": 50
+    },
+    {
+     "name": "Quickwire",
+     "count": 500
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Caterium_5_C",
+   "group": "Caterium",
+   "name": "High-Speed Connector",
+   "costs": [
+    {
+     "name": "Quickwire",
+     "count": 500
+    },
+    {
+     "name": "Plastic",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "High-Speed Connector"
+   ]
+  },
+  {
+   "id": "Research_Caterium_6_2_C",
+   "group": "Caterium",
+   "name": "Power Poles Mk.3",
+   "costs": [
+    {
+     "name": "High-Speed Connector",
+     "count": 50
+    },
+    {
+     "name": "Steel Pipe",
+     "count": 200
+    }
+   ],
+   "unlocks": [
+    "Power Pole Mk.3"
+   ]
+  },
+  {
+   "id": "Research_Caterium_6_3_C",
+   "group": "Caterium",
+   "name": "Bullet Guidance System",
+   "costs": [
+    {
+     "name": "High-Speed Connector",
+     "count": 10
+    },
+    {
+     "name": "Rifle Ammo",
+     "count": 500
+    }
+   ],
+   "unlocks": [
+    "Homing Rifle Ammo"
+   ]
+  },
+  {
+   "id": "Research_Caterium_7_1_C",
+   "group": "Caterium",
+   "name": "Programmable Splitter",
+   "costs": [
+    {
+     "name": "AI Limiter",
+     "count": 100
+    },
+    {
+     "name": "Computer",
+     "count": 50
+    },
+    {
+     "name": "Heavy Modular Frame",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "Programmable Splitter"
+   ]
+  },
+  {
+   "id": "Research_Caterium_7_2_C",
+   "group": "Caterium",
+   "name": "Geothermal Generator",
+   "costs": [
+    {
+     "name": "High-Speed Connector",
+     "count": 100
+    },
+    {
+     "name": "Quickwire",
+     "count": 1000
+    },
+    {
+     "name": "Motor",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "Geothermal Generator"
+   ]
+  },
+  {
+   "id": "Ficsmas_Schematic_FingerGun_Emote_C",
+   "group": "FICSMAS",
+   "name": "Emote: Finger Guns!",
+   "costs": [],
+   "unlocks": []
+  },
+  {
+   "id": "Ficsmas_Schematic_Fireworks_C",
+   "group": "FICSMAS",
+   "name": "Equipment: Fireworks",
+   "costs": [],
+   "unlocks": [
+    "Sweet Fireworks",
+    "Fancy Fireworks",
+    "Sparkly Fireworks"
+   ]
+  },
+  {
+   "id": "Ficsmas_Schematic_SkinBundle_1_C",
+   "group": "FICSMAS",
+   "name": "Basic FICSMAS Skins",
+   "costs": [],
+   "unlocks": []
+  },
+  {
+   "id": "Ficsmas_Schematic_SkinBundle_2_C",
+   "group": "FICSMAS",
+   "name": "Premium FICSMAS Skins",
+   "costs": [],
+   "unlocks": []
+  },
+  {
+   "id": "Research_XMas_1_C",
+   "group": "FICSMAS",
+   "name": "FICSMAS Tree Base",
+   "costs": [
+    {
+     "name": "FICSMAS Data Cartridge Day 1",
+     "count": 1
+    }
+   ],
+   "unlocks": [
+    "Giant FICSMAS Tree",
+    "FICSMAS Tree Branch",
+    "FICSMAS Data Cartridge Day 1"
+   ]
+  },
+  {
+   "id": "Research_XMas_1-1_C",
+   "group": "FICSMAS",
+   "name": "Candy Cane Basher",
+   "costs": [
+    {
+     "name": "FICSMAS Tree Branch",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "Candy Cane Basher",
+    "Candy Cane"
+   ]
+  },
+  {
+   "id": "Research_XMas_1-2_C",
+   "group": "FICSMAS",
+   "name": "Candy Cane Decor",
+   "costs": [
+    {
+     "name": "Candy Cane",
+     "count": 10
+    }
+   ],
+   "unlocks": [
+    "FICSMAS Candy Cane",
+    "FICSMAS Bow"
+   ]
+  },
+  {
+   "id": "Research_XMas_2_C",
+   "group": "FICSMAS",
+   "name": "Giant FICSMAS Tree: Upgrade 1",
+   "costs": [
+    {
+     "name": "FICSMAS Data Cartridge Day 4",
+     "count": 1
+    },
+    {
+     "name": "Candy Cane",
+     "count": 20
+    },
+    {
+     "name": "FICSMAS Bow",
+     "count": 30
+    }
+   ],
+   "unlocks": [
+    "Red FICSMAS Ornament",
+    "Blue FICSMAS Ornament",
+    "FICSMAS Data Cartridge Day 4"
+   ]
+  },
+  {
+   "id": "Research_XMas_2-1_C",
+   "group": "FICSMAS",
+   "name": "A Friend",
+   "costs": [
+    {
+     "name": "Candy Cane",
+     "count": 50
+    },
+    {
+     "name": "FICSMAS Bow",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "FICSMAS Snowman",
+    "FICSMAS Actual Snow"
+   ]
+  },
+  {
+   "id": "Research_XMas_2-2_C",
+   "group": "FICSMAS",
+   "name": "FICSMAS Gift Tree",
+   "costs": [
+    {
+     "name": "Red FICSMAS Ornament",
+     "count": 50
+    },
+    {
+     "name": "Blue FICSMAS Ornament",
+     "count": 50
+    },
+    {
+     "name": "FICSMAS Tree Branch",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "FICSMAS Gift Tree"
+   ]
+  },
+  {
+   "id": "Research_XMas_3_C",
+   "group": "FICSMAS",
+   "name": "Giant FICSMAS Tree: Upgrade 2",
+   "costs": [
+    {
+     "name": "FICSMAS Data Cartridge Day 8",
+     "count": 1
+    },
+    {
+     "name": "Red FICSMAS Ornament",
+     "count": 200
+    },
+    {
+     "name": "Blue FICSMAS Ornament",
+     "count": 200
+    },
+    {
+     "name": "FICSMAS Gift",
+     "count": 100
+    }
+   ],
+   "unlocks": [
+    "Copper FICSMAS Ornament",
+    "Iron FICSMAS Ornament",
+    "FICSMAS Data Cartridge Day 8"
+   ]
+  },
+  {
+   "id": "Research_XMas_3-1_C",
+   "group": "FICSMAS",
+   "name": "FICSMAS Lights",
+   "costs": [
+    {
+     "name": "Red FICSMAS Ornament",
+     "count": 100
+    },
+    {
+     "name": "Blue FICSMAS Ornament",
+     "count": 100
+    },
+    {
+     "name": "Copper FICSMAS Ornament",
+     "count": 50
+    },
+    {
+     "name": "Iron FICSMAS Ornament",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "FICSMAS Power Light",
+    "FICSMAS Ornament Bundle"
+   ]
+  },
+  {
+   "id": "Research_XMas_3-2_C",
+   "group": "FICSMAS",
+   "name": "It's Snowing!",
+   "costs": [
+    {
+     "name": "FICSMAS Actual Snow",
+     "count": 100
+    },
+    {
+     "name": "Copper FICSMAS Ornament",
+     "count": 200
+    },
+    {
+     "name": "Iron FICSMAS Ornament",
+     "count": 200
+    },
+    {
+     "name": "Candy Cane",
+     "count": 200
+    }
+   ],
+   "unlocks": [
+    "FICSMAS Snow Dispenser",
+    "FICSMAS Snow Cannon"
+   ]
+  },
+  {
+   "id": "Research_XMas_4_C",
+   "group": "FICSMAS",
+   "name": "Giant FICSMAS Tree: Upgrade 3",
+   "costs": [
+    {
+     "name": "FICSMAS Data Cartridge Day 14",
+     "count": 1
+    },
+    {
+     "name": "FICSMAS Tree Branch",
+     "count": 200
+    },
+    {
+     "name": "FICSMAS Ornament Bundle",
+     "count": 400
+    }
+   ],
+   "unlocks": [
+    "FICSMAS Wreath",
+    "FICSMAS Data Cartridge Day 14"
+   ]
+  },
+  {
+   "id": "Research_XMas_4-1_C",
+   "group": "FICSMAS",
+   "name": "FICSMAS Decoration",
+   "costs": [
+    {
+     "name": "FICSMAS Wreath",
+     "count": 100
+    },
+    {
+     "name": "FICSMAS Ornament Bundle",
+     "count": 200
+    },
+    {
+     "name": "FICSMAS Bow",
+     "count": 500
+    }
+   ],
+   "unlocks": [
+    "FICSMAS Decoration",
+    "FICSMAS Wonder Star"
+   ]
+  },
+  {
+   "id": "Research_XMas_4-2_C",
+   "group": "FICSMAS",
+   "name": "Snowfight!",
+   "costs": [
+    {
+     "name": "FICSMAS Actual Snow",
+     "count": 500
+    },
+    {
+     "name": "Candy Cane",
+     "count": 500
+    },
+    {
+     "name": "FICSMAS Bow",
+     "count": 500
+    }
+   ],
+   "unlocks": [
+    "Snowball"
+   ]
+  },
+  {
+   "id": "Research_XMas_5_C",
+   "group": "FICSMAS",
+   "name": "Giant FICSMAS Tree: Upgrade 4",
+   "costs": [
+    {
+     "name": "FICSMAS Wonder Star",
+     "count": 500
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Schematic_FicsmasHits_C",
+   "group": "FICSMAS",
+   "name": "FICSMAS Greatest Hits",
+   "costs": [],
+   "unlocks": []
+  },
+  {
+   "id": "Schematic_Helmet_Ficsmas_C",
+   "group": "FICSMAS",
+   "name": "FICSMAS Hat",
+   "costs": [],
+   "unlocks": []
+  },
+  {
+   "id": "Schematic_Trinket_FicsmasBall_C",
+   "group": "FICSMAS",
+   "name": "Red Ornament Trinket",
+   "costs": [],
+   "unlocks": []
+  },
+  {
+   "id": "Schematic_Trinket_FicsmasStar_C",
+   "group": "FICSMAS",
+   "name": "Wonder Star Trinket",
+   "costs": [],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Mycelia_1_C",
+   "group": "Mycelia",
+   "name": "Mycelia",
+   "costs": [
+    {
+     "name": "Mycelia",
+     "count": 5
+    }
+   ],
+   "unlocks": [
+    "Biomass (Mycelia)"
+   ]
+  },
+  {
+   "id": "Research_Mycelia_2_1_C",
+   "group": "Mycelia",
+   "name": "Synthetic Polyester Fabric",
+   "costs": [
+    {
+     "name": "Fabric",
+     "count": 25
+    },
+    {
+     "name": "Polymer Resin",
+     "count": 100
+    }
+   ],
+   "unlocks": [
+    "Polyester Fabric"
+   ]
+  },
+  {
+   "id": "Research_Mycelia_2_C",
+   "group": "Mycelia",
+   "name": "Fabric",
+   "costs": [
+    {
+     "name": "Mycelia",
+     "count": 25
+    },
+    {
+     "name": "Biomass",
+     "count": 100
+    }
+   ],
+   "unlocks": [
+    "Fabric"
+   ]
+  },
+  {
+   "id": "Research_Mycelia_3_C",
+   "group": "Mycelia",
+   "name": "Parachute",
+   "costs": [
+    {
+     "name": "Fabric",
+     "count": 10
+    },
+    {
+     "name": "Cable",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "Parachute"
+   ]
+  },
+  {
+   "id": "Research_Mycelia_4_C",
+   "group": "Mycelia",
+   "name": "Medical Properties",
+   "costs": [
+    {
+     "name": "Mycelia",
+     "count": 25
+    },
+    {
+     "name": "Stator",
+     "count": 10
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Mycelia_5_C",
+   "group": "Mycelia",
+   "name": "Vitamin Inhaler",
+   "costs": [
+    {
+     "name": "Mycelia",
+     "count": 10
+    },
+    {
+     "name": "Paleberry",
+     "count": 5
+    }
+   ],
+   "unlocks": [
+    "Vitamin Inhaler"
+   ]
+  },
+  {
+   "id": "Research_Mycelia_6_C",
+   "group": "Mycelia",
+   "name": "Therapeutic Inhaler",
+   "costs": [
+    {
+     "name": "Mycelia",
+     "count": 15
+    },
+    {
+     "name": "Bacon Agaric",
+     "count": 1
+    },
+    {
+     "name": "Alien Protein",
+     "count": 1
+    }
+   ],
+   "unlocks": [
+    "Therapeutic Inhaler"
+   ]
+  },
+  {
+   "id": "Research_Mycelia_7_C",
+   "group": "Mycelia",
+   "name": "Expanded Toolbelt",
+   "costs": [
+    {
+     "name": "Fabric",
+     "count": 50
+    },
+    {
+     "name": "Rotor",
+     "count": 100
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Mycelia_8_C",
+   "group": "Mycelia",
+   "name": "Toxic Cellular Modification",
+   "costs": [
+    {
+     "name": "Nobelisk",
+     "count": 10
+    },
+    {
+     "name": "Mycelia",
+     "count": 100
+    },
+    {
+     "name": "Biomass",
+     "count": 200
+    }
+   ],
+   "unlocks": [
+    "Gas Nobelisk"
+   ]
+  },
+  {
+   "id": "Research_Mycelia_GasMask_C",
+   "group": "Mycelia",
+   "name": "Gas Mask",
+   "costs": [
+    {
+     "name": "Coal",
+     "count": 10
+    },
+    {
+     "name": "Fabric",
+     "count": 50
+    },
+    {
+     "name": "Steel Pipe",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "Gas Mask",
+    "Gas Filter"
+   ]
+  },
+  {
+   "id": "Research_Nutrients_0_C",
+   "group": "Nutrients",
+   "name": "Paleberry",
+   "costs": [
+    {
+     "name": "Paleberry",
+     "count": 2
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Nutrients_1_C",
+   "group": "Nutrients",
+   "name": "Beryl Nut",
+   "costs": [
+    {
+     "name": "Beryl Nut",
+     "count": 5
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Nutrients_2_C",
+   "group": "Nutrients",
+   "name": "Bacon Agaric",
+   "costs": [
+    {
+     "name": "Bacon Agaric",
+     "count": 1
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Nutrients_3_C",
+   "group": "Nutrients",
+   "name": "Nutritional Processor",
+   "costs": [
+    {
+     "name": "Modular Frame",
+     "count": 25
+    },
+    {
+     "name": "Steel Pipe",
+     "count": 50
+    },
+    {
+     "name": "Wire",
+     "count": 500
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Nutrients_4_C",
+   "group": "Nutrients",
+   "name": "Nutritional Inhaler",
+   "costs": [
+    {
+     "name": "Bacon Agaric",
+     "count": 2
+    },
+    {
+     "name": "Paleberry",
+     "count": 4
+    },
+    {
+     "name": "Beryl Nut",
+     "count": 10
+    }
+   ],
+   "unlocks": [
+    "Nutritional Inhaler"
+   ]
+  },
+  {
+   "id": "Research_PowerSlugs_1_C",
+   "group": "Power Slugs",
+   "name": "Blue Power Slugs",
+   "costs": [
+    {
+     "name": "Blue Power Slug",
+     "count": 1
+    }
+   ],
+   "unlocks": [
+    "Power Shard (1)"
+   ]
+  },
+  {
+   "id": "Research_PowerSlugs_2_C",
+   "group": "Power Slugs",
+   "name": "Overclock Production",
+   "costs": [
+    {
+     "name": "Power Shard",
+     "count": 1
+    },
+    {
+     "name": "Iron Plate",
+     "count": 50
+    },
+    {
+     "name": "Wire",
+     "count": 50
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_PowerSlugs_3_C",
+   "group": "Power Slugs",
+   "name": "Slug Scanning",
+   "costs": [
+    {
+     "name": "Iron Rod",
+     "count": 50
+    },
+    {
+     "name": "Wire",
+     "count": 100
+    },
+    {
+     "name": "Screws",
+     "count": 200
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_PowerSlugs_4_C",
+   "group": "Power Slugs",
+   "name": "Yellow Power Slugs",
+   "costs": [
+    {
+     "name": "Yellow Power Slug",
+     "count": 1
+    },
+    {
+     "name": "Rotor",
+     "count": 25
+    },
+    {
+     "name": "Cable",
+     "count": 100
+    }
+   ],
+   "unlocks": [
+    "Power Shard (2)"
+   ]
+  },
+  {
+   "id": "Research_PowerSlugs_5_C",
+   "group": "Power Slugs",
+   "name": "Purple Power Slugs",
+   "costs": [
+    {
+     "name": "Purple Power Slug",
+     "count": 1
+    },
+    {
+     "name": "Modular Frame",
+     "count": 25
+    },
+    {
+     "name": "Copper Sheet",
+     "count": 100
+    }
+   ],
+   "unlocks": [
+    "Power Shard (5)"
+   ]
+  },
+  {
+   "id": "Research_PowerSlugs_6_C",
+   "group": "Power Slugs",
+   "name": "Synthetic Power Shards",
+   "costs": [
+    {
+     "name": "Power Shard",
+     "count": 10
+    },
+    {
+     "name": "Time Crystal",
+     "count": 100
+    },
+    {
+     "name": "Quartz Crystal",
+     "count": 200
+    }
+   ],
+   "unlocks": [
+    "Synthetic Power Shard"
+   ]
+  },
+  {
+   "id": "Research_Quartz_0_C",
+   "group": "Quartz",
+   "name": "Quartz",
+   "costs": [
+    {
+     "name": "Raw Quartz",
+     "count": 10
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Quartz_1_1_C",
+   "group": "Quartz",
+   "name": "Quartz Crystals",
+   "costs": [
+    {
+     "name": "Raw Quartz",
+     "count": 20
+    }
+   ],
+   "unlocks": [
+    "Quartz Crystal"
+   ]
+  },
+  {
+   "id": "Research_Quartz_1_2_C",
+   "group": "Quartz",
+   "name": "Silica",
+   "costs": [
+    {
+     "name": "Raw Quartz",
+     "count": 20
+    }
+   ],
+   "unlocks": [
+    "Silica"
+   ]
+  },
+  {
+   "id": "Research_Quartz_2_1_C",
+   "group": "Quartz",
+   "name": "Shatter Rebar",
+   "costs": [
+    {
+     "name": "Quartz Crystal",
+     "count": 30
+    },
+    {
+     "name": "Iron Rebar",
+     "count": 150
+    }
+   ],
+   "unlocks": [
+    "Shatter Rebar"
+   ]
+  },
+  {
+   "id": "Research_Quartz_2_C",
+   "group": "Quartz",
+   "name": "Crystal Oscillator",
+   "costs": [
+    {
+     "name": "Quartz Crystal",
+     "count": 100
+    },
+    {
+     "name": "Reinforced Iron Plate",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "Crystal Oscillator"
+   ]
+  },
+  {
+   "id": "Research_Quartz_3_1_C",
+   "group": "Quartz",
+   "name": "The Explorer",
+   "costs": [
+    {
+     "name": "Crystal Oscillator",
+     "count": 10
+    },
+    {
+     "name": "Modular Frame",
+     "count": 100
+    }
+   ],
+   "unlocks": [
+    "Explorer",
+    "Explorer Vehicle Path"
+   ]
+  },
+  {
+   "id": "Research_Quartz_3_4_C",
+   "group": "Quartz",
+   "name": "Explosive Resonance Application",
+   "costs": [
+    {
+     "name": "Crystal Oscillator",
+     "count": 5
+    },
+    {
+     "name": "Nobelisk",
+     "count": 100
+    }
+   ],
+   "unlocks": [
+    "Pulse Nobelisk"
+   ]
+  },
+  {
+   "id": "Research_Quartz_3_C",
+   "group": "Quartz",
+   "name": "Signal Systems",
+   "costs": [
+    {
+     "name": "Crystal Oscillator",
+     "count": 5
+    },
+    {
+     "name": "Circuit Board",
+     "count": 5
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Quartz_4_1_C",
+   "group": "Quartz",
+   "name": "Radio Signal Scanning",
+   "costs": [
+    {
+     "name": "Crystal Oscillator",
+     "count": 100
+    },
+    {
+     "name": "Motor",
+     "count": 100
+    },
+    {
+     "name": "Object Scanner",
+     "count": 1
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Quartz_4_C",
+   "group": "Quartz",
+   "name": "Radar Technology",
+   "costs": [
+    {
+     "name": "Crystal Oscillator",
+     "count": 50
+    },
+    {
+     "name": "Heavy Modular Frame",
+     "count": 50
+    },
+    {
+     "name": "Computer",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "Radar Tower"
+   ]
+  },
+  {
+   "id": "Research_Quartz_PriorityMerger_C",
+   "group": "Quartz",
+   "name": "Material Resonance Screening",
+   "costs": [
+    {
+     "name": "Crystal Oscillator",
+     "count": 15
+    },
+    {
+     "name": "Reinforced Iron Plate",
+     "count": 100
+    }
+   ],
+   "unlocks": [
+    "Priority Merger"
+   ]
+  },
+  {
+   "id": "Research_Sulfur_0_C",
+   "group": "Sulfur",
+   "name": "Sulfur",
+   "costs": [
+    {
+     "name": "Sulfur",
+     "count": 10
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Sulfur_1_C",
+   "group": "Sulfur",
+   "name": "Black Powder",
+   "costs": [
+    {
+     "name": "Sulfur",
+     "count": 50
+    },
+    {
+     "name": "Coal",
+     "count": 25
+    }
+   ],
+   "unlocks": [
+    "Black Powder"
+   ]
+  },
+  {
+   "id": "Research_Sulfur_2_C",
+   "group": "Sulfur",
+   "name": "Volatile Applications",
+   "costs": [
+    {
+     "name": "Black Powder",
+     "count": 50
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Sulfur_3_1_C",
+   "group": "Sulfur",
+   "name": "The Nobelisk Detonator",
+   "costs": [
+    {
+     "name": "Black Powder",
+     "count": 50
+    },
+    {
+     "name": "Steel Pipe",
+     "count": 100
+    },
+    {
+     "name": "Cable",
+     "count": 200
+    }
+   ],
+   "unlocks": [
+    "Nobelisk Detonator",
+    "Nobelisk"
+   ]
+  },
+  {
+   "id": "Research_Sulfur_3_C",
+   "group": "Sulfur",
+   "name": "Smokeless Powder",
+   "costs": [
+    {
+     "name": "Black Powder",
+     "count": 100
+    },
+    {
+     "name": "Plastic",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "Smokeless Powder"
+   ]
+  },
+  {
+   "id": "Research_Sulfur_4_1_C",
+   "group": "Sulfur",
+   "name": "The Rifle",
+   "costs": [
+    {
+     "name": "Smokeless Powder",
+     "count": 50
+    },
+    {
+     "name": "Motor",
+     "count": 100
+    },
+    {
+     "name": "Rubber",
+     "count": 200
+    }
+   ],
+   "unlocks": [
+    "Rifle",
+    "Rifle Ammo"
+   ]
+  },
+  {
+   "id": "Research_Sulfur_4_2_C",
+   "group": "Sulfur",
+   "name": "Explosive Rebar",
+   "costs": [
+    {
+     "name": "Smokeless Powder",
+     "count": 200
+    },
+    {
+     "name": "Iron Rebar",
+     "count": 200
+    },
+    {
+     "name": "Steel Beam",
+     "count": 200
+    }
+   ],
+   "unlocks": [
+    "Explosive Rebar"
+   ]
+  },
+  {
+   "id": "Research_Sulfur_4_C",
+   "group": "Sulfur",
+   "name": "Cluster Nobelisk",
+   "costs": [
+    {
+     "name": "Smokeless Powder",
+     "count": 100
+    },
+    {
+     "name": "Nobelisk",
+     "count": 200
+    }
+   ],
+   "unlocks": [
+    "Cluster Nobelisk"
+   ]
+  },
+  {
+   "id": "Research_Sulfur_5_1_C",
+   "group": "Sulfur",
+   "name": "Nuclear Deterrent Development",
+   "costs": [
+    {
+     "name": "Nobelisk",
+     "count": 500
+    },
+    {
+     "name": "Encased Uranium Cell",
+     "count": 10
+    },
+    {
+     "name": "AI Limiter",
+     "count": 100
+    }
+   ],
+   "unlocks": [
+    "Nuke Nobelisk"
+   ]
+  },
+  {
+   "id": "Research_Sulfur_5_2_C",
+   "group": "Sulfur",
+   "name": "Turbo Rifle Ammo",
+   "costs": [
+    {
+     "name": "Rifle Ammo",
+     "count": 1000
+    },
+    {
+     "name": "Packaged Turbofuel",
+     "count": 50
+    },
+    {
+     "name": "Aluminum Casing",
+     "count": 100
+    }
+   ],
+   "unlocks": [
+    "Turbo Rifle Ammo"
+   ]
+  },
+  {
+   "id": "Research_Sulfur_5_C",
+   "group": "Sulfur",
+   "name": "Expanded Toolbelt",
+   "costs": [
+    {
+     "name": "Black Powder",
+     "count": 100
+    },
+    {
+     "name": "Encased Industrial Beam",
+     "count": 50
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Sulfur_6_C",
+   "group": "Sulfur",
+   "name": "Inflated Pocket Dimension",
+   "costs": [
+    {
+     "name": "Smokeless Powder",
+     "count": 50
+    },
+    {
+     "name": "Computer",
+     "count": 50
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Sulfur_CompactedCoal_C",
+   "group": "Sulfur",
+   "name": "Compacted Coal",
+   "costs": [
+    {
+     "name": "Desc_HardDrive_C",
+     "count": 1
+    },
+    {
+     "name": "Sulfur",
+     "count": 25
+    },
+    {
+     "name": "Coal",
+     "count": 25
+    }
+   ],
+   "unlocks": [
+    "Compacted Coal"
+   ]
+  },
+  {
+   "id": "Research_Sulfur_ExperimentalPower_C",
+   "group": "Sulfur",
+   "name": "Experimental Power Generation",
+   "costs": [
+    {
+     "name": "Sulfur",
+     "count": 25
+    },
+    {
+     "name": "Modular Frame",
+     "count": 50
+    },
+    {
+     "name": "Rotor",
+     "count": 100
+    }
+   ],
+   "unlocks": []
+  },
+  {
+   "id": "Research_Sulfur_IonizedFuel_C",
+   "group": "Sulfur",
+   "name": "Ionized Fuel",
+   "costs": [
+    {
+     "name": "Desc_HardDrive_C",
+     "count": 1
+    },
+    {
+     "name": "Power Shard",
+     "count": 100
+    },
+    {
+     "name": "Packaged Rocket Fuel",
+     "count": 200
+    }
+   ],
+   "unlocks": [
+    "Ionized Fuel",
+    "Packaged Ionized Fuel",
+    "Unpackage Ionized Fuel"
+   ]
+  },
+  {
+   "id": "Research_Sulfur_RocketFuel_C",
+   "group": "Sulfur",
+   "name": "Rocket Fuel",
+   "costs": [
+    {
+     "name": "Desc_HardDrive_C",
+     "count": 1
+    },
+    {
+     "name": "Empty Fluid Tank",
+     "count": 10
+    },
+    {
+     "name": "Packaged Turbofuel",
+     "count": 100
+    }
+   ],
+   "unlocks": [
+    "Rocket Fuel",
+    "Packaged Rocket Fuel",
+    "Unpackage Rocket Fuel"
+   ]
+  },
+  {
+   "id": "Research_Sulfur_TurboFuel_C",
+   "group": "Sulfur",
+   "name": "Turbofuel",
+   "costs": [
+    {
+     "name": "Desc_HardDrive_C",
+     "count": 1
+    },
+    {
+     "name": "Compacted Coal",
+     "count": 15
+    },
+    {
+     "name": "Packaged Fuel",
+     "count": 50
+    }
+   ],
+   "unlocks": [
+    "Turbofuel",
+    "Packaged Turbofuel"
+   ]
+  }
+ ]
+}

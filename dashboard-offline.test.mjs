@@ -1,0 +1,96 @@
+import {chromium} from 'playwright-core'
+import {register} from './profile.test.mjs'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({channel:'msedge',headless:true})
+try{
+ const p=await browser.newPage({viewport:{width:3440,height:1240}})
+ p.setDefaultTimeout(7500)
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ let online=false
+ await p.route('**/api/dashboard',r=>r.fulfill(online?
+  {json:{session:'Test',at:Date.now(),missing:[],grids:[{made:105,used:80,capacity:130,id:1,peak:95,battery:null}],types:[],products:[]}}:
+  {status:503,json:{error:'offline'}}))
+ await register(p)
+ await p.getByRole('button',{name:'Productiedashboard',exact:true}).click()
+ const panel=p.locator('.monitor')
+ const retry=panel.getByText('Opnieuw verbinden',{exact:true})
+ await retry.waitFor()
+ assert.equal(await panel.locator('.body').evaluate(el=>el.inert),false)
+ for(const [width,height] of [[3440,1240],[1440,810],[390,680]]){
+  await p.setViewportSize({width,height})
+  await p.screenshot({path:'test-profile/offline-'+width+'.png'})
+  const box=await retry.boundingBox()
+  assert.ok(box.y+box.height<=height&&box.x+box.width<=width)
+ }
+ await p.setViewportSize({width:1440,height:810})
+ const calls=[]
+ const track=req=>{if(/api\/(record|trends|dashboard|frm)/.test(req.url()))calls.push(req.url())}
+ p.on('request',track)
+ await panel.getByText('Demo',{exact:true}).click()
+ await panel.locator('.demo-info').waitFor()
+ const curve=panel.locator('.chart polyline').last()
+ const first=await curve.getAttribute('points')
+ assert.equal(first.split(' ').length,61)
+ assert.equal(await panel.getByText('Metingen opslaan',{exact:true}).count(),0)
+ await panel.getByText('Machines',{exact:true}).click()
+ await panel.getByText('Constructor',{exact:true}).waitFor()
+ await panel.getByText('Opslag',{exact:true}).click()
+ await panel.getByText('Iron Ore',{exact:true}).waitFor()
+ await panel.getByText('Producten',{exact:true}).click()
+ await panel.evaluate(el=>el.scrollTop=0)
+ await p.screenshot({path:'test-profile/demo.png'})
+ await p.waitForFunction(old=>document.querySelector('.chart polyline:last-child')?.getAttribute('points')!==old,first,{timeout:14500})
+ await panel.getByText('Trends',{exact:true}).click()
+ await panel.getByLabel('Meetwaarde').selectOption('Iron Ingot')
+ for(const duration of [10,60,1440,10080,43200]){
+  await panel.getByLabel('Tijdvak').selectOption(String(duration))
+  await panel.locator('.history polyline').last().waitFor({state:'attached'})
+  assert.ok((await panel.locator('.history polyline').last().getAttribute('points')).split(' ').length>=61)
+ }
+ await panel.getByLabel('Tijdvak').selectOption('60')
+ await p.screenshot({path:'test-profile/demo-history.png'})
+ p.off('request',track)
+ assert.deepEqual(calls,[])
+ await panel.getByText('Demo stoppen').click()
+ await retry.waitFor()
+ console.log('Demo refresh, tables, history ranges and isolation OK')
+ await panel.getByText('Trends',{exact:true}).click()
+ await panel.getByText('Trendgrafiek',{exact:false}).first().waitFor()
+ await panel.getByText('Live overzicht').click()
+
+ assert.equal(await panel.locator('.body').evaluate(el=>el.inert),false)
+ await panel.getByText('Indelen',{exact:true}).click()
+ await panel.getByText('Stilstaande machines',{exact:true}).click()
+ await panel.getByLabel('Breedte Stilstaande machines').selectOption('6')
+ await panel.getByLabel('Stilstaande machines eerder').click()
+ await panel.getByLabel('Capaciteit verbergen').click()
+ await panel.locator('[data-widget=made] .editbar strong').dragTo(panel.locator('[data-widget=used]'))
+ const order=()=>panel.locator('[data-widget]').evaluateAll(els=>els.map(el=>el.dataset.widget))
+ assert.deepEqual(await order(),['used','made','active','power','transport','idle','products'])
+ await panel.locator('.palette small[role=status]').getByText('Opgeslagen',{exact:true}).or(panel.locator('.palette small[role=status]').filter({hasText:'Opgeslagen'})).first().waitFor()
+ await p.screenshot({path:'test-profile/widgets.png'})
+ await p.reload()
+ await p.getByRole('button',{name:'Productiedashboard',exact:true}).click()
+ await panel.getByText('Indelen',{exact:true}).click()
+ assert.deepEqual(await order(),['used','made','active','power','transport','idle','products'])
+ assert.equal(await panel.getByLabel('Breedte Stilstaande machines').inputValue(),'6')
+ await panel.getByText('Standaardindeling').click()
+ assert.equal((await order())[0],'made')
+ await panel.getByText('Klaar',{exact:true}).click()
+ await panel.getByLabel('Dashboard sluiten').click()
+ await p.getByRole('button',{name:'Productiedashboard',exact:true}).click()
+ await retry.waitFor()
+ online=true
+ await retry.click()
+ await panel.getByText('105 MW').waitFor()
+ assert.equal(await panel.locator('.body').evaluate(el=>el.inert),false)
+ online=false
+ await panel.getByLabel('Nu vernieuwen').click()
+ await retry.waitFor()
+ await panel.getByText(/FRM offline/).waitFor()
+ await panel.getByRole('button',{name:'Planner'}).click()
+ await p.locator('article').first().waitFor()
+ assert.deepEqual(errors,[])
+ console.log('Offline, trends, reconnect, lost connection and planner OK')
+}finally{await browser.close()}
