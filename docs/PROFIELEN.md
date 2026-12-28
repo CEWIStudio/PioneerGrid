@@ -40,12 +40,12 @@ De browsertests maken tijdelijke profielen in een aparte Docker-stack. De testge
 
 ```powershell
 npm.cmd run build
-node chain.test.mjs
+npm.cmd test
 $env:PIONEERGRID_PORT = '5181'
 docker compose -p pioneergridcheck up -d --build
-node scene.test.mjs
-node profile.test.mjs
-node smoke.mjs
+node tests/browser/scene.test.mjs
+node tests/browser/profile.test.mjs
+node tests/browser/smoke.mjs
 docker compose -p pioneergridcheck down
 Remove-Item Env:PIONEERGRID_PORT
 ```
@@ -70,4 +70,4 @@ Kies voor autosaves in Edge of Chrome de map van je speler onder %LOCALAPPDATA%\
 
 Voor live gegevens volstaat FICSIT Remote Monitoring. Activeer FRM in de game, laad de wereld en typ `/frm http start` in de spelchat. De Docker-service gebruikt de vaste host.docker.internal op poort 8080. Open de poort niet op internet. [FRM-webserver](https://docs.ficsit.app/ficsitremotemonitoring/latest/webserver.html).
 
-Het **Productiedashboard** toont de actieve spelsessie op deze pc. Gebruik **Metingen opslaan** om de actuele sessie te registreren voor de gekozen PioneerGrid-wereld. Bij wisselen van spelsessie stopt de registratie. Stroom wordt per tien seconden en productie per minuut bemonsterd. Een achtergrondtabblad kan minder vaak meten. Via **Trends** bekijk je tot dertig dagen historie in SQLite, ook als het spel uitstaat. De laatste dertig dagen worden bewaard in het bestaande Docker-volume profiles. Het live overzicht zelf bewaart geen gegevens zonder registratie. Het dashboard en het volgen van vrijgaven werken onafhankelijk van elkaar.
+Het **Productiedashboard** toont de actieve spelsessie op deze pc. Gebruik **Trends → Metingen opslaan** om de actuele sessie te registreren voor de gekozen PioneerGrid-wereld. Bij wisselen van spelsessie stopt de registratie. Stroom wordt per tien seconden en productie per minuut bemonsterd. Een achtergrondtabblad kan minder vaak meten. Via **Trends** bekijk je tot dertig dagen historie in SQLite, ook als het spel uitstaat. De laatste dertig dagen worden bewaard in het bestaande Docker-volume profiles. Het live overzicht zelf bewaart geen gegevens zonder registratie. Het dashboard en het volgen van vrijgaven werken onafhankelijk van elkaar.

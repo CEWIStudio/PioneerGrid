@@ -2,6 +2,7 @@ services:
   accounts:
     build:
       context: .
+      dockerfile: docker/Dockerfile
       target: accounts
     environment:
       PIONEERGRID_ORIGIN: ${PIONEERGRID_ORIGIN:-}
@@ -17,7 +18,9 @@ services:
     read_only: true
   editor:
     depends_on: [accounts]
-    build: .
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
     volumes:
       - ./public/maps:/usr/share/nginx/html/maps:ro
     ports:

@@ -1,5 +1,5 @@
 import {strict as assert} from 'node:assert'
-import {machine,link,calculateChain,example,amount,recipe} from './src/model.ts'
+import {machine,link,calculateChain,example,amount,recipe} from '../../src/model.ts'
 const {nodes,edges}=example()
 function output(p,n){
  const m=p.machines.get(n.id)
@@ -42,7 +42,7 @@ assert.equal(output(run(),steel),120)
 line.data.lanes=1
 iron.data.clock=100
 assert.equal(run().traffic.get(line.id).limited,false)
-const {dimension}=await import('./src/model.ts')
+const {dimension}=await import('../../src/model.ts')
 assert.equal(dimension(link('a','b','Water'),301).tier,2)
 assert.equal(dimension(link('a','b','Iron Ore'),1201).lanes,2)
 assert.equal(dimension(link('a','b','Water'),360,3).lanes,2)
@@ -51,7 +51,7 @@ assert.equal(dimension(link('a','b','Water'),360,6).tier,2)
 assert.equal(dimension(link('a','b','Iron Ore'),270,2).lanes,3)
 assert.equal(dimension(link('a','b','Iron Ore'),270,4).lanes,1)
 console.log('Transport OK')
-import {insert,simplify} from './src/junctions.ts'
+import {insert,simplify} from '../../src/junctions.ts'
 const src=machine('Iron Ore',0,0),dst=machine('Iron Ingot',540,0)
 const targets=Array.from({length:4},(_,i)=>machine('Iron Ingot',540,i*200+200))
 let graph={nodes:[src,dst,...targets],edges:[link(src.id,dst.id,'Iron Ore')]}
@@ -80,7 +80,7 @@ assert.equal(output(capped,dst),60)
 assert.equal(capped.traffic.get(trunk.id).limited,true)
 for(const e of merge.edges.filter(e=>e!==trunk))assert.equal(capped.traffic.get(e.id).actual,30)
 console.log('Begrensde merger OK')
-const {powerBudget}=await import('./src/model.ts')
+const {powerBudget}=await import('../../src/model.ts')
 const unit=machine('Coal Generator',0,0),water=machine('Water',0,0)
 const supplies=[link(coal.id,unit.id,'Coal'),link(water.id,unit.id,'Water')]
 assert.equal(powerBudget(calculateChain([unit],[])).produced,0)
@@ -91,7 +91,7 @@ water.data.clock=18.75
 assert.equal(powerBudget(calculateChain([unit,coal,water],supplies)).produced,37.5)
 assert.equal(powerBudget(calculateChain([machine('Iron Ore',0,0,2)],[])).balance,-10)
 console.log('Stroombalans OK')
-const {coalStation}=await import('./src/coal.ts')
+const {coalStation}=await import('../../src/coal.ts')
 for(const mk of [1,2,3])for(const purity of [.5,1,2])for(const deficit of [1,52,68.74,75,134.5,500,1300,2200]){
  const station=coalStation(deficit,mk,purity)
  assert.ok(station.budget.balance>=deficit-1e-7)
@@ -105,7 +105,7 @@ assert.equal(coalStation(52).generator.data.count,1)
 assert.equal(coalStation(70).generator.data.count,2)
 assert.equal(coalStation(500).generator.data.count,8)
 console.log('Kolencentrales OK')
-const {expansionAdvice}=await import('./src/coal.ts')
+const {expansionAdvice}=await import('../../src/coal.ts')
 const original=coalStation(52)
 const snapshot=JSON.stringify(original)
 const advice=expansionAdvice(original.nodes,original.edges,30)
@@ -122,7 +122,7 @@ const withCoal=calculateChain([...fork.nodes,coal],[...fork.edges,link(coal.id,s
 assert.equal(output(withCoal,dst),30)
 assert.equal(output(withCoal,steel),30)
 console.log('Advies en terugverdeling OK')
-const {changeShare,equalShares,outlet,kind}=await import('./src/model.ts')
+const {changeShare,equalShares,outlet,kind}=await import('../../src/model.ts')
 const manual=insert([src,dst,...targets],[link(src.id,dst.id,'Iron Ore')],link(src.id,targets[0].id,'Iron Ore'))
 const split=manual.nodes.find(n=>kind(n)==='split')
 const outs=manual.edges.filter(e=>e.source===split.id)
@@ -140,7 +140,7 @@ split.data.shares=changeShare(changeShare(split.data.shares,1,50),2,30)
 assert.deepEqual(split.data.shares,{1:50,2:30,3:20})
 for(const e of threeOut)assert.equal(calculateChain(three.nodes,three.edges).traffic.get(e.id).actual,split.data.shares[outlet(e)]*.6)
 console.log('Handmatige verdeling OK')
-const {movePort}=await import('./src/junctions.ts')
+const {movePort}=await import('../../src/junctions.ts')
 const swapped=movePort(three.nodes,three.edges,threeOut.find(e=>outlet(e)===1).id,true,3)
 const changed=calculateChain(swapped.nodes,swapped.edges)
 for(const e of threeOut)assert.equal(changed.traffic.get(e.id).actual,split.data.shares[outlet(e)]*.6)

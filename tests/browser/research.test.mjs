@@ -2,10 +2,10 @@ import {chromium} from 'playwright-core'
 import {register,url} from './profile.test.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {readSave} from './src/readSave.ts'
-import {imported,requirement,withProgress} from './src/unlocks.ts'
-import {byName,machineSteps} from './src/model.ts'
-import {through} from './src/progress.ts'
+import {readSave} from '../../src/readSave.ts'
+import {imported,requirement,withProgress} from '../../src/unlocks.ts'
+import {byName,machineSteps} from '../../src/model.ts'
+import {through} from '../../src/progress.ts'
 
 const p0={tier:2,milestones:through(2),alts:[]}
 const blocked=(p,name)=>{const r=byName.get(name);return requirement(p,r,machineSteps.get(r.machine))}

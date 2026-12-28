@@ -1,7 +1,7 @@
 import {chromium} from 'playwright-core'
 import {register} from './profile.test.mjs'
 import assert from 'node:assert/strict'
-import {marker} from './fleet.mjs'
+import {marker} from '../../server/fleet.mjs'
 const v={ID:'Truck1',location:{x:0,y:0},Route:[{Name:'Waypoint',IsStation:false},{Name:'Magazijn'}],NextStopIndex:0}
 assert.equal(marker(v,'truck').next,'Magazijn')
 assert.equal(marker(v,'truck').cargo.missing,true)

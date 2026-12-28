@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {observe,advance,rates} from './journeys.mjs'
+import {observe,advance,rates} from '../../server/journeys.mjs'
 const train={ID:'Train1',TimeTable:['A','B','C'].map(StationName=>({StationName})),TimeTableIndex:0}
 const truck={ID:'BP_Truck_12',Route:[{Name:'A'},{Name:'Waypoint',IsStation:false},{Name:'B'}],NextStopIndex:1}
 assert.equal(observe(truck,'truck').index,1)

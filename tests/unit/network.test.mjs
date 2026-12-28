@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
-import {machine} from './src/model.ts'
-import {network} from './src/network.ts'
+import {machine} from '../../src/model.ts'
+import {network} from '../../src/network.ts'
 const item='Iron Ore'
 const first=machine(item,0,0),second=machine(item,0,300)
 const local=machine('Iron Ingot',300,0)
@@ -27,7 +27,7 @@ assert.equal(full.rates.get('B'),30)
 assert.equal(full.sites.get('producer').outputs.find(p=>p.item===item).left,0)
 console.log('Local use, multiple producers, two destinations and remaining balance OK')
 
-import {freight} from './src/freight.ts'
+import {freight} from '../../src/freight.ts'
 const base={id:'line',source:'producer',target:'A',item}
 const plan=(settings,demand=120)=>freight({...base,...settings},demand,{tier:-1,alts:[]})
 assert.equal(plan({mode:'belt',tier:1}).limited,true)

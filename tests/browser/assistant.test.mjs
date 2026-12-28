@@ -1,6 +1,6 @@
 import {chromium} from 'playwright-core'
 import {register,url} from './profile.test.mjs'
-import {extras} from './src/advice.ts'
+import {extras} from '../../src/advice.ts'
 import assert from 'node:assert/strict'
 assert.equal(url,'http://127.0.0.1:5181')
 const browser=await chromium.launch({channel:'msedge',headless:true})

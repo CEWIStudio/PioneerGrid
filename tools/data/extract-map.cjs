@@ -1,5 +1,5 @@
 const fs=require('fs')
-const m=require('./map-source.json').options
+const m=require('../../map-source.json').options
 const layers=m.slice(0,2).flatMap((tab,i)=>tab.options.filter(o=>!o.name.includes('Unknown')).map(o=>({
  name:o.name+(i&&o.name!=='Geysers'?' · put':''),icon:o.name,
  points:o.options.filter(l=>l.markers.length).flatMap(l=>l.markers.map(p=>({x:Math.round(p.x),y:Math.round(p.y),z:Math.round(p.z),q:l.layerId.endsWith('Impure')?0:l.layerId.endsWith('Normal')?1:2})))

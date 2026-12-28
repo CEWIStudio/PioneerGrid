@@ -1,7 +1,7 @@
 import {chromium} from 'playwright-core'
 import {register,url} from './profile.test.mjs'
-import {dashboard} from './monitor.mjs'
-import {site} from './fleet.mjs'
+import {dashboard} from '../../server/monitor.mjs'
+import {site} from '../../server/fleet.mjs'
 import assert from 'node:assert/strict'
 assert.equal(url,'http://127.0.0.1:5181')
 const miners=[

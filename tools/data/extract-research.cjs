@@ -3,8 +3,8 @@ const fs=require('node:fs')
 const bytes=fs.readFileSync(process.argv[2])
 const all=JSON.parse(bytes.toString(bytes[1]===254?'utf16le':'utf8').replace(/^\uFEFF/,'')).flatMap(c=>c.Classes)
 const names=new Map(all.map(x=>[x.ClassName,x.mDisplayName]))
-const game=require('./src/game.json')
-const steps=require('./src/milestones.json')
+const game=require('../../src/game.json')
+const steps=require('../../src/milestones.json')
 const hub={},alternates={},research=[]
 const norm=s=>s.replace(/^Alternate: /,'').toLowerCase().replace(/s$/,'')
 const groups={AlienOrganisms:'Alien Organisms',AlienTech:'Alien Technology',PowerSlugs:'Power Slugs',XMas:'FICSMAS'}

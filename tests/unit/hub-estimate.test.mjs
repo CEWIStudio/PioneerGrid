@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {estimate,duration} from './src/hubEstimate.ts'
+import {estimate,duration} from '../../src/hubEstimate.ts'
 const costs=[{name:'Concrete',total:200,left:170}]
 const products=[{name:'Concrete',stock:50,made:45,used:15}]
 function row(items,missing=[],p=products){return estimate(costs,p,missing,items)[0]}

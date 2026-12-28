@@ -24,6 +24,6 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
-    "test": "node advice.test.mjs && node hub-estimate.test.mjs && node journeys.test.mjs && node network.test.mjs"
+    "test": "node --test tests/unit/*.test.mjs"
   }
 }

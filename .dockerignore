@@ -6,10 +6,5 @@
 !src/
 !public/
 public/maps/
-!nginx.conf
-!server.mjs
-!monitor.mjs
-!history.mjs
-!journeys.mjs
-!fleet.mjs
-!teams.mjs
+!server/
+!docker/nginx.conf

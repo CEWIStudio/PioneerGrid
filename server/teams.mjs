@@ -1,4 +1,4 @@
-import {parse} from './src/network.ts'
+import {parse} from '../src/network.ts'
 import {randomUUID} from 'node:crypto'
 import {isDeepStrictEqual as equal} from 'node:util'
 const roles=['viewer','editor','admin']

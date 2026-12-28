@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
-import {forecast,rank,rawNeeds,margin} from './src/advice.ts'
-import {dashboard} from './monitor.mjs'
+import {forecast,rank,rawNeeds,margin} from '../../src/advice.ts'
+import {dashboard} from '../../server/monitor.mjs'
 const steps=[30,5,0].map((left,i)=>({name:'Test'+i,done:false,locked:i===2,costs:[{name:'Concrete',left}]}))
 const bags=[{items:{Concrete:1}},{items:{Concrete:2}}]
 const products=[{name:'Concrete',stock:2,made:10,used:5}]

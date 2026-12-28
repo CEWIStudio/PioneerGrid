@@ -1,6 +1,6 @@
 import {register} from './profile.test.mjs'
 import {chromium} from 'playwright-core'
-import {site} from './fleet.mjs'
+import {site} from '../../server/fleet.mjs'
 import assert from 'node:assert/strict'
 const b=await chromium.launch({channel:'msedge',headless:true})
 try{
