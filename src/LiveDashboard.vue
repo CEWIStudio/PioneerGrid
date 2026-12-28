@@ -6,7 +6,7 @@ import Insight from './Insight.vue'
 import {useAdvice} from './useAdvice'
 import {extras,type Issue} from './advice'
 import {computed,watch,ref,onUnmounted,inject} from 'vue'
-import {MapPinned,Activity,PanelsTopLeft,RefreshCw,X,Zap,Factory,Boxes,TrainFront} from '@lucide/vue'
+import {Clock3,MapPinned,Activity,PanelsTopLeft,RefreshCw,X,Zap,Factory,Boxes,TrainFront} from '@lucide/vue'
 import HubMilestones,{type HubStep,type Bag} from './HubMilestones.vue'
 import {tiers} from './progress'
 import ProductFilter from './ProductFilter.vue'
@@ -60,7 +60,10 @@ function toggleRecord(){
  }
 }
 type Grid={id:number,made:number,used:number,capacity:number,peak:number,trip:boolean,battery:number|null}
-type Data={machines?:MachineRow[],issues?:Issue[],session:string,at:number,missing:string[],grids?:Grid[],
+function playtime(seconds:number){
+ return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':')
+}
+type Data={playSeconds?:number|null,paused?:boolean,machines?:MachineRow[],issues?:Issue[],session:string,at:number,missing:string[],grids?:Grid[],
  products:{name:string,made:number,used:number,max:number,stock:number}[],
  types:{name:string,count:number,active:number,paused:number,power:number}[],
  storage?:number,generators?:number,trains?:number,derailed?:number,drones?:number,vehicles?:number,coupons?:number,
@@ -221,6 +224,10 @@ onUnmounted(()=>{recording.value='';close()})
     <button v-else-if="liveTier&&liveTier.session===data.session" class="tier" @click="openHub()" aria-haspopup="dialog" :title="'Hoogste toegankelijke tier via FRM · '+liveTier.done+' van '+liveTier.total+' mijlpalen afgerond'">{{tr('t/m Tier')}} {{liveTier.tier}} {{tierStale?'!':'▾'}}</button>
     <small v-else-if="world.progress.tier>=0&&world.name===data.session" class="tier">{{tr('Tier')}} {{world.progress.tier}} {{tr('· planner')}}</small>
    </span>
+   <span v-if="data?.playSeconds!=null" class="playtime" :title="tr('Totale speeltijd van deze wereld')">
+    <Clock3 aria-hidden="true"/>{{tr('Speeltijd')}} <b>{{playtime(data.playSeconds)}}</b>
+    <em v-if="offline">{{tr('Laatste meting')}}</em><em v-else-if="data.paused">{{tr('Gepauzeerd')}}</em>
+   </span>
    <small role="status">{{demo?tr('Demomodus'):offline?(data?tr('Verbinding verbroken · laatste meting'):tr('Niet verbonden')):busy?tr('Ophalen…'):'Live'}} {{data?new Date(data.at).toLocaleTimeString(language):''}}</small>
    <button :disabled="busy" :aria-label="tr('Nu vernieuwen')" @click="refresh"><RefreshCw/></button>
    <button :aria-label="tr('Dashboard sluiten')" @click="panel?.close()"><X/></button>
@@ -338,6 +345,10 @@ onUnmounted(()=>{recording.value='';close()})
 .top small,.tools input{margin-left:auto}
 .top small,.legend span,.row b{color:var(--mint)}
 .top span{overflow-wrap:anywhere}
+.playtime{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#acc3d4}
+.playtime svg{width:15px;height:15px;color:var(--amber)}
+.playtime b{font-variant-numeric:tabular-nums;color:#e6edf7}
+.playtime em{font-style:normal;color:var(--amber)}
 h1{font-size:20px;margin:0}
 .monitor.blocked[open]{display:flex;flex-direction:column}
 .blocked>.top,.blocked>.record{flex:none}

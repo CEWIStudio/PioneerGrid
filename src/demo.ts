@@ -15,6 +15,7 @@ const setup=lines.map(([name,count,group])=>({r:byName.get(name)!,count,group}))
 const stocks=[3320,1250,2240,4160,8820,670,350,186,118,1820,2100,7820,1830,4120,2740,845,1220,2540,1650,265,0]
 type Product={name:string,made:number,max:number,used:number,stock:number}
 type Machine={name:string,count:number,active:number,paused:number,power:number}
+const demoStart=Date.now()
 export function demoData(at:number){
  const t=at/1000
  const products=new Map<string,Product>(),types=new Map<string,Machine>()
@@ -46,7 +47,7 @@ export function demoData(at:number){
   const used=draw*(i?.32:.68)+(i?40:95)+25*Math.sin(t/13+i)
   return {id:i+1,made,used,capacity:coal*75+300,peak:i?780:1490,trip:false,battery:i?92:100}
  })
- return {at,session,grids,products:[...products.values()],types:[...types.values()],missing:[],
+ return {at,session,playSeconds:Math.max(0,86*3600+25*60+Math.floor((at-demoStart)/1000)),grids,products:[...products.values()],types:[...types.values()],missing:[],
   generators:26,trains:6,vehicles:9,drones:4,derailed:0,storage:58,coupons:47,
   elevator:[{name:'Modular Engine',total:500,left:146},{name:'Adaptive Control Unit',total:100,left:32},{name:'Versatile Framework',total:2500,left:620}]}
 }

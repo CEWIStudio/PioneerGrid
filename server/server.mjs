@@ -294,9 +294,11 @@ app.get('/api/dashboard',{config:{rateLimit:{max:18,timeWindow:60000}}},async(re
   const info=await monitor('getSessionInfo')
   const record=Array.isArray(info)?info[0]:info
   if(result.session!==record?.SessionName||!discover(s,result.session,record.Seed,[]))throw Error()
-  state.snapshot=result
-  discover.remember(s,'dashboard',result)
-  return result
+  const seconds=record.TotalPlayDuration
+  const snapshot={...result,playSeconds:Number.isFinite(seconds)&&seconds>=0?Math.floor(seconds):null,paused:record.IsPaused===true}
+  state.snapshot=snapshot
+  discover.remember(s,'dashboard',snapshot)
+  return snapshot
  }catch{return reply.code(503).send({error:'Geen actieve FRM-sessie.'})}
 })
 app.get('/api/profile',async req=>{

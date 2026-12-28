@@ -3473,5 +3473,15 @@
   "Last reading",
   "Letzte Messung",
   "Última medición"
+ ],
+ "Speeltijd": [
+  "Playtime",
+  "Spielzeit",
+  "Tiempo de juego"
+ ],
+ "Totale speeltijd van deze wereld": [
+  "Total playtime for this world",
+  "Gesamte Spielzeit dieser Welt",
+  "Tiempo de juego total de este mundo"
  ]
 }
