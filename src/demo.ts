@@ -18,6 +18,7 @@ type Machine={name:string,count:number,active:number,paused:number,power:number}
 const demoStart=Date.now()
 export function demoData(at:number){
  const t=at/1000
+ const flows=new Map<string,import('./bottlenecks').Flow>()
  const products=new Map<string,Product>(),types=new Map<string,Machine>()
  let draw=0
  for(const [i,{r,count,group}] of setup.entries()){
@@ -33,11 +34,19 @@ export function demoData(at:number){
   types.set(r.machine,m)
   for(const {item,rate} of [...r.outputs,...r.inputs]){
    const p=products.get(item)??{name:item,made:0,max:0,used:0,stock:0}
+   const flow=flows.get(item)??{name:item,made:0,used:0,supply:0,demand:0,sources:[],consumers:[]}
+   flows.set(item,flow)
    if(rate>0){
+    flow.supply!+=available*rate
+    flow.made!+=active*rate
     p.max+=count*rate
     p.made+=active*rate
     p.stock=Math.round(stocks[i]*(1+.12*Math.sin(t/310+phase)))
-   }else p.used-=rate*active
+   }else{
+    flow.demand!-=available*rate
+    flow.used!-=active*rate
+    p.used-=rate*active
+   }
    products.set(item,p)
   }
  }
@@ -47,7 +56,7 @@ export function demoData(at:number){
   const used=draw*(i?.32:.68)+(i?40:95)+25*Math.sin(t/13+i)
   return {id:i+1,made,used,capacity:coal*75+300,peak:i?780:1490,trip:false,battery:i?92:100}
  })
- return {at,session,playSeconds:Math.max(0,86*3600+25*60+Math.floor((at-demoStart)/1000)),grids,products:[...products.values()],types:[...types.values()],missing:[],
+ return {at,session,flows:[...flows.values()],playSeconds:Math.max(0,86*3600+25*60+Math.floor((at-demoStart)/1000)),grids,products:[...products.values()],types:[...types.values()],missing:[],
   generators:26,trains:6,vehicles:9,drones:4,derailed:0,storage:58,coupons:47,
   elevator:[{name:'Modular Engine',total:500,left:146},{name:'Adaptive Control Unit',total:100,left:32},{name:'Versatile Framework',total:2500,left:620}]}
 }

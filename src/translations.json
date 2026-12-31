@@ -441,7 +441,7 @@
  ],
  "Parallelle lijnen": [
   "Parallel lines",
-  "Parallele Leitungen",
+  "Parallele Linien",
   "Líneas paralelas"
  ],
  "Rood geeft een te lage capaciteit aan. Een stip boven het type betekent dat je het zelf hebt gekozen.": [
@@ -3483,5 +3483,390 @@
   "Total playtime for this world",
   "Gesamte Spielzeit dieser Welt",
   "Tiempo de juego total de este mundo"
+ ],
+ "Filters wissen": [
+  "Clear filters",
+  "Filter löschen",
+  "Borrar filtros"
+ ],
+ "Alle statussen": [
+  "All statuses",
+  "Alle Status",
+  "Todos los estados"
+ ],
+ "Inclusief pauze": [
+  "Including paused",
+  "Inkl. pausiert",
+  "Incluye pausadas"
+ ],
+ "Verlaag de belasting of voeg opwekking toe en herstel de zekering.": [
+  "Reduce load or add generation, then reset the fuse.",
+  "Last reduzieren oder Erzeugung erhöhen, dann Sicherung zurücksetzen.",
+  "Reduce la carga o aumenta la generación y restablece el fusible."
+ ],
+ "Sluit de machine aan op een actief stroomnet.": [
+  "Connect the machine to a powered grid.",
+  "Maschine an ein aktives Stromnetz anschließen.",
+  "Conecta la máquina a una red activa."
+ ],
+ "Controleer de stroomtoevoer en de schakelaars van dit net.": [
+  "Check power and switches on this grid.",
+  "Stromversorgung und Schalter dieses Netzes prüfen.",
+  "Comprueba el suministro y los interruptores de esta red."
+ ],
+ "Kies een recept en sluit de benodigde invoer aan.": [
+  "Select a recipe and connect its inputs.",
+  "Rezept wählen und Eingänge anschließen.",
+  "Elige una receta y conecta las entradas."
+ ],
+ "Volg de aanvoer terug naar de producent. Controleer splitsingen en ontbrekende ingrediënten.": [
+  "Trace the supply back to the producer. Check splitters and missing ingredients.",
+  "Zufuhr zum Hersteller zurückverfolgen. Verteiler und fehlende Zutaten prüfen.",
+  "Sigue el suministro hasta el productor. Revisa los divisores y los ingredientes que faltan."
+ ],
+ "Controleer vrije opslag en afnemers voordat je de productie verhoogt.": [
+  "Check free storage and consumers before increasing production.",
+  "Vor der Produktionssteigerung freien Lagerplatz und Abnehmer prüfen.",
+  "Comprueba el espacio libre y los consumidores antes de aumentar la producción."
+ ],
+ "Knelpuntanalyse": [
+  "Bottleneck analysis",
+  "Engpassanalyse",
+  "Análisis de cuellos de botella"
+ ],
+ "Knelpunt": [
+  "Bottleneck",
+  "Engpass",
+  "Cuello de botella"
+ ],
+ "Vorige": [
+  "Previous",
+  "Zurück",
+  "Anterior"
+ ],
+ "Volgende": [
+  "Next",
+  "Weiter",
+  "Siguiente"
+ ],
+ "Huidig": [
+  "Current",
+  "Aktuell",
+  "Actual"
+ ],
+ "Betrokken machines": [
+  "Affected machines",
+  "Betroffene Maschinen",
+  "Máquinas implicadas"
+ ],
+ "Wereldtotaal zonder gepauzeerde machines. Brandstof en transport vallen buiten de balans.": [
+  "World totals exclude paused machines, fuel and transport.",
+  "Weltweit ohne pausierte Maschinen, Brennstoff und Transport.",
+  "Total mundial sin máquinas en pausa, combustible ni transporte."
+ ],
+ "Geen knelpunt aantoonbaar met deze meting.": [
+  "No bottleneck evident in this reading.",
+  "Diese Messung zeigt keinen eindeutigen Engpass.",
+  "No se detectan cuellos de botella en esta medición."
+ ],
+ "Mogelijk transportprobleem": [
+  "Possible transport issue",
+  "Mögliches Transportproblem",
+  "Posible problema de transporte"
+ ],
+ "Volle uitvoer en lege invoer voor hetzelfde product. Controleer of de locaties verbonden zijn en volg de route langs splitsingen en buffers.": [
+  "Full output and empty input for the same product. Check whether the sites are connected and trace the route through splitters and buffers.",
+  "Voller Ausgang und leerer Eingang für dasselbe Produkt. Verbindung zwischen den Standorten, Verteiler und Puffer prüfen.",
+  "Salida llena y entrada vacía del mismo producto. Comprueba si hay conexión y revisa los divisores y depósitos de la ruta."
+ ],
+ "Te weinig capaciteit bij volle belasting": [
+  "Insufficient capacity at full load",
+  "Zu wenig Kapazität bei Volllast",
+  "Capacidad insuficiente a plena carga"
+ ],
+ "Controleer eerst gepauzeerde producenten. Verhoog daarna zo nodig de toevoer of verlaag de vraag.": [
+  "Check paused producers first. Then increase supply or reduce demand as needed.",
+  "Zuerst pausierte Hersteller prüfen. Bei Bedarf Zufuhr erhöhen oder Bedarf senken.",
+  "Revisa primero los productores en pausa. Después aumenta el suministro o reduce la demanda si es necesario."
+ ],
+ "Verbruik hoger dan productie": [
+  "Consumption exceeds production",
+  "Verbrauch übersteigt Produktion",
+  "El consumo supera la producción"
+ ],
+ "De bestaande capaciteit dekt het huidige verbruik. Controleer stilstand, invoer en afvoer bij de producenten.": [
+  "Installed capacity covers current consumption. Check idle producers, inputs and outputs.",
+  "Die Kapazität deckt den aktuellen Verbrauch. Stillstand, Zu- und Abfuhr bei den Herstellern prüfen.",
+  "La capacidad cubre el consumo actual. Revisa paradas, entradas y salidas de los productores."
+ ],
+ "Controleer de aanvoer en de voorraad voordat je uitbreidt.": [
+  "Check supply and inventory before expanding.",
+  "Vor dem Ausbau Zufuhr und Bestand prüfen.",
+  "Comprueba el suministro y las existencias antes de ampliar."
+ ],
+ "Lift te traag bij volle belasting": [
+  "Lift too slow at full load",
+  "Aufzug bei Volllast zu langsam",
+  "Elevador lento a plena carga"
+ ],
+ "Band te traag bij volle belasting": [
+  "Belt too slow at full load",
+  "Band bei Volllast zu langsam",
+  "Cinta lenta a plena carga"
+ ],
+ "Controleer ook de andere segmenten op deze route.": [
+  "Check the other segments on this route too.",
+  "Auch die übrigen Abschnitte dieser Strecke prüfen.",
+  "Revisa también los demás tramos de esta ruta."
+ ],
+ "Verdeel de stroom over parallelle lijnen.": [
+  "Split the flow across parallel lines.",
+  "Materialfluss auf parallele Linien verteilen.",
+  "Reparte el flujo entre líneas paralelas."
+ ],
+ "Banden en liften": [
+  "Belts and lifts",
+  "Bänder und Aufzüge",
+  "Cintas y elevadores"
+ ],
+ "gecontroleerd": [
+  "checked",
+  "geprüft",
+  "revisados"
+ ],
+ "Verbindingen of debieten deels onbekend": [
+  "Some connections or rates unavailable",
+  "Verbindungen oder Raten teilweise unbekannt",
+  "Faltan conexiones o caudales"
+ ],
+ "Capaciteit / benodigd bij volle belasting": [
+  "Capacity / required at full load",
+  "Kapazität / Bedarf bei Volllast",
+  "Capacidad / demanda a plena carga"
+ ],
+ "Begin op kaart": [
+  "Show start on map",
+  "Startpunkt auf Karte",
+  "Ver inicio en mapa"
+ ],
+ "Fabriek in 3D": [
+  "3D factory",
+  "3D-Fabrik",
+  "Fábrica en 3D"
+ ],
+ "gebouw": [
+  "building",
+  "Gebäude",
+  "edificio"
+ ],
+ "gebouwen": [
+  "buildings",
+  "Gebäude",
+  "edificios"
+ ],
+ "Middelpunt": [
+  "Center",
+  "Mittelpunkt",
+  "Centro"
+ ],
+ "Straal": [
+  "Radius",
+  "Radius",
+  "Radio"
+ ],
+ "Verdiepingen": [
+  "Floors",
+  "Etagen",
+  "Plantas"
+ ],
+ "Alle verdiepingen": [
+  "All floors",
+  "Alle Etagen",
+  "Todas las plantas"
+ ],
+ "Extra tussenruimte": [
+  "Extra spacing",
+  "Zusatzabstand",
+  "Espacio adicional"
+ ],
+ "Schematische modellen en rechte verbindingen. Hoogtelagen zijn geschat.": [
+  "Schematic models and straight links. Floors are estimated.",
+  "Schematische Modelle und gerade Verbindungen. Etagen sind geschätzt.",
+  "Modelos esquemáticos y conexiones rectas. Las plantas son estimadas."
+ ],
+ "Overzicht": [
+  "Overview",
+  "Übersicht",
+  "Vista general"
+ ],
+ "Bovenaanzicht": [
+  "Top view",
+  "Draufsicht",
+  "Vista superior"
+ ],
+ "Lift": [
+  "Lift",
+  "Aufzug",
+  "Elevador"
+ ],
+ "Transportband": [
+  "Conveyor belt",
+  "Förderband",
+  "Cinta transportadora"
+ ],
+ "Demo starten": [
+  "Start demo",
+  "Demo starten",
+  "Iniciar demo"
+ ],
+ "3D vereist WebGL 2.": [
+  "3D requires WebGL 2.",
+  "3D benötigt WebGL 2.",
+  "3D requiere WebGL 2."
+ ],
+ "Geen gebouwen met hoogte in deze selectie.": [
+  "No buildings with elevation data in this selection.",
+  "Keine Gebäude mit Höhendaten in dieser Auswahl.",
+  "No hay edificios con datos de altura en esta selección."
+ ],
+ "Slepen om te draaien · Rechts slepen om te verschuiven · Scrollen om te zoomen": [
+  "Drag to rotate · Right-drag to pan · Scroll to zoom",
+  "Ziehen zum Drehen · Rechts ziehen zum Verschieben · Scrollen zum Zoomen",
+  "Arrastra para girar · Arrastra con el botón derecho para desplazar · Desplázate para acercar"
+ ],
+ "Funderingen": [
+  "Foundations",
+  "Fundamente",
+  "Cimientos"
+ ],
+ "Lokale save": [
+  "Local save",
+  "Lokaler Spielstand",
+  "Partida local"
+ ],
+ "Terug naar FRM": [
+  "Back to FRM",
+  "Zurück zu FRM",
+  "Volver a FRM"
+ ],
+ "GLB voor dit type": [
+  "GLB for this type",
+  "GLB für diesen Typ",
+  "GLB para este tipo"
+ ],
+ "Model geladen": [
+  "Model loaded",
+  "Modell geladen",
+  "Modelo cargado"
+ ],
+ "Geen ondersteunde gebouwen gevonden of ongeldige save.": [
+  "No supported buildings found or invalid save.",
+  "Keine unterstützten Gebäude oder ungültiger Spielstand.",
+  "No hay edificios compatibles o la partida no es válida."
+ ],
+ "Gebruik een zelfstandig GLB-bestand tot 64 MB.": [
+  "Choose a self-contained GLB up to 64 MB.",
+  "Eigenständige GLB-Datei bis 64 MB auswählen.",
+  "Elige un GLB autónomo de hasta 64 MB."
+ ],
+ "Controleer het verkende gebied op de wereldkaart.": [
+  "Check the explored area on the world map.",
+  "Erkundetes Gebiet auf der Weltkarte prüfen.",
+  "Comprueba la zona explorada en el mapa."
+ ],
+ "Modellen zijn schematisch tenzij je een GLB kiest. Zonder routepunten zijn banden recht.": [
+  "Models are schematic unless you load a GLB. Belts without path data are straight.",
+  "Modelle sind schematisch, sofern keine GLB geladen ist. Bänder ohne Routenpunkte sind gerade.",
+  "Modelos esquemáticos salvo si cargas un GLB. Las cintas sin puntos de ruta son rectas."
+ ],
+ "Laden…": [
+  "Loading…",
+  "Laden…",
+  "Cargando…"
+ ],
+ "Dak verbergen": [
+  "Hide roof",
+  "Dach ausblenden",
+  "Ocultar techo"
+ ],
+ "Lokale modellen": [
+  "Local models",
+  "Lokale Modelle",
+  "Modelos locales"
+ ],
+ "GLB-modellen koppelen": [
+  "Link GLB models",
+  "GLB-Modelle verknüpfen",
+  "Vincular modelos GLB"
+ ],
+ "Lokale modelopslag is niet beschikbaar.": [
+  "Local model storage unavailable.",
+  "Lokaler Modellspeicher nicht verfügbar.",
+  "Almacenamiento local de modelos no disponible."
+ ],
+ "Sommige bestanden zijn ongeldig of dubbel.": [
+  "Some files are invalid or duplicates.",
+  "Einige Dateien sind ungültig oder doppelt.",
+  "Algunos archivos no son válidos o están duplicados."
+ ],
+ "Koppeling op bestandsnaam, bijvoorbeeld Smelter.glb of Build_MinerMk2_C.glb. Opgeslagen in deze browser voor alle profielen op dit adres.": [
+  "Matched by filename, e.g. Smelter.glb or Build_MinerMk2_C.glb. Saved in this browser for all profiles at this address.",
+  "Zuordnung nach Dateiname, z. B. Smelter.glb oder Build_MinerMk2_C.glb. In diesem Browser für alle Profile unter dieser Adresse gespeichert.",
+  "Se vinculan por nombre, por ejemplo Smelter.glb o Build_MinerMk2_C.glb. Se guardan en este navegador para todos los perfiles de esta dirección."
+ ],
+ "Gedeelde modellen": [
+  "Shared models",
+  "Geteilte Modelle",
+  "Modelos compartidos"
+ ],
+ "GLB delen met iedereen": [
+  "Share GLB with everyone",
+  "GLB mit allen teilen",
+  "Compartir GLB con todos"
+ ],
+ "Voor alle ingelogde gebruikers. Gedeelde modellen hebben voorrang op lokale modellen.": [
+  "For all signed-in users. Shared models take priority over local models.",
+  "Für alle angemeldeten Benutzer. Geteilte Modelle haben Vorrang vor lokalen Modellen.",
+  "Para todos los usuarios conectados. Los modelos compartidos tienen prioridad sobre los locales."
+ ],
+ "Bibliotheek niet bereikbaar.": [
+  "Library unavailable.",
+  "Bibliothek nicht erreichbar.",
+  "Biblioteca no disponible."
+ ],
+ "Gedeeld model laden mislukt.": [
+  "Failed to load shared model.",
+  "Geteiltes Modell konnte nicht geladen werden.",
+  "No se pudo cargar el modelo compartido."
+ ],
+ "Gedeeld model voor iedereen vervangen?": [
+  "Replace shared model for everyone?",
+  "Geteiltes Modell für alle ersetzen?",
+  "¿Reemplazar el modelo compartido para todos?"
+ ],
+ "Gedeeld model voor iedereen verwijderen?": [
+  "Delete shared model for everyone?",
+  "Geteiltes Modell für alle löschen?",
+  "¿Eliminar el modelo compartido para todos?"
+ ],
+ "Niet alle modellen zijn gedeeld. Controleer het GLB-bestand en de opslagruimte.": [
+  "Some models could not be shared. Check the GLB file and storage space.",
+  "Einige Modelle konnten nicht geteilt werden. GLB-Datei und Speicherplatz prüfen.",
+  "No se pudieron compartir todos los modelos. Comprueba el archivo GLB y el almacenamiento."
+ ],
+ "Modellen gedeeld": [
+  "Models shared",
+  "Modelle geteilt",
+  "Modelos compartidos"
+ ],
+ "Delen": [
+  "Share",
+  "Teilen",
+  "Compartir"
+ ],
+ "Verwijderen mislukt.": [
+  "Deletion failed.",
+  "Löschen fehlgeschlagen.",
+  "Error al eliminar."
  ]
 }

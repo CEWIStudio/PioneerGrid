@@ -31,6 +31,7 @@ try{
  const player=site({ID:'P',Name:'Player',location,Online:true,Inventory:[]},'player')
  assert.equal(site({...player,location,Online:false},'player'),undefined)
  await p.route('**/api/fleet',r=>r.fulfill({json:{session:'Map',vehicles:[player],missing:[]}}))
+ await p.route('**/api/exploration?*',r=>r.fulfill({json:{scope:'map',cursor:1,points:[[location.x,location.y]]}}))
  await p.route('**/api/sites',r=>r.fulfill({json:{session:'Map',sites:[machine,storage],missing:[]}}))
  await p.locator('.monitor .top').getByText('Wereldkaart').click()
  await p.locator('.locate').click()

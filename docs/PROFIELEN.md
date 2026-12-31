@@ -32,7 +32,7 @@ De editor luistert op de lokale loopback-interface via HTTP. De accountserver he
 
 De server gebruikt Argon2id voor wachtwoorden, TOTP met detectie van hergebruik, versleutelde MFA-geheimen en gehashte herstelcodes. Sessies verlopen na acht uur en eindigen bij herstart van de accountserver. Schrijfconflicten tussen tabbladen worden gemeld. Wacht tot **Opgeslagen** verschijnt. Het profiel heeft een maximale verzoekgrootte van 12 MiB.
 
-Maak voor een consistente back-up de containers tijdelijk stil met `docker compose stop`. Bewaar een kopie van beide Docker-volumes **profiles** (SQLite met de plannen) en **keys** (MFA-sleutel) op een beveiligde plek. Start daarna met `docker compose start`. Verwijder deze volumes niet. Een fabrieksexport bevat alleen de gekozen fabriek. Wie de volumes kan lezen, kan ook bij de plannen.
+Maak voor een consistente back-up de containers tijdelijk stil met `docker compose stop`. Bewaar een kopie van alle drie de Docker-volumes **profiles** (accounts, plannen en metingen), **keys** (MFA-sleutel) en **models** (gedeelde 3D-modellen) op een beveiligde plek. Start daarna met `docker compose start`. Verwijder deze volumes niet. Een fabrieksexport bevat alleen de gekozen fabriek. Wie de volumes kan lezen, kan ook bij de plannen.
 
 ## Controles in PowerShell
 

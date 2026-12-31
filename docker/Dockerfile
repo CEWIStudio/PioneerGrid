@@ -7,7 +7,7 @@ RUN npm run build
 FROM node:24-alpine AS accounts
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci --omit=dev --no-audit --no-fund && mkdir /data /keys && chown node:node /data /keys
+RUN npm ci --omit=dev --no-audit --no-fund && mkdir /data /keys /models && chown node:node /data /keys /models
 COPY server/ ./server/
 COPY src/network.ts src/junctions.ts src/model.ts src/freight.ts src/progress.ts src/game.json src/stacks.json src/milestones.json ./src/
 USER node

@@ -6,10 +6,12 @@ import {fmt,transport,recipes} from './model'
 import JourneyPanel from './JourneyPanel.vue'
 import {api} from './account'
 import {demoHistory} from './demo'
+import Bottlenecks from './Bottlenecks.vue'
+import type {MachineTarget} from './machines'
 import type {Advice} from './useAdvice'
 import type {Extra} from './advice'
 const props=defineProps<{a:Advice,kind:Extra,title:string,world:string,saved:number}>()
-defineEmits<{goal:[id:string],map:[]}>()
+defineEmits<{goal:[id:string],map:[],locate:[target:MachineTarget]}>()
 const machines=[...new Map(recipes.filter(r=>r.mw>0&&!r.alt&&!r.machine.includes('Particle')).map(r=>[r.machine,r.mw]))]
 const machine=ref('Constructor')
 const mw=computed(()=>machines.find(([name])=>name===machine.value)?.[1]??4)
@@ -56,8 +58,9 @@ const goalTime=(s:number)=>!s?tr('Voldoende'):Number.isFinite(s)?'≈ '+Math.cei
   <small v-if="!a.d">{{tr('Nog geen meting')}}</small>
   <template v-else-if="kind==='assistant'||kind==='next'">
    <div v-if="kind==='assistant'&&a.alerts.length" class="line warn"><strong>{{tr(a.alerts[0].title)}}</strong>{{a.alerts[0].detail}}</div>
+   <button v-if="goal" class="target" @click="$emit('goal',goal.step.id)"><strong>{{goal.step.name}}</strong><ArrowRight/></button>
+   <Bottlenecks v-if="kind==='assistant'" :a="a" :key="a.d.session" @locate="$emit('locate',$event)"/>
    <template v-if="goal">
-    <button class="target" @click="$emit('goal',goal.step.id)"><strong>{{goal.step.name}}</strong><ArrowRight/></button>
     <small>Tier {{goal.step.tier}} · {{goalTime(goal.seconds)}} · {{tr('Opslag + team')}}</small>
     <div v-for="r in goal.rows" :key="r.name" class="line">
      {{r.name}}<b :class="{warn:r.need}">{{r.need===null?'—':r.need?fmt(r.need)+' '+tr('nodig'):'✓'}}</b>

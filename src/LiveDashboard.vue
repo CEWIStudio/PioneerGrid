@@ -323,7 +323,7 @@ onUnmounted(()=>{recording.value='';close()})
     </ProductFilter>
    </div></template>
     <template v-for="[id,title] in extras" :key="id" #[id]>
-     <Insight :kind="id" :title="title" :a="advice" :world="world.id" :saved="saved" @goal="openHub" @map="panel?.close();$emit('map')"/>
+     <Insight @locate="locate" :kind="id" :title="title" :a="advice" :world="world.id" :saved="saved" @goal="openHub" @map="panel?.close();$emit('map')"/>
     </template>
    </WidgetBoard>
    <small v-if="data&&!offline&&!demo">{{tr('Actieve spelsessie · Nieuwe meting iedere 10 seconden tijdens het bekijken of registreren. Deze metingen wijzigen je plannen niet.')}}</small>

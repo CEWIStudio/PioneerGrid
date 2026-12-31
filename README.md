@@ -7,8 +7,11 @@
 <p align="center">
   <a href="#snel-starten">Installeren</a> ·
   <a href="#productie-volgen">Dashboard</a> ·
+  <a href="#knelpuntanalyse">Knelpunten</a> ·
   <a href="#fabrieken-plannen">Planner</a> ·
   <a href="#wereldkaart">Wereldkaart</a> ·
+  <a href="#fabriek-in-3d">3D-viewer</a> ·
+  <a href="#gedeelde-modelbibliotheek">Modelbibliotheek</a> ·
   <a href="docs/WENSENLIJST.md">Wensenlijst</a>
 </p>
 
@@ -17,7 +20,7 @@
 **PioneerGrid** is een zelf te hosten webapp voor Satisfactory. Teken een productielijn, bereken hoeveel machines je nodig hebt en volg je productie tijdens het spelen. Met een eigen profiel kun je aan meerdere werelden werken en andere spelers uitnodigen.
 
 > [!TIP]
-> Geen spel gestart? Kies **Productiedashboard → Demo**. Je kunt de widgets indelen, filters proberen en grafieken bekijken met voorbeeldgegevens. Alle screenshots hieronder komen uit een aparte testomgeving.
+> Geen spel gestart? Kies **Productiedashboard → Demo**. Je kunt de widgets indelen, filters proberen en grafieken bekijken met voorbeeldgegevens. Voor een interactieve fabriek met drie verdiepingen kies je **Wereldkaart → Fabriek in 3D → Demo**. Alle screenshots komen uit een aparte testomgeving.
 
 ## Snel starten
 
@@ -71,6 +74,20 @@ Klik op de mijlpaal voor de berekening per materiaal. Als de netto productie onv
 </tr>
 </table>
 
+### Knelpuntanalyse
+
+Kies **Productiedashboard → Indelen → Pioneer Assistant**. Blader door de meldingen en kies een betrokken machine om die op de wereldkaart te openen.
+
+De Assistant vergelijkt de huidige productie en het verbruik met de maximale waarden van FRM. Als miners samen 60 erts per minuut kunnen leveren en smelters op volle belasting 90 vragen, ontbreekt er 30 per minuut. Dit is een berekening voor de hele wereld, exclusief gepauzeerde machines, brandstof en transport. Bij ontbrekende productie- of winningsgegevens vervalt de vergelijking.
+
+Een volle uitvoer en een lege invoer voor hetzelfde product zijn een aanwijzing voor een transportprobleem. Controleer in de game of beide machines verbonden zijn. Ook een korte stilstand tussen cycli kan de meting beïnvloeden.
+
+#### Transportbanden en liften
+
+Met de verbindings-ID’s van [getBelts](https://docs.ficsit.app/ficsitremotemonitoring/latest/json/Read/getBelts.html) en [getLifts](https://docs.ficsit.app/ficsitremotemonitoring/latest/json/Read/getLifts.html) volgt PioneerGrid de route tussen machines. Bij volle belasting bepaalt de laagste waarde van aanbod en vraag de benodigde capaciteit. Een band van 60 st/min tussen een miner van 150 en een afnemer van 90 krijgt bijvoorbeeld het advies **Mk.1 → Mk.2**. Kies **Begin op kaart** om het segment te vinden.
+
+De teller geeft aan hoeveel segmenten beoordeeld konden worden. De analyse ondersteunt directe verbindingen en eenvoudige vertakkingen met gewone splitters of mergers. Bij onbekende verdeling, opslag tussen machines, gemengde routes of ontbrekende ID’s kan een advies ontbreken. Het advies gaat over ontwerpcapaciteit. Het is geen gemeten goederenstroom of controle van je vrijgespeelde tiers.
+
 ## Fabrieken plannen
 
 ![Planner met ijzerwinning, vier smelters, een splitter en twee productielijnen](docs/screenshots/planner.png)
@@ -97,6 +114,52 @@ Pas de verdeling, kloksnelheid of transportband aan om te zien waar een tekort o
 
 ## Wereldkaart
 
+| Wat wil je zien? | Wat heb je nodig? |
+| --- | --- |
+| Een voorbeeldfabriek verkennen | Alleen de demo |
+| Actuele machinestatus en productie | Een actieve FRM-verbinding |
+| Funderingen en bandbochten uit je eigen wereld | Een lokale `.sav` van de gewenste speelsessie |
+| Zelfgekozen modellen voor je hele team | Eenmalig GLB-bestanden delen via de modelbibliotheek |
+
+### Fabriek in 3D
+
+Open **Wereldkaart → Fabriek in 3D**. Kies eerst een machine op de kaart om daar te beginnen. Met **Demo** kun je ook zonder FRM een fabriek met drie verdiepingen bekijken.
+
+![Interactieve 3D-demo met drie verdiepingen in PioneerGrid](docs/screenshots/factory3d.png)
+
+Sleep om te draaien, sleep met rechts om te verschuiven en scroll om te zoomen. Klik op een gebouw voor de status en productie of op een band voor de capaciteit. Selecteer een verdieping of vergroot de tussenruimte om de machines eronder te zien.
+
+De 3D-weergave gebruikt WebGL 2 en de kaartfilters. Alleen gebouwen met een bekende hoogte verschijnen. Hoogteverschillen vanaf vier meter vormen een nieuwe laag. Voor banden gebruikt de viewer de routepunten van FRM als die beschikbaar zijn. Anders verbindt hij de uiteinden met een rechte lijn.
+
+Via **.sav inladen** lees je een lokale Satisfactory-save in de browser met [Satisfactory File Parser](https://github.com/etothepii4/satisfactory-file-parser). Je ziet standaard 8 × 8 m funderingen van 1, 2 en 4 m dik, ondersteunde machines, liften en bandbochten. De weergave respecteert verkend gebied. Kies vooraf **Toon hele wereld** als je nog geen locaties hebt verkend. **Dak verbergen** verbergt funderingen die meer dan een meter boven de hoogste zichtbare machinebasis liggen. De save is een momentopname. Alleen bij overeenkomende sessie, object-ID en positie worden beschikbare FRM-metingen toegevoegd.
+
+PioneerGrid bevat schematische machines. Originele spelmodellen worden niet meegeleverd. Klik een gebouw aan en kies **GLB voor dit type** om voor dat type een eigen, zelfstandig 3D-model te laden (maximaal 64 MB, meters, Y omhoog, oorsprong midden onder). Met **GLB-modellen koppelen** kun je meerdere eigen modellen tegelijk kiezen. Gebruik de klassenaam of de machinenaam als bestandsnaam, bijvoorbeeld `Build_MinerMk2_C.glb` of `Smelter.glb`. Onder **Lokale modellen** zie je hoeveel typen in beeld gekoppeld zijn en kun je een model verwijderen.
+
+De browser bewaart de GLB-bestanden lokaal in IndexedDB voor alle profielen op hetzelfde webadres. Een andere browser, pc of server-URL heeft een eigen bibliotheek. Bewaar een kopie van je modellen en saves buiten de game. Als je sitegegevens wist, moet je de modellen opnieuw importeren. De save sluit met de 3D-weergave. De import verandert de opgeslagen plannen en voortgang niet.
+
+### Gedeelde modelbibliotheek
+
+Open **Wereldkaart → Fabriek in 3D → Gedeelde modellen → GLB delen met iedereen**. Kies een of meer zelfstandige GLB-bestanden met ingesloten binaire gegevens, bijvoorbeeld `Build_MinerMk2_C.glb`. Voor een al lokaal gekoppeld model gebruik je **Lokale modellen → Delen**. Deel alleen modellen die je met alle servergebruikers mag delen.
+
+Alle ingelogde gebruikers zien gedeelde modellen automatisch. De viewer controleert de lijst bij openen en daarna elke 15 seconden terwijl het tabblad zichtbaar is. Alleen modellen voor zichtbare machinetypen worden opgehaald. Gedeelde modellen hebben voorrang. Als de beheerder een gedeeld model verwijdert, wordt een eventuele lokale versie weer zichtbaar.
+
+Standaard beheert het eerst geregistreerde account de bibliotheek. Stel op een nieuwe server vóór openstelling de gebruikersnaam in met `PIONEERGRID_MODEL_ADMIN` in het Compose-`.env`-bestand en registreer dat profiel zelf. Gebruik bij een wijziging `docker compose up -d`. Deze rol geldt voor de hele server, onafhankelijk van wereldrechten.
+
+Het Docker-volume `models` bevat `/models/library.sqlite` in de accountscontainer. De limieten zijn 64 MiB per bestand en 2 GiB aan modellen in totaal. Stel een eventuele eigen reverse proxy ook in op uploads van minimaal 64 MiB. Neem het volume mee in back-ups en bij verhuizing naar een andere server. Gewoon opnieuw opbouwen behoudt de modellen. `docker compose down -v` verwijdert ook de volumes met profielen en sleutels.
+
+### Machinestatus
+
+Kies in het FRM-paneel **Alle miners** en **Stilstaand** om alle Mk.-niveaus te controleren. Dit filter omvat ook gepauzeerde miners. Kies **Inactief zonder pauze** om die weg te laten.
+
+| Symbool | Status |
+| --- | --- |
+| Groen ▶ | Actief |
+| Rood ■ | Inactief |
+| Oranje Ⅱ | Gepauzeerd |
+| Grijs ? | Status onbekend |
+
+Klik op een symbool in de legenda om op die status te filteren. De legenda telt per machinetype in het gekozen gebied. De teller boven de filters laat zien hoeveel machines aan beide filters voldoen. Klik op een machine voor de mogelijke oorzaak van stilstand. Een stippelrand geeft een opgeslagen meting aan. Opslag en voertuigen hebben eigen schakelaars.
+
 ![Terreinkaart met de grondstoflagen voor kalksteen, ijzererts, kopererts en kolen](docs/screenshots/kaart.png)
 
 De kaart opent met het gebied dat je team heeft verkend. Kies **Toon hele wereld** voor het overzicht hierboven. Filter grondstoffen op zuiverheid en plaats fabrieken om de afstand tussen locaties te berekenen.
@@ -117,9 +180,9 @@ De kaart opent met het gebied dat je team heeft verkend. Kies **Toon hele wereld
 | Rekenproeven en browsertests | [tests](tests/) |
 | Kaartlagen, spelgegevens en Blender | [tools](tools/) |
 
-Gebruik Node.js 24 en voer vanuit de projectmap `npm ci`, `npm test` en `npm run build` uit. De [browsertests](tests/browser/) gebruiken Edge en een aparte teststack op poort 5181. Ze maken testprofielen aan. Sommige tests vereisen gesimuleerde FRM-gegevens.
+Gebruik Node.js 24 en voer vanuit de projectmap `npm ci`, `npm test` en `npm run build` uit. Voer `tests/browser/shared-models.test.mjs` als eerste uit op een lege teststack, zodat het eerste testaccount beheerder is. De [browsertests](tests/browser/) gebruiken Edge en een aparte teststack op poort 5181. Ze maken testprofielen aan. Sommige tests vereisen gesimuleerde FRM-gegevens.
 
-Docker bewaart de database en MFA-sleutels in de volumes `profiles` en `keys`. Maak van beide een back-up.
+Maak vóór een update of verhuizing een back-up van alle drie de Docker-volumes. In `profiles` staan de accounts, plannen en metingen, in `keys` de MFA-sleutel en in `models` de gedeelde 3D-modellen. Volg de [back-upinstructies](docs/PROFIELEN.md).
 
 ---
 

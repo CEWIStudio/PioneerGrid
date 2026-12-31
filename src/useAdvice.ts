@@ -1,3 +1,5 @@
+import {analyze,type Flow,type BeltReport} from './bottlenecks'
+import type {MachineRow} from './machines'
 import {computed,shallowRef,watch} from 'vue'
 import {forecast,rank,rawNeeds,margin,type Snapshot,type Issue} from './advice'
 import type {World,VehicleTime} from './account'
@@ -7,7 +9,7 @@ import {useExploration} from './exploration'
 import map from './world.json'
 
 type Data=ReturnType<typeof demoData>
-export type Reading=Pick<Snapshot,'session'|'at'> & Partial<Pick<Data,'types'|'derailed'>> & {missing:string[],products:Data['products'],grids?:{id:number,used:number,capacity:number,peak:number,trip:boolean}[],issues?:Issue[]}
+export type Reading=Pick<Snapshot,'session'|'at'> & Partial<Pick<Data,'types'|'derailed'>> & {belts?:BeltReport,machines?:MachineRow[],flows?:Flow[],missing:string[],products:Data['products'],grids?:{id:number,used:number,capacity:number,peak:number,trip:boolean}[],issues?:Issue[]}
 type Source={world:World,data?:Reading,bags?:Bag[]|null,steps:HubStep[],demo:boolean,offline:boolean,vehicles:VehicleTime[]}
 export function useAdvice(read:()=>Source){
  const samples=shallowRef<Snapshot[]>([])
@@ -42,7 +44,10 @@ export function useAdvice(read:()=>Source){
   for(const s of stocks)if(s.empty<=15)alerts.push({title:'Bijna leeg',detail:s.name+' · ≈ '+Math.ceil(s.empty)+' min'})
   for(const i of issues)if(i.reason!=='Gepauzeerd')alerts.push({title:i.reason,detail:i.count+' × '+i.type+' '+i.detail})
   if(!missing.some(k=>k==='Winning'||k==='Productie'))for(const p of products)if(p.used>p.made+.01)alerts.push({title:'Tekort',detail:p.name})
-  return {d,offline,bags,goals,best,target,nearby,home,issues,efficiency,alerts,nets,stocks,minutes:d&&first?(d.at-first.at)/60000:0,vehicles,demo}
+  const partial=missing.includes('Winning')||missing.includes('Productie')
+  const flows=d?.flows??[]
+  const findings=analyze(d?.machines??[],flows,partial,d?.belts)
+  return {findings,partial,d,offline,bags,goals,best,target,nearby,home,issues,efficiency,alerts,nets,stocks,minutes:d&&first?(d.at-first.at)/60000:0,vehicles,demo}
  })
 }
 export type Advice=ReturnType<typeof useAdvice>['value']

@@ -1,0 +1,265 @@
+import * as T from 'three'
+import {buildingKey} from './modelLibrary'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {floorAt,hue,type Building3D,type Line3D,type Point3D,type Foundation} from './factoryScene'
+
+type Part={matrix:T.Matrix4,color:string,id:string}
+export function renderer(canvas:HTMLCanvasElement,pick:(id:string)=>void){
+ const gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+ gl.setPixelRatio(Math.min(window.devicePixelRatio,2))
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.1,50000)
+ const controls=new OrbitControls(camera,canvas)
+ controls.maxPolarAngle=Math.PI*.49
+ controls.minDistance=4
+ controls.zoomToCursor=true
+ const sun=new T.DirectionalLight(0xffeed9,2.4)
+ sun.position.set(45,70,25)
+ scene.add(sun,new T.HemisphereLight(0xdaecff,0x7487a1,1.65))
+ const grid=new T.GridHelper(4000,500,0x527286,0x294158)
+ grid.material.transparent=true
+ grid.material.opacity=.52
+ scene.add(grid)
+ const box=new T.BoxGeometry(),tube=new T.CylinderGeometry(.5,.5,1,16)
+ const metal=new T.MeshStandardMaterial({roughness:.65,metalness:.22})
+ const glow=new T.MeshBasicMaterial()
+ const batches=[{geometry:box,material:metal},{geometry:tube,material:metal},{geometry:box,material:glow}]
+ const meshes:T.InstancedMesh[]=[]
+ const models=new Map<string,T.Group>()
+ function release(group:T.Group){
+  group.traverse(o=>{
+   if(!(o instanceof T.Mesh))return
+   o.geometry.dispose()
+   for(const material of [o.material].flat()){
+    for(const tex of Object.values(material))if(tex instanceof T.Texture)tex.dispose()
+    material.dispose()
+   }
+  })
+ }
+ let disposed=false
+ async function loadModel(key:string,file:File,validateOnly=false){
+  if(file.size>64*1024*1024)throw Error()
+  const buffer=await file.arrayBuffer()
+  if(new DataView(buffer).getUint32(0,true)!==0x46546c67)throw Error()
+  const manager=new T.LoadingManager()
+  manager.setURLModifier(url=>{
+   if(!/^(blob:|data:)/.test(url))throw Error()
+   return url
+  })
+  const {scene:group}=await new GLTFLoader(manager).parseAsync(buffer,'')
+  const bounds=new T.Box3().setFromObject(group)
+  if(disposed||bounds.isEmpty()){release(group);throw Error()}
+  if(validateOnly){release(group);return}
+  const old=models.get(key)
+  if(old)release(old)
+  models.set(key,group)
+ }
+ const selection=new T.Box3Helper(new T.Box3(),0xffc463)
+ scene.add(selection)
+ selection.visible=false
+ let center=new T.Vector3(),size=60,frame=0,lastGap=0
+ function draw(){
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;gl.render(scene,camera)})
+ }
+ function fit(top=false){
+  controls.target.copy(center)
+  camera.position.copy(center).addScaledVector(new T.Vector3(...(top?[0,1,.001]:[1,.85,1.35])).normalize(),size*1.95/Math.min(1,camera.aspect))
+  controls.update()
+  draw()
+ }
+ function resize(){
+  const {clientWidth:w,clientHeight:h}=canvas
+  if(!w||!h)return
+  gl.setSize(w,h,false)
+  camera.aspect=w/h
+  camera.updateProjectionMatrix()
+  draw()
+ }
+ resize()
+ const observer=new ResizeObserver(resize)
+ observer.observe(canvas)
+ controls.addEventListener('change',draw)
+ const ray=new T.Raycaster()
+ let start=[0,0]
+ canvas.onpointerdown=e=>{start=[e.clientX,e.clientY]}
+ canvas.onclick=e=>{
+  if(Math.hypot(e.clientX-start[0],e.clientY-start[1])>5)return
+  const r=canvas.getBoundingClientRect()
+  ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera)
+  const hit=ray.intersectObjects(meshes,false)[0]
+  pick(hit?hit.object.userData.ids[hit.instanceId!]:'')
+ }
+ function clear(){
+  for(const m of meshes){scene.remove(m);m.dispose()}
+  meshes.length=0
+ }
+ function update(sites:Building3D[],lines:Line3D[],floors:number[],gap:number,selected:string,reframe:boolean,demo:boolean,tiles:Foundation[]){
+  clear()
+  const bounds=new T.Box3(),highlight=new T.Box3()
+  const parts:Part[][]=[[],[],[]]
+  const obj=new T.Object3D()
+  const pos=(p:Point3D)=>new T.Vector3(p.x/100,(p.z-(floors[0]??0))/100+floorAt(p.z+1,floors)*gap,p.y/100)
+  function add(id:string,kind:number,color:string){
+   obj.updateMatrix()
+   const matrix=obj.matrix.clone()
+   parts[kind].push({id,color,matrix})
+   if(id===selected)highlight.union(new T.Box3(new T.Vector3(-.5,-.5,-.5),new T.Vector3(.5,.5,.5)).applyMatrix4(matrix))
+  }
+  const dark='#253344',steel='#65798a',paint='#dc8028',trim='#e1e5df'
+  let ground=Infinity
+  for(const t of tiles){
+   obj.position.copy(pos({...t,z:t.z+t.height*50}))
+   obj.position.y-=t.height/2
+   ground=Math.min(ground,obj.position.y-t.height/2)
+   obj.rotation.set(0,-t.rotation*Math.PI/180,0)
+   obj.scale.set(7.98,t.height,7.98)
+   add('',0,'#495766')
+   obj.position.y+=t.height/2
+   obj.scale.set(7.86,.04,7.86)
+   add('',0,'#71808b')
+  }
+  const copies=new Map<T.Group,{id:string,matrix:T.Matrix4}[]>()
+  for(const s of sites){
+   const origin=pos({...s,z:s.z!})
+   bounds.expandByPoint(origin)
+   bounds.expandByPoint(origin.clone().add(new T.Vector3(0,9,0)))
+   const yaw=-(s.rotation??0)*Math.PI/180
+   function part(color:string,x:number,y:number,z:number,w:number,h:number,d:number,kind=0){
+    obj.rotation.set(0,yaw,0)
+    obj.position.set(x,y,z).applyQuaternion(obj.quaternion).add(origin)
+    obj.scale.set(w,h,d)
+    add(s.id,kind,color)
+   }
+   if(demo){
+    part('#394a5d',0,-.55,0,15.38,.8,15.38)
+    part('#202c39',0,-.96,0,15.46,.24,15.46)
+    part('#273544',0,-.09,0,9,.12,7)
+    for(const z of [-5,5])part('#b68a50',0,-.12,z,13,.08,.14)
+   }
+   const model=models.get(buildingKey(s))
+   if(model){
+    if(!copies.has(model))copies.set(model,[])
+    copies.get(model)!.push({id:s.id,matrix:new T.Matrix4().makeRotationY(yaw).setPosition(origin)})
+    part(hue(s),0,.05,0,5,.1,5,2)
+    continue
+   }
+   if(/ConveyorAttachment/.test(s.name)){
+    part(steel,0,1.1,0,3.8,2.2,3.8)
+    part(paint,0,2.2,0,3.9,.2,3.9)
+    continue
+   }
+   part(dark,0,.4,0,8,.8,6)
+   const storage=s.mode==='storage',miner=s.mode==='extractor'
+   if(storage){
+    part(steel,0,3,0,7.8,4.8,5.6)
+    for(let i=-3;i<=3;i++)part(dark,i,3,0,.22,5,5.9)
+    part(paint,0,5.6,0,8,.4,6)
+   }else if(miner){
+    part(paint,0,2,0,6,3,5)
+    for(const z of [-1.4,1.4])part(steel,-1,6,z,.6,10,.6)
+    part(dark,-1,6,0,2,9,2,1)
+    part(paint,-1,11,0,3,1,4)
+   }else if(s.mode==='generator'||/smelter|foundry|refinery/i.test(s.name)){
+    part(steel,0,3,0,5,5,5,1)
+    part(paint,0,4,0,5.3,1.6,5.3,1)
+    part(dark,-1,7,0,2.1,4,2.1,1)
+    part(trim,-1,8.5,0,2.2,.45,2.2,1)
+   }else{
+    part(steel,0,1.8,0,7,2,5)
+    for(const x of [-2.7,2.7]){
+     part(paint,x,3,0,1.2,5,5.7)
+     part(dark,x,5.6,0,1.4,.4,5.8)
+    }
+    part(trim,0,5,0,5,.7,2)
+    part(dark,0,4,0,2,1.5,2,1)
+   }
+   for(const x of [-3.75,3.75]){
+    part(steel,x,1.9,0,.85,2.65,3.1)
+    part('#0b1521',x*1.07,1.85,0,.5,2.15,2.65)
+    part('#e7c576',x,3.25,0,1,.15,3.1)
+   }
+   if(!storage){
+    part('#293548',0,1.9,2.6,3.55,1.7,.45)
+    for(let i=0;i<4;i++)part(steel,0,1.35+i*.35,2.88,3,.14,.12)
+   }
+   part(hue(s),0,.87,0,8.1,.24,6.1,2)
+   part(dark,3,4,2.6,.24,7,.24)
+   part(hue(s),3,7.7,2.6,.65,1.7,.65,2)
+  }
+  for(const [model,instances] of copies){
+   model.updateMatrixWorld(true)
+   model.traverse(o=>{
+    if(!(o instanceof T.Mesh))return
+    const mesh=new T.InstancedMesh(o.geometry,o.material,instances.length)
+    mesh.userData.ids=instances.map(({id,matrix},i)=>{
+     const world=matrix.clone().multiply(o.matrixWorld)
+     mesh.setMatrixAt(i,world)
+     if(id===selected)highlight.union(new T.Box3().setFromBufferAttribute(o.geometry.attributes.position).applyMatrix4(world))
+     return id
+    })
+    meshes.push(mesh)
+    scene.add(mesh)
+   })
+  }
+  for(const l of lines){
+   const path=l.path??[l.start,l.end]
+   for(let i=1;i<path.length;i++){
+    const a=pos(path[i-1]),b=pos(path[i]),length=a.distanceTo(b)
+    if(length<.01)continue
+    bounds.expandByPoint(a).expandByPoint(b)
+    obj.position.lerpVectors(a,b,.5)
+    obj.lookAt(b)
+    obj.scale.set(1.95,.42,length+.12)
+    add(l.id,0,dark)
+    if(lines.length>2500)continue
+    for(const side of [-1,1]){
+     obj.position.lerpVectors(a,b,.5)
+     obj.translateX(side*.86);obj.translateY(.28)
+     obj.scale.set(.18,.35,length+.16)
+     add(l.id,0,paint)
+    }
+   }
+  }
+  batches.forEach(({geometry,material},i)=>{
+   if(!parts[i].length)return
+   const mesh=new T.InstancedMesh(geometry,material,parts[i].length)
+   mesh.userData.ids=parts[i].map(({matrix,color,id},j)=>{
+    mesh.setMatrixAt(j,matrix)
+    mesh.setColorAt(j,new T.Color(color))
+    return id
+   })
+   meshes.push(mesh)
+   scene.add(mesh)
+  })
+  selection.visible=!highlight.isEmpty()
+  selection.box.copy(highlight).expandByScalar(.35)
+  const previous=center.clone(),oldSize=size
+  if(!bounds.isEmpty()){
+   bounds.getCenter(center)
+   size=Math.max(24,bounds.getSize(new T.Vector3()).length())
+   grid.position.set(Math.round(center.x/8)*8,Math.min(ground,bounds.min.y)-.1,Math.round(center.z/8)*8)
+  }
+  if(reframe)fit()
+  else if(lastGap!==gap){
+   camera.position.sub(controls.target).multiplyScalar(size/oldSize)
+   controls.target.add(center.clone().sub(previous))
+   camera.position.add(controls.target)
+   controls.update()
+  }
+  lastGap=gap
+  draw()
+ }
+ function removeModel(key:string){
+  const group=models.get(key)
+  if(group)release(group)
+  models.delete(key)
+ }
+ return {update,fit,loadModel,removeModel,dispose(){
+  disposed=true
+  models.forEach(release)
+  models.clear()
+  observer.disconnect();controls.dispose();cancelAnimationFrame(frame);clear()
+  grid.dispose();selection.dispose();box.dispose();tube.dispose();metal.dispose();glow.dispose();gl.dispose()
+  canvas.onclick=null;canvas.onpointerdown=null
+ }}
+}

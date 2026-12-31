@@ -1,3 +1,4 @@
+import {diagnose,machineState,trippedCircuits} from './diagnosis.mjs'
 import {createHash} from 'node:crypto'
 const hash=parts=>createHash('sha256').update(JSON.stringify(parts)).digest('hex')
 const label=v=>typeof v==='string'?v.trim().slice(0,128):''
@@ -46,14 +47,30 @@ export function siteId(v,mode){
  const {x,y,z}=v.location??{}
  return mode+'-'+(v.ID||[name,x,y,z].join('/'))
 }
-export function site(v,mode){
+export function conveyorLines(values,lift){
+ const point=p=>[p?.x,p?.y,p?.z].every(Number.isFinite)?{x:p.x,y:p.y,z:p.z}:null
+ return list(values).flatMap(b=>{
+  const start=point(b?.location0),end=point(b?.location1)
+  if(!start||!end||!label(b.ID))return []
+  const samples=list(b.SplineData).map(point).filter(Boolean)
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)
+  if(samples.length&&dist(samples[0],end)<dist(samples[0],start))samples.reverse()
+  const path=samples.length&&dist(start,samples[0])<200&&dist(end,samples.at(-1))<200
+   ?[start,...samples.filter(p=>dist(p,start)>1&&dist(p,end)>1),end]:undefined
+  return [{id:label(b.ID),lift,start,end,speed:number(b.ItemsPerMinute),...(path&&path.length>2?{path}:{})}]
+ })
+}
+export function site(v,mode,tripped){
  const {x,y,z}=v?.location??{}
  if(!Number.isFinite(x)||!Number.isFinite(y)||mode==='player'&&v.Online!==true)return
  const name=label(v.Name)||label(v.ClassName)||label(v.ID)||mode
  const base={mode,name,x,y,z:number(z),id:siteId(v,mode)}
+ if(mode!=='player'&&v.ClassName)base.className=label(v.ClassName)
+ if(mode!=='player'&&Number.isFinite(v.location.rotation))base.rotation=v.location.rotation
  if(mode==='player'||mode==='storage')return {...base,cargo:cargo(v,false)}
  const rates=(items,key)=>list(items).filter(i=>label(i?.Name)).map(i=>({name:label(i.Name),rate:number(i[key])}))
- return {...base,recipe:label(v.Recipe),state:v.IsPaused?'Gepauzeerd':v.IsProducing?'Actief':v.IsProducing===false?'Inactief':'',
+ const [reason,detail]=diagnose(v,mode,tripped)
+ return {...base,recipe:label(v.Recipe),state:machineState(v),reason,detail,
   power:number(v.PowerInfo?.PowerConsumed),capacity:number(v.ProductionCapacity),
   made:rates(v.production??v.Production,'CurrentProd'),used:rates(v.ingredients??v.Ingredients,'CurrentConsumed'),
   input:cargo({Inventory:v.InputInventory},false),output:cargo({Inventory:v.OutputInventory},false)}
@@ -149,20 +166,26 @@ export function fleet(app,source,read,liveSession,discover){
    const record=Array.isArray(info)?info[0]:info
    const session=record?.SessionName
    if(!label(session))throw Error()
-   const feeds=await Promise.allSettled(['getFactory','getExtractor','getStorageInv','getGenerators'].map(monitor))
+   const geometry=req.query.geometry==='1'
+   const paths=['getFactory','getExtractor','getStorageInv','getGenerators','getPower']
+   if(geometry)paths.push('getBelts','getLifts')
+   const feeds=await Promise.allSettled(paths.map(monitor))
+   const lines=feeds.splice(5)
+   const tripped=trippedCircuits(feeds.pop().value)
    if(session!==await liveSession(monitor))throw Error()
    const sites=[],missing=[]
    for(const [i,feed] of feeds.entries()){
     const mode=['factory','extractor','storage','generator'][i]
     if(feed.status!=='fulfilled'||!Array.isArray(feed.value)){missing.push(mode);continue}
     for(const v of feed.value){
-     const row=site(v,mode)
+     const row=site(v,mode,tripped)
      if(row)sites.push(row)
     }
    }
    const result={session,sites,missing}
    if(!discover(s,session,record.Seed,[]))throw Error()
    if(missing.length===0)discover.remember(s,'sites',result)
+   if(geometry)return {...result,lines:lines.flatMap((f,i)=>conveyorLines(f.value,i===1)),incomplete:lines.some(f=>!Array.isArray(f.value))}
    return result
   }catch{return reply.code(503).send({error:'Geen actuele gebouwposities.'})}
  })

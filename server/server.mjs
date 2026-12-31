@@ -1,3 +1,4 @@
+import {modelLibrary} from './modelLibrary.mjs'
 import {teams} from './teams.mjs'
 import {isIPv4} from 'node:net'
 import {fleet,exploration} from './fleet.mjs'
@@ -91,6 +92,7 @@ app.setErrorHandler((err,req,reply)=>{
  const status=err.statusCode||500
  reply.code(status).send({error:status===429?'Te veel pogingen. Wacht een minuut.':'Verzoek mislukt.'})
 })
+modelLibrary(app,db)
 const valid=b=>b&&typeof b.name==='string'&&/^[a-z0-9._-]{3,32}$/.test(b.name)&&typeof b.password==='string'&&b.password.length>=15&&b.password.length<=200
 async function enrol(reply,name,passwordHash,recovery){
  const token=random(),secret=new Secret({size:20}).base32

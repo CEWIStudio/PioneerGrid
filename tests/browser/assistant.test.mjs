@@ -11,6 +11,11 @@ p.setDefaultTimeout(9000)
 const click=name=>p.getByRole('button',{name,exact:true}).click()
 const card=id=>p.locator('[data-widget='+id+'] .insight')
 try{
+ if(!process.env.LIVE_TEST){
+  const session='Test'
+  await p.route('**/api/dashboard',r=>r.fulfill({json:{session,at:Date.now(),missing:[],grids:[],types:[{name:'Constructor',count:1,active:1,paused:0,power:4}],products:[]}}))
+  await p.route('**/api/frm*',r=>r.fulfill({json:{session,tier:2,milestones:[],bags:[]}}))
+ }
  await register(p)
  await click('Productiedashboard')
  await p.locator('.monitor .top .tier').waitFor()

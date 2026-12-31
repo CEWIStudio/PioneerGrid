@@ -6,12 +6,14 @@ services:
       target: accounts
     environment:
       PIONEERGRID_ORIGIN: ${PIONEERGRID_ORIGIN:-}
+      PIONEERGRID_MODEL_ADMIN: ${PIONEERGRID_MODEL_ADMIN:-}
       FRM_ALLOWED: ${FRM_ALLOWED:-}
       FRM_URL: ${FRM_URL:-http://host.docker.internal:8080}
       PORT_PUBLIC: ${PIONEERGRID_PORT:-5180}
     volumes:
       - profiles:/data
       - keys:/keys
+      - models:/models
     restart: unless-stopped
     security_opt: ["no-new-privileges:true"]
     cap_drop: ["ALL"]
@@ -29,3 +31,4 @@ services:
 volumes:
   profiles:
   keys:
+  models:
