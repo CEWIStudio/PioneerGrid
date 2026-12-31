@@ -17,6 +17,10 @@ export async function register(page,check=false){
  await page.getByLabel('Profielnaam',{exact:true}).fill(name)
  await page.getByLabel('Wachtwoord',{exact:true}).fill(password)
  await page.getByText('MFA instellen').click()
+ const qr=page.locator('img.qr')
+ await qr.waitFor()
+ const size=await qr.boundingBox()
+ assert.ok(size.width>=200 && size.height===size.width)
  await page.getByText('Handmatig koppelen').click()
  const secret=await page.locator('details code').textContent()
  const code=new TOTP({secret}).generate()
@@ -24,11 +28,9 @@ export async function register(page,check=false){
  await page.getByText('Code bevestigen').click()
  const recovery=await page.locator('.codes code').first().textContent()
  await page.getByText('Ik heb de codes opgeslagen').click()
- await page.getByPlaceholder('Naam van je save').fill('Eerste wereld')
- await page.getByText('Wereld maken').click()
  await page.locator('article').first().waitFor()
  assert.equal(await page.locator('.lagoon').count(),0)
- await page.getByText('Opgeslagen',{exact:true}).waitFor()
+ await page.getByText('Opgeslagen',{exact:true}).waitFor({state:'attached'})
  return {name,password,code,recovery,secret}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){

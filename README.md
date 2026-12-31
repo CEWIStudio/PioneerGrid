@@ -34,7 +34,7 @@ docker compose up -d --build
 
 1. Open [PioneerGrid op je computer](http://127.0.0.1:5180/) en maak een profiel aan.
 2. Koppel je authenticator en bewaar de herstelcodes buiten de app.
-3. Maak je eerste wereld. Onder **Mijn profiel** kies je Nederlands, Engels, Duits of Spaans.
+3. De planner opent automatisch met **Eerste wereld**. Onder **Mijn profiel** kies je Nederlands, Engels, Duits of Spaans.
 
 <details>
 <summary>Bekijk het inlogscherm</summary>

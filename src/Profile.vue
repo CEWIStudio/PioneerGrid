@@ -169,6 +169,11 @@ async function load(initial=false){
   doc.value=data.doc||{worlds:[],active:''}
   base=copy(doc.value!)
   stop.value=watch(doc,schedule,{deep:true,flush:'sync'})
+  if(!doc.value!.worlds.length){
+   const first=newWorld(tr('Eerste wereld'))
+   doc.value!.worlds.push(first)
+   doc.value!.active=first.id
+  }
   step.value=world.value?'editor':'worlds'
   if(world.value)void refreshTeam()
  }catch(e){
@@ -284,6 +289,16 @@ function open(id:string){
  title.value=''
  change('editor')
 }
+async function removeWorld(w:World){
+ const profile=doc.value
+ if(!profile||pending.value||writing||w.role||w.id===online.value||!profile.worlds.includes(w))return
+ const next=detected.value??profile.worlds.find(other=>other.id!==w.id&&!other.role)??profile.worlds.find(other=>other.id!==w.id)
+ if(!next||!confirm(`“${w.name}”\n\n${tr('Wereld met alle fabrieken en gedeelde toegang verwijderen? Je Satisfactory-save blijft behouden.')}`))return
+ if(profile.active===w.id)profile.active=next.id
+ profile.worlds=profile.worlds.filter(other=>other.id!==w.id)
+ await flush()
+ if(!pending.value)await refreshTeam()
+}
 function create(importLocal=false){
  const name=title.value.trim()||(importLocal?'Lokale wereld':'')
  if(!name)return
@@ -303,7 +318,7 @@ function create(importLocal=false){
  <Workspace :remote-key="remoteKey" ref="workspace" @dashboard="dashboard" v-if="step==='editor'&&world" :key="world.id+(world.role??'')" :world="world" :error="saveError" :status="pending?'Opslaan…':'Opgeslagen'" @menu="change('worlds')">
   <template #profile><button v-if="detected&&detected.id!==world?.id" class="profile-link" @click="open(detected.id)">Online · {{detected.name}}</button><button class="profile-link" :aria-label="tr('Mijn profiel')" :title="doc?.displayName||user" @click="change('account')"><UserRound/><span>{{tr('Mijn profiel')}}</span><b v-if="invitations" :title="tr('Uitnodigingen')">{{invitations}}</b></button></template>
  </Workspace>
- <ProfilePage :roster="roster" @refresh="refreshTeam" @personal="personal" :online="online" v-else-if="step==='account'&&doc&&world" :profile="doc" :username="user" :pending="pending" :error="saveError" :message="message" @language="doc.language=$event" @rename="doc.displayName=$event" @retry="flush" @open="open" @worlds="change('worlds')" @logout="logout"/>
+ <ProfilePage :roster="roster" @refresh="refreshTeam" @personal="personal" @remove="removeWorld" :online="online" v-else-if="step==='account'&&doc&&world" :profile="doc" :username="user" :pending="pending" :error="saveError" :message="message" @language="doc.language=$event" @rename="doc.displayName=$event" @retry="flush" @open="open" @worlds="change('worlds')" @logout="logout"/>
  <div v-else class="gate">
   <Cinematic :key="backdrop.id" :backdrop="backdrop"/>
   <Brand hero/>
@@ -388,7 +403,7 @@ function create(importLocal=false){
 .panel p,.panel details{line-height:1.5;color:#c4d2e0;margin:9px 0}
 .panel summary{cursor:pointer;color:var(--mint)}
 .panel [role=alert]{color:#ffaf95}
-.qr{width:200px;max-width:100%;margin:auto;border-radius:8px}
+.qr{width:100%;max-width:264px;height:auto;aspect-ratio:1;justify-self:center;padding:12px;background:white;border-radius:10px;filter:none;image-rendering:pixelated}
 .codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(141px,1fr));gap:12px;background:#07131d;padding:12px;margin:20px 0;font-size:12px}
 .panel code{overflow-wrap:anywhere;user-select:all}
 .worlds{max-height:32dvh;overflow:auto;gap:8px;margin-bottom:20px}

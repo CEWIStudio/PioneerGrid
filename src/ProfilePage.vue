@@ -7,11 +7,11 @@ import Brand from "./Brand.vue"
 import FrmSettings from './FrmSettings.vue'
 import {summary} from './progress'
 import {computed,ref} from 'vue'
-import {ArrowLeft,ArrowRight,Check,Factory,Globe2,LogOut,Plus,ShieldCheck,UserRound} from '@lucide/vue'
+import {ArrowLeft,ArrowRight,Check,Factory,Globe2,LogOut,Plus,ShieldCheck,Trash2,UserRound} from '@lucide/vue'
 import type {Profile} from './account'
 
 const props=defineProps<{roster:Member[],online?:string,profile:Profile,username:string,pending:boolean,error:string,message:string}>()
-const emit=defineEmits<{language:[value:import('./i18n').Language],personal:[world:World],refresh:[],rename:[name:string],open:[id:string],worlds:[],logout:[],retry:[]}>()
+const emit=defineEmits<{language:[value:import('./i18n').Language],personal:[world:World],remove:[world:World],refresh:[],rename:[name:string],open:[id:string],worlds:[],logout:[],retry:[]}>()
 const name=computed(()=>props.profile.displayName||props.username)
 const draft=ref(name.value)
 const count=computed(()=>props.profile.worlds.reduce((sum,w)=>sum+w.items.length,0))
@@ -65,6 +65,9 @@ function save(){
      </button>
      <TeamPanel :roster="roster" :user="username" :pending="pending" :world="w" @personal="emit('personal',$event)" @refresh="emit('refresh')"/>
      <FrmSettings v-if="!w.role" :world="w" :pending="pending" :error="error"/>
+     <button v-if="!w.role && online!==w.id && profile.worlds.length>1" class="remove-world" :disabled="pending" :aria-label="tr('Wereld verwijderen')+' · '+w.name" @click="emit('remove',w)">
+      <Trash2/>{{tr('Wereld verwijderen')}}
+     </button>
      </div>
     </div>
    </div>
@@ -97,6 +100,8 @@ button:disabled{opacity:.55;cursor:default}
 .save.active{border-color:#47766f;background:#162c32}
 .save em{color:var(--mint);font-size:12px;margin-left:8px}
 .save small{margin:5px 0}
+.remove-world{margin:5px 0 0 auto;color:#ffaf95;font-size:12px;background:transparent;border-color:transparent;padding:6px 9px}
+.remove-world:hover{background:#ffaf9512;border-color:#ffaf9566}
 .sites{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:#ccdae7}
 p{color:var(--amber)}
 @media(max-width:780px){.columns{grid-template-columns:1fr}.card{padding:16px}.avatar{width:52px;font-size:24px;border-radius:14px}.banner{gap:12px}}
