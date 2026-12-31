@@ -4,6 +4,8 @@ Losse servermod voor Satisfactory build 588266. Vereist SML 3.12.1 en de [offici
 
 ## Installatie
 
+De [GitHub-bèta](https://github.com/CEWIStudio/PioneerGrid/releases/tag/livelink-v0.1.0) bevat een direct installeerbare `PioneerGridLiveLink-LinuxServer.zip`. Controleer deze met `SHA256SUMS.txt` en pak hem na stap 1 uit in een lege map `FactoryGame/Mods/PioneerGridLiveLink/`. De stappen met Python hieronder horen alleen bij de afzonderlijke tar.gz uit `package-linux.ps1`.
+
 1. Stop de server. Bewaar een kopie van je saves, Mods en configuratie. Verplaats een oude gecombineerde testmod buiten Mods. Installeer SML en pak de officiële FRM uit in `FactoryGame/Mods/GameFeatures/FicsitRemoteMonitoring/`. Behoud het bestaande server-token.
 2. Pak het buitenste archief uit. Laat ZIP, SHA256 en installatiehulp bij elkaar. Gebruik het serviceaccount en vervang het voorbeeldpad door de persistente servermap. Zonder Python kun je de ZIP uitpakken in een lege map `FactoryGame/Mods/PioneerGridLiveLink/`. De .uplugin hoort direct in die map.
 3. De eerste opdracht met Python controleert het pakket en de afhankelijkheden. De tweede installeert alleen LiveLink. Gebruik `--install --replace` om een eerdere losse versie te vervangen met een back-up buiten Mods.

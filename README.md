@@ -118,7 +118,7 @@ Pas de verdeling, kloksnelheid of transportband aan om te zien waar een tekort o
 | --- | --- |
 | Een voorbeeldfabriek verkennen | Alleen de demo |
 | Actuele machinestatus en productie | Een actieve FRM-verbinding |
-| Funderingen en bandbochten uit je eigen wereld | Een lokale `.sav` van de gewenste speelsessie |
+| Funderingen en bandbochten uit je eigen wereld | FRM met LiveLink voor live gegevens of een lokale `.sav` voor een momentopname |
 | Zelfgekozen modellen voor je hele team | Eenmalig GLB-bestanden delen via de modelbibliotheek |
 
 ### Fabriek in 3D
@@ -128,6 +128,8 @@ Open **Wereldkaart → Fabriek in 3D**. Kies eerst een machine op de kaart om da
 ![Interactieve 3D-demo met drie verdiepingen in PioneerGrid](docs/screenshots/factory3d.png)
 
 #### PioneerGrid LiveLink · bèta
+
+[Download LiveLink 0.1.0 op GitHub](https://github.com/CEWIStudio/PioneerGrid/releases/tag/livelink-v0.1.0). Kies het pakket voor de host van je wereld. Gebruik **Windows** voor Steam of Epic, **WindowsServer** voor een Windows-server en **LinuxServer** voor Linux of Docker op Linux. De ZIP zonder platformnaam is voor de modcatalogus.
 
 Met [PioneerGrid LiveLink](tools/livelink/README.md) zie je ook funderingen, muren, afwerkingen, transportbanden, liften en leidingen zonder een save te uploaden. De 3D-weergave vraagt tijdens het kijken ongeveer elke tien seconden een nieuwe momentopname op. De vormen en kleuren zijn benaderingen. Een grote wereld kan bij het uitlezen kort haperen.
 
