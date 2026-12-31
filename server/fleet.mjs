@@ -131,7 +131,7 @@ export function exploration(db,app,source){
  return Object.assign(discover,{remember})
 }
 
-export function fleet(app,source,read,liveSession,discover){
+export function fleet(app,source,read,liveSession,discover,scene){
  const pending=new Map()
  async function collect(s){
   const monitor=path=>read(s.url,path)
@@ -168,11 +168,15 @@ export function fleet(app,source,read,liveSession,discover){
    if(!label(session))throw Error()
    const geometry=req.query.geometry==='1'
    const paths=['getFactory','getExtractor','getStorageInv','getGenerators','getPower']
-   if(geometry)paths.push('getBelts','getLifts')
-   const feeds=await Promise.allSettled(paths.map(monitor))
-   const lines=feeds.splice(5)
+   const [feeds,geometryData]=await Promise.all([
+    Promise.allSettled(paths.map(monitor)),
+    geometry&&scene?scene(s.url).catch(()=>null):null
+   ])
+   const lines=geometry&&!geometryData?await Promise.allSettled(['getBelts','getLifts'].map(monitor)):[]
    const tripped=trippedCircuits(feeds.pop().value)
-   if(session!==await liveSession(monitor))throw Error()
+   const end=await monitor('getSessionInfo')
+   const after=Array.isArray(end)?end[0]:end
+   if(session!==after?.SessionName||record.Seed!==after.Seed)throw Error()
    const sites=[],missing=[]
    for(const [i,feed] of feeds.entries()){
     const mode=['factory','extractor','storage','generator'][i]
@@ -185,6 +189,7 @@ export function fleet(app,source,read,liveSession,discover){
    const result={session,sites,missing}
    if(!discover(s,session,record.Seed,[]))throw Error()
    if(missing.length===0)discover.remember(s,'sites',result)
+   if(geometryData)return {...result,scene:geometryData}
    if(geometry)return {...result,lines:lines.flatMap((f,i)=>conveyorLines(f.value,i===1)),incomplete:lines.some(f=>!Array.isArray(f.value))}
    return result
   }catch{return reply.code(503).send({error:'Geen actuele gebouwposities.'})}

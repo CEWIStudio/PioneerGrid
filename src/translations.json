@@ -1,4 +1,15 @@
 {
+ "Routes": ["Routes","Routen","Rutas"],
+ "Rotatie": ["Rotation","Drehung","Rotación"],
+ "Bouwdelen": ["Building parts","Bauteile","Piezas"],
+ "Funderingen en trappen": ["Foundations and stairs","Fundamente und Treppen","Cimientos y escaleras"],
+ "Muren en leuningen": ["Walls and railings","Wände und Geländer","Paredes y barandillas"],
+ "Overige bouwdelen": ["Other parts","Weitere Bauteile","Otras piezas"],
+ "Leidingen": ["Pipelines","Rohrleitungen","Tuberías"],
+ "Leiding": ["Pipeline","Rohrleitung","Tubería"],
+ "Overgeslagen": ["Skipped","Übersprungen","Omitidos"],
+ "LiveLink niet beschikbaar": ["LiveLink unavailable","LiveLink nicht verfügbar","LiveLink no disponible"],
+ "Standaardmateriaal": ["Default material","Standardmaterial","Material predeterminado"],
  "Grondstof toevoegen": [
   "Add resource",
   "Rohstoff hinzufügen",

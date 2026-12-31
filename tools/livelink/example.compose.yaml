@@ -1,0 +1,38 @@
+name: pg-example
+services:
+  server:
+    image: steamcmd/steamcmd:ubuntu-22
+    user: "1000:1000"
+    working_dir: /game
+    environment:
+      HOME: /home/pioneer
+      LD_LIBRARY_PATH: /game/linux64:/game/Engine/Binaries/Linux
+    entrypoint: ["/game/Engine/Binaries/Linux/FactoryServer-Linux-Shipping","FactoryGame"]
+    command: ["-log","-unattended","-NoCrashDialog","-Port=7777","-ReliablePort=8888","-loadgame=Example_autosave_1"]
+    ports:
+      - "127.0.0.1:7777:7777/tcp"
+      - "127.0.0.1:7777:7777/udp"
+      - "127.0.0.1:8888:8888/tcp"
+    networks:
+      monitor:
+        ipv4_address: 172.29.231.10
+    volumes:
+      - game:/game
+      - state:/home/pioneer
+    stop_grace_period: 60s
+    mem_limit: 12g
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+networks:
+  monitor:
+    name: pg-example-monitor
+    ipam:
+      config:
+        - subnet: 172.29.231.0/24
+volumes:
+  game:
+    external: true
+    name: pg-example-game
+  state:
+    external: true
+    name: pg-example-state

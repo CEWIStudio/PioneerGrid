@@ -2,6 +2,7 @@ import {modelLibrary} from './modelLibrary.mjs'
 import {teams} from './teams.mjs'
 import {isIPv4} from 'node:net'
 import {fleet,exploration} from './fleet.mjs'
+import {liveScene} from './livelink.mjs'
 import {journeys} from './journeys.mjs'
 import {history} from './history.mjs'
 import {dashboard} from './monitor.mjs'
@@ -195,14 +196,14 @@ function source(req,id=req.headers['x-pioneergrid-world']){
  if(!url||(!member&&expected&&expected!==(endpoint?endpoint.ip+':'+endpoint.port:'default')))throw Error()
  return {url,key:JSON.stringify([req.account,id??row.id,url]),owner:member?.owner??req.account,world:row.id,identity:row.identity}
 }
-async function read(url,path){
- const response=await fetch(url+'/'+path,{redirect:'error',signal:AbortSignal.timeout(6000)})
+async function read(url,path,headers){
+ const response=await fetch(url+'/'+path,{headers,redirect:'error',signal:AbortSignal.timeout(6000)})
  if(!response.ok||!response.body)throw Error()
  let bytes=0
  const chunks=[]
  for await(const chunk of response.body){
   bytes+=chunk.length
-  if(bytes>(path==='getSessionInfo'?65536:16*1024*1024))throw Error()
+  if(bytes>(path==='getSessionInfo'?65536:path==='api/getPioneerGridScene'?64*1024*1024:16*1024*1024))throw Error()
   chunks.push(chunk)
  }
  return JSON.parse(Buffer.concat(chunks).toString())
@@ -276,7 +277,7 @@ app.get('/api/frm',{config:{rateLimit:{max:12,timeWindow:60000}}},async(req,repl
  }catch{return reply.code(503).send({error:'Geen actieve FRM-sessie. Controleer de mod en het ingestelde FRM-adres.'})}
 })
 const discover=exploration(db,app,source)
-fleet(app,source,read,liveSession,discover)
+fleet(app,source,read,liveSession,discover,liveScene(read))
 const checkTracking=journeys(db,app,source,read,discover)
 const snapshots=new Map()
 setInterval(()=>{for(const [key,d] of snapshots)if(!d.refresh&&Date.now()-(d.snapshot?.at??0)>30000)snapshots.delete(key)},30000).unref()

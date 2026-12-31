@@ -3,11 +3,12 @@ import {shallowRef,computed,onMounted,onUnmounted,ref,watch} from 'vue'
 import {Box,Maximize2,X,Layers} from '@lucide/vue'
 import {api} from './account'
 import {serverModel,type SharedModel,buildingKey,modelKey,savedKeys,recallModel,saveModel,forgetModel} from './modelLibrary'
+import {decodeScene,type LiveFrame} from './liveScene'
 import {renderer} from './renderFactory'
 import {example,levels,floorAt,hue,hues,type Building3D,type Line3D,type Point3D,type Layout} from './factoryScene'
 import {tr,language} from './i18n'
 import {fmt,transport} from './model'
-const props=defineProps<{sites:Building3D[],lines?:Line3D[],initial:string,session?:string,offline?:number,incomplete?:boolean,discovered:(p:Point3D)=>boolean}>()
+const props=defineProps<{frame?:LiveFrame,allSites?:Building3D[],sites:Building3D[],lines?:Line3D[],initial:string,session?:string,offline?:number,incomplete?:boolean,discovered:(p:Point3D)=>boolean}>()
 const emit=defineEmits<{close:[]}>()
 const dialog=ref<HTMLDialogElement>(),canvas=ref<HTMLCanvasElement>()
 const demo=ref(false),gap=ref(0),floor=ref(-1),belts=ref(true),failed=ref(false)
@@ -163,12 +164,18 @@ async function remove(key:string){
  finally{loading.value=false}
 }
 const saved=computed(()=>demo.value?undefined:layout.value)
+const live=computed(()=>!demo.value&&!saved.value&&props.frame?decodeScene(props.frame,props.allSites??props.sites):undefined)
+const pipes=ref(true),walls=ref(true),extras=ref(true)
+const structures=computed(()=>live.value?.parts.filter(p=>props.discovered({...p,z:p.z!}))??[])
 const available=computed(()=>{
  if(demo.value)return sample.sites
- if(!saved.value)return props.sites.filter(s=>s.z!==null)
- const live=new Map(props.sites.map(s=>[s.id,s]))
+ if(!saved.value){
+  const sites=props.sites.map(s=>live.value?.machines.get(s.id)??s).filter(s=>s.z!==null&&props.discovered({...s,z:s.z!}))
+  return sites.length?sites:structures.value
+ }
+ const statuses=new Map(props.sites.map(s=>[s.id,s]))
  return saved.value.sites.filter(s=>props.discovered({...s,z:s.z!})).map(s=>{
-  const match=live.get(s.id)
+  const match=statuses.get(s.id)
   return saved.value?.session===props.session&&match&&Math.hypot(match.x-s.x,match.y-s.y,(match.z??Infinity)-s.z!)<5?{...match,...s}:s
  })
 })
@@ -177,7 +184,9 @@ const inside=(p:{x:number,y:number})=>anchor.value&&(!radius.value||Math.hypot(a
 const area=computed(()=>available.value.filter(inside))
 const floors=computed(()=>levels(area.value))
 const visible=(z:number)=>floor.value<0||floorAt(z,floors.value)===floor.value
-const buildings=computed(()=>area.value.filter(s=>visible(s.z!)))
+const visibleParts=computed(()=>structures.value.filter(p=>inside(p)&&visible(p.z!)&&
+ (p.mode==='foundation'?showTiles.value:p.mode==='wall'?walls.value:extras.value)))
+const buildings=computed(()=>[...area.value.filter(s=>!s.id.startsWith('part-')&&visible(s.z!)),...visibleParts.value])
 const hideRoof=ref(true)
 const tiles=computed(()=>{
  if(!showTiles.value||!saved.value||!buildings.value.length)return []
@@ -187,10 +196,12 @@ const tiles=computed(()=>{
   return inside(t)&&props.discovered(t)&&visible(top+5)&&(!hideRoof.value||top<=ceiling)
  })
 })
-const routes=computed(()=>!belts.value||!area.value.length?[]:(demo.value?sample.lines:saved.value?.lines??props.lines??[]).filter(l=>
+const routes=computed(()=>!area.value.length?[]:(demo.value?sample.lines:saved.value?.lines??live.value?.lines??props.lines??[]).filter(l=>
+ (l.pipe?pipes.value:belts.value)&&
  (l.path??[l.start,l.end]).every(p=>inside(p)&&(demo.value||props.discovered(p)))&&(visible(l.start.z)||visible(l.end.z))))
 const current=computed(()=>buildings.value.find(s=>s.id===selected.value))
 const line=computed(()=>routes.value.find(s=>s.id===selected.value))
+const surface=computed(()=>current.value?.shape??line.value?.shape)
 let view:ReturnType<typeof renderer>|undefined
 function draw(reset=false){
  view?.update(buildings.value,routes.value,floors.value,gap.value,selected.value,reset,demo.value,tiles.value)
@@ -215,12 +226,21 @@ onUnmounted(()=>{stopped=true;clearInterval(timer);worker?.terminate();view?.dis
  <dialog class="scene" ref="dialog" @cancel.prevent="emit('close')" :aria-label="tr('Fabriek in 3D')">
   <div class="bar">
    <Box/><strong>{{tr('Fabriek in 3D')}}</strong>
-   <span>{{demo?tr('Demo'):saved?saved.session+' · .sav':session}} · {{buildings.length}} {{tr(buildings.length===1?'gebouw':'gebouwen')}} · {{routes.length}} {{tr('Banden en liften')}}</span>
+   <span>{{demo?tr('Demo'):saved?saved.session+' · .sav':session}} · {{buildings.length}} {{tr(buildings.length===1?'gebouw':'gebouwen')}} · {{routes.length}} {{tr('Routes').toLowerCase()}}</span>
    <button :aria-pressed="demo" @click="demo=!demo">{{tr(demo?'Demo stoppen':'Demo')}}</button>
    <button @click="emit('close')"><X/>{{tr('Wereldkaart')}}</button>
   </div>
   <div class="body">
    <div class="settings">
+    <section v-if="live" class="live">
+     <strong>● LiveLink · {{visibleParts.length}} {{tr('Bouwdelen')}}</strong>
+     <label><input type="checkbox" v-model="showTiles"> {{tr('Funderingen en trappen')}}</label>
+     <label><input type="checkbox" v-model="walls"> {{tr('Muren en leuningen')}}</label>
+     <label><input type="checkbox" v-model="extras"> {{tr('Overige bouwdelen')}}</label>
+     <label><input type="checkbox" v-model="pipes"> {{tr('Leidingen')}} · {{routes.filter(l=>l.pipe).length}}</label>
+     <small v-if="live.skipped">{{tr('Overgeslagen')}} · {{live.skipped}}</small>
+    </section>
+    <small v-else-if="!saved&&!demo&&!offline">{{tr('LiveLink niet beschikbaar')}}</small>
     <label class="upload">{{busy?tr('Laden…'):tr('.sav inladen')}}<input type="file" accept=".sav" :disabled="busy" @change="loadSave"></label>
     <button v-if="layout" @click="layout=undefined;demo=false;origin=initial">{{tr('Terug naar FRM')}}</button>
     <label v-if="saved"><input type="checkbox" v-model="showTiles"> {{tr('Funderingen')}} · {{tiles.length}}</label>
@@ -258,9 +278,9 @@ onUnmounted(()=>{stopped=true;clearInterval(timer);worker?.terminate();view?.dis
      <option v-for="(z,i) in floors" :key="z" :value="i">{{i+1}} · Z {{fmt(z/100)}} m</option>
     </select>
     <label>{{tr('Extra tussenruimte')}} · {{gap}} m<input type="range" min="0" max="40" v-model.number="gap" :disabled="floors.length<2||floor>=0"></label>
-    <label><input type="checkbox" v-model="belts"> {{tr('Banden en liften')}}</label>
+    <label><input type="checkbox" v-model="belts"> {{tr('Banden en liften')}} · {{routes.filter(l=>!l.pipe).length}}</label>
     <small v-if="!demo&&offline">{{tr('Laatste meting')}} · {{new Date(offline).toLocaleString(language)}}</small>
-    <small v-if="!demo&&!saved&&(!lines||incomplete)">{{tr('Verbindingen of debieten deels onbekend')}}</small>
+    <small v-if="!demo&&!saved&&!live&&(!lines||incomplete)">{{tr('Verbindingen of debieten deels onbekend')}}</small>
     <div class="legend"><span v-for="(color,name) in hues" :key="name" :style="{color}">● {{tr(name)}}</span></div>
     <small>{{tr('Modellen zijn schematisch tenzij je een GLB kiest. Zonder routepunten zijn banden recht.')}}</small>
    </div>
@@ -276,7 +296,7 @@ onUnmounted(()=>{stopped=true;clearInterval(timer);worker?.terminate();view?.dis
      <button @click="selected=''" :aria-label="tr('Sluiten')"><X/></button>
      <template v-if="current">
       <strong>{{current.name}}</strong>
-      <span :style="{color:hue(current)}">{{tr(current.state|| (current.mode==='storage'?'Opslag':'Status onbekend'))}} {{current.power==null?'':'· '+fmt(current.power)+' MW'}}</span>
+      <span v-if="!current.id.startsWith('part-')" :style="{color:hue(current)}">{{tr(current.state|| (current.mode==='storage'?'Opslag':'Status onbekend'))}} {{current.power==null?'':'· '+fmt(current.power)+' MW'}}</span>
       <small v-if="current.reason&&current.state==='Inactief'">{{tr(current.reason)}}</small>
       <span>{{current.recipe}}</span>
       <label class="upload">{{tr('GLB voor dit type')}}<input type="file" accept=".glb" :disabled="loading" @change="loadModel($event)"></label>
@@ -284,7 +304,12 @@ onUnmounted(()=>{stopped=true;clearInterval(timer);worker?.terminate();view?.dis
       <span v-for="p in current.cargo?.items" :key="p.name">{{p.name}} · {{fmt(p.amount)}}</span>
       <small>X {{fmt(current.x/100)}} · Y {{fmt(current.y/100)}} · Z {{fmt(current.z!/100)}} m</small>
      </template>
-     <template v-else-if="line"><strong>{{tr(line.lift?'Lift':'Transportband')}}</strong><span>{{line.speed==null?'—':fmt(line.speed)+' st/min'}}</span><small>{{line.id}}</small></template>
+     <template v-else-if="line"><strong>{{tr(line.pipe?'Leiding':line.lift?'Lift':'Transportband')}}</strong><span v-if="!line.pipe">{{line.speed==null?'—':fmt(line.speed)+' st/min'}}</span><small>{{line.id}}</small></template>
+     <template v-if="surface">
+      <small v-if="current">{{tr('Rotatie')}} · X {{fmt(surface.roll)}}° · Y {{fmt(surface.pitch)}}° · Z {{fmt(current.rotation??0)}}°</small>
+      <span>{{surface.material||tr('Standaardmateriaal')}} {{surface.finish}}</span>
+      <small><i v-for="(c,i) in [surface.primary,surface.secondary]" :key="i" v-show="c" :style="{background:c}"></i>{{surface.swatch}}</small>
+     </template>
     </div>
     <small class="help">{{tr('Slepen om te draaien · Rechts slepen om te verschuiven · Scrollen om te zoomen')}}</small>
    </div>
@@ -293,6 +318,11 @@ onUnmounted(()=>{stopped=true;clearInterval(timer);worker?.terminate();view?.dis
 </Teleport>
 </template>
 <style scoped>
+.settings>*{flex-shrink:0}
+.live label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.live input{accent-color:var(--mint);width:15px;height:15px;margin:0}
+.live{display:grid;gap:8px;padding:12px;background:#162837;border:1px solid #335968;border-radius:10px}
+.live strong{color:var(--mint);margin:0}.details i{display:inline-block;width:14px;height:14px;border:1px solid #ffffff66;border-radius:4px;margin-right:6px;vertical-align:middle}
 .shared{border-block:1px solid #334458;padding:10px 0}
 .shared .upload{display:block;margin-top:8px}
 .model-library summary{cursor:pointer;color:var(--mint)}

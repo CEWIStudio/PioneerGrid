@@ -1,0 +1,22 @@
+{
+ "FileVersion": 3,
+ "Version": 1,
+ "VersionName": "0.1.0",
+ "SemVersion": "0.1.0",
+ "GameVersion": ">=588266",
+ "FriendlyName": "PioneerGrid LiveLink",
+ "Description": "Live buildings, finishes and transport routes for PioneerGrid through the official Ficsit Remote Monitoring API. https://github.com/CEWIStudio/PioneerGrid",
+ "CreatedBy": "CEWIStudio",
+ "CreatedByURL": "https://github.com/CEWIStudio/PioneerGrid",
+ "SupportURL": "https://github.com/CEWIStudio/PioneerGrid/issues",
+ "Category": "Modding",
+ "IsBetaVersion": true,
+ "CanContainContent": false,
+ "RequiredOnRemote": false,
+ "AcceptsAnyRemoteVersion": true,
+ "Modules": [{"Name":"PioneerGridLiveLink","Type":"Runtime","LoadingPhase":"Default"}],
+ "Plugins": [
+  {"Name":"SML","Enabled":true,"SemVersion":"^3.12.1"},
+  {"Name":"FicsitRemoteMonitoring","Enabled":true,"SemVersion":"1.5.6"}
+ ]
+}

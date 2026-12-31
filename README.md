@@ -127,6 +127,14 @@ Open **Wereldkaart → Fabriek in 3D**. Kies eerst een machine op de kaart om da
 
 ![Interactieve 3D-demo met drie verdiepingen in PioneerGrid](docs/screenshots/factory3d.png)
 
+#### PioneerGrid LiveLink · bèta
+
+Met [PioneerGrid LiveLink](tools/livelink/README.md) zie je ook funderingen, muren, afwerkingen, transportbanden, liften en leidingen zonder een save te uploaden. De 3D-weergave vraagt tijdens het kijken ongeveer elke tien seconden een nieuwe momentopname op. De vormen en kleuren zijn benaderingen. Een grote wereld kan bij het uitlezen kort haperen.
+
+Installeer de losse mod naast de officiële Ficsit Remote Monitoring 1.5.6 op de host. Configureer het FRM-token op de PioneerGrid-server. De gewone FRM-weergave blijft beschikbaar zonder LiveLink.
+
+[Windows en Steam/Epic](tools/livelink/WINDOWS.md) · [Linux en Docker](tools/livelink/LINUX.md) · [Configuratie en testen](tools/livelink/README.md#live-3d-in-pioneergrid)
+
 Sleep om te draaien, sleep met rechts om te verschuiven en scroll om te zoomen. Klik op een gebouw voor de status en productie of op een band voor de capaciteit. Selecteer een verdieping of vergroot de tussenruimte om de machines eronder te zien.
 
 De 3D-weergave gebruikt WebGL 2 en de kaartfilters. Alleen gebouwen met een bekende hoogte verschijnen. Hoogteverschillen vanaf vier meter vormen een nieuwe laag. Voor banden gebruikt de viewer de routepunten van FRM als die beschikbaar zijn. Anders verbindt hij de uiteinden met een rechte lijn.

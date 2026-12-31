@@ -1,8 +1,9 @@
+import type {Shape} from './liveScene.ts'
 export type Point3D={x:number,y:number,z:number}
 export type Foundation=Point3D&{height:number,rotation:number}
 export type Layout={session:string,sites:Building3D[],lines:Line3D[],tiles:Foundation[]}
-export type Line3D={path?:Point3D[],id:string,lift:boolean,start:Point3D,end:Point3D,speed:number|null}
-export type Building3D={className?:string,id:string,name:string,x:number,y:number,z:number|null,mode:string,rotation?:number,state?:string,reason?:string,recipe?:string,power?:number|null,made?:{name:string,rate:number|null}[],cargo?:{items:{name:string,amount:number}[]}}
+export type Line3D={pipe?:boolean,shape?:Shape,path?:Point3D[],id:string,lift:boolean,start:Point3D,end:Point3D,speed:number|null}
+export type Building3D={shape?:Shape,className?:string,id:string,name:string,x:number,y:number,z:number|null,mode:string,rotation?:number,state?:string,reason?:string,recipe?:string,power?:number|null,made?:{name:string,rate:number|null}[],cargo?:{items:{name:string,amount:number}[]}}
 export const hues:Record<string,string>={Actief:'#61ebc0',Inactief:'#ff696a',Gepauzeerd:'#ffc45c',Opslag:'#c8abff'}
 export const hue=(b:Building3D)=>hues[b.mode==='storage'?'Opslag':b.state??'']??'#b5c5d6'
 export function levels(sites:Building3D[]){

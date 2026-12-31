@@ -15,7 +15,7 @@ type Rate={name:string,rate:number|null}
 const FactoryView=defineAsyncComponent(()=>import('./FactoryView.vue'))
 const sceneOpen=ref(false)
 type Site=Point&{rotation?:number,id:string,name:string,z:number|null,mode:Building,recipe?:string,state?:string,reason?:string,detail?:string,power?:number|null,capacity?:number|null,made?:Rate[],used?:Rate[],input?:Stock,output?:Stock,cargo?:Stock}
-type Sites={lines?:Line3D[],incomplete?:boolean,offlineAt?:number,session:string,sites:Site[],missing:Building[]}
+type Sites={scene?:import('./liveScene').LiveFrame,lines?:Line3D[],incomplete?:boolean,offlineAt?:number,session:string,sites:Site[],missing:Building[]}
 const icons={train:TrainFront,truck:Truck,player:UserRound,storage:Package,factory:Factory,extractor:Pickaxe,generator:Zap}
 const labels={train:'Trein',truck:'Vrachtwagen',player:'Speler',factory:'Productie',extractor:'Winning',generator:'Generator',storage:'Opslag'}
 type Vehicle=Point&{id:string,name:string,mode:Mode,next:string,stops:string[],speed:number|null,state:string,
@@ -227,7 +227,7 @@ onUnmounted(()=>{document.removeEventListener('visibilitychange',reset);siteVers
  </button>
  <div v-if="!placing" class="fleet" @pointerdown.stop @wheel.stop>
   <button class="view3d" @click="sceneOpen=true"><Box/>{{tr('Fabriek in 3D')}}</button>
-  <FactoryView v-if="sceneOpen" :sites="shown" :lines="sites?.lines" :incomplete="sites?.incomplete" :offline="sites?.offlineAt" :session="sites?.session" :initial="siteId" :discovered="discovered" @close="sceneOpen=false"/>
+  <FactoryView v-if="sceneOpen" :sites="shown" :all-sites="sites?.sites" :frame="sites?.session===frame?.session?sites?.scene:undefined" :lines="sites?.lines" :incomplete="sites?.incomplete" :offline="sites?.offlineAt" :session="sites?.session" :initial="siteId" :discovered="discovered" @close="sceneOpen=false"/>
   <div class="switches">
    <button :aria-pressed="enabled" :aria-label="tr('Live voertuigen')" @click="enabled=!enabled"><Radio/>{{tr(status)}}</button>
    <template v-if="enabled&&frame">

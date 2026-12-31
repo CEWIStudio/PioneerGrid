@@ -8,7 +8,7 @@ type Part={matrix:T.Matrix4,color:string,id:string}
 export function renderer(canvas:HTMLCanvasElement,pick:(id:string)=>void){
  const gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
  gl.setPixelRatio(Math.min(window.devicePixelRatio,2))
- const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.1,50000)
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.5,50000)
  const controls=new OrbitControls(camera,canvas)
  controls.maxPolarAngle=Math.PI*.49
  controls.minDistance=4
@@ -63,7 +63,7 @@ export function renderer(canvas:HTMLCanvasElement,pick:(id:string)=>void){
  }
  function fit(top=false){
   controls.target.copy(center)
-  camera.position.copy(center).addScaledVector(new T.Vector3(...(top?[0,1,.001]:[1,.85,1.35])).normalize(),size*1.95/Math.min(1,camera.aspect))
+  camera.position.copy(center).addScaledVector(new T.Vector3(...(top?[0,1,.001]:[1,.85,1.35])).normalize(),size*1.62/Math.min(1,camera.aspect))
   controls.update()
   draw()
  }
@@ -123,11 +123,17 @@ export function renderer(canvas:HTMLCanvasElement,pick:(id:string)=>void){
    const origin=pos({...s,z:s.z!})
    bounds.expandByPoint(origin)
    bounds.expandByPoint(origin.clone().add(new T.Vector3(0,9,0)))
-   const yaw=-(s.rotation??0)*Math.PI/180
-   function part(color:string,x:number,y:number,z:number,w:number,h:number,d:number,kind=0){
-    obj.rotation.set(0,yaw,0)
-    obj.position.set(x,y,z).applyQuaternion(obj.quaternion).add(origin)
-    obj.scale.set(w,h,d)
+   const shape=s.shape
+   const rad=Math.PI/180
+   // Unreal XYZ becomes Three XZY. Yaw, pitch and roll are intrinsic rotations.
+   const orientation=new T.Quaternion().setFromEuler(new T.Euler((shape?.roll??0)*rad,-(s.rotation??0)*rad,(shape?.pitch??0)*rad,'YZX'))
+   const scale=shape?new T.Vector3(shape.scale.x,shape.scale.z,shape.scale.y):new T.Vector3(1,1,1)
+   const paint=shape?.primary||'#dc8028',trim=shape?.secondary||'#e1e5df'
+   function part(color:string,x:number,y:number,z:number,w:number,h:number,d:number,kind=0,tilt=0){
+    obj.quaternion.copy(orientation)
+    obj.position.set(x,y,z).multiply(scale).applyQuaternion(orientation).add(origin)
+    obj.scale.set(w,h,d).multiply(scale)
+    if(tilt)obj.rotateZ(tilt)
     add(s.id,kind,color)
    }
    if(demo){
@@ -139,8 +145,40 @@ export function renderer(canvas:HTMLCanvasElement,pick:(id:string)=>void){
    const model=models.get(buildingKey(s))
    if(model){
     if(!copies.has(model))copies.set(model,[])
-    copies.get(model)!.push({id:s.id,matrix:new T.Matrix4().makeRotationY(yaw).setPosition(origin)})
+    copies.get(model)!.push({id:s.id,matrix:new T.Matrix4().compose(origin,orientation,scale)})
     part(hue(s),0,.05,0,5,.1,5,2)
+    continue
+   }
+   if(shape&&s.id.startsWith('part-')){
+    const {size,offset,kind,material}=shape
+    const x=offset.x/100,y=offset.z/100,z=offset.y/100
+    const w=Math.max(.08,size.x/100||1),h=Math.max(.08,size.z/100||1),d=Math.max(.08,size.y/100||1)
+    const surface=material+' '+s.name
+    const color=/asphalt/i.test(surface)?'#39404b':/concrete/i.test(surface)?'#a4a199':
+     /glass|window/i.test(surface)?'#79afc5':shape.primary||(kind==='foundation'?'#606d7a':steel)
+    if(/rail(ing)?_|railing|fence/i.test(s.name)&&kind==='wall'){
+     for(const side of [-1,0,1])part(color,x,h/2,side*(d-.12)/2,.12,h,.12)
+     for(const level of [.45,1])part(trim,x,h*level,z,.14,.12,d)
+    }else if(kind==='foundation'&&(/ramp|stair/i.test(s.name)||shape.rise)){
+     const rise=shape.rise/100||h
+     const steps=/stair/i.test(s.name)?Math.max(3,Math.round(Math.abs(rise)/.22)):1
+     if(steps===1){
+      part(color,x,y,z,Math.hypot(w,rise),Math.min(.32,h),d,0,-Math.atan2(rise,w))
+     }else for(let i=0;i<steps;i++){
+      const u=(i+.5)/steps-.5
+      part(color,x+u*w,y-u*rise,z,w/steps+.01,.22,d)
+     }
+    }else if(kind==='wall'&&/door|gate|window|glass|frame/i.test(surface)){
+     for(const side of [-1,1])part(color,x,y,z+side*(d-.3)/2,w,h,.3)
+     part(color,x,y+h/2-.15,z,w,.3,d)
+     if(!/door|gate/i.test(surface))part(color,x,y-h/2+.15,z,w,.3,d)
+    }else{
+     part(color,x,y,z,Math.max(.05,w-.015),h,Math.max(.05,d-.015))
+     if(kind==='foundation'&&shape.secondary&&h>.2){
+      // Narrow edge trim leaves the deck in its primary colour.
+      for(const side of [-1,1])part(shape.secondary,x+side*(w/2-.055),y+h/2,z,.085,.045,d*.98)
+     }
+    }
     continue
    }
    if(/ConveyorAttachment/.test(s.name)){
@@ -208,6 +246,28 @@ export function renderer(canvas:HTMLCanvasElement,pick:(id:string)=>void){
     if(length<.01)continue
     bounds.expandByPoint(a).expandByPoint(b)
     obj.position.lerpVectors(a,b,.5)
+    if(l.lift){
+     obj.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize())
+     obj.scale.set(2,length,1.5)
+     add(l.id,0,l.shape?.primary||paint)
+     for(const p of [a,b]){
+      obj.position.copy(p)
+      obj.scale.set(2.15,1.5,2.1)
+      add(l.id,0,steel)
+     }
+     continue
+    }
+    if(l.pipe){
+     obj.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize())
+     obj.scale.set(1.3,length+.025,1.3)
+     add(l.id,1,l.shape?.primary||'#cf773c')
+     if(i===1||i===path.length-1||i%8===0){
+      obj.position.copy(i===1?a:b)
+      obj.scale.set(1.48,.22,1.48)
+      add(l.id,1,l.shape?.secondary||steel)
+     }
+     continue
+    }
     obj.lookAt(b)
     obj.scale.set(1.95,.42,length+.12)
     add(l.id,0,dark)
@@ -216,7 +276,7 @@ export function renderer(canvas:HTMLCanvasElement,pick:(id:string)=>void){
      obj.position.lerpVectors(a,b,.5)
      obj.translateX(side*.86);obj.translateY(.28)
      obj.scale.set(.18,.35,length+.16)
-     add(l.id,0,paint)
+     add(l.id,0,l.shape?.primary||paint)
     }
    }
   }
