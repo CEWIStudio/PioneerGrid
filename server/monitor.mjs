@@ -1,7 +1,7 @@
 import {beltAnalysis} from './belts.mjs'
 import {siteId} from './fleet.mjs'
 import {diagnose,machineState,trippedCircuits} from './diagnosis.mjs'
-const feeds={getPower:'Stroom',getFactory:'Productie',getExtractor:'Winning',getStorageInv:'Opslag',getGenerators:'Generatoren',getTrains:'Treinen',getVehicles:'Voertuigen',getDrone:'Drones',getResourceSink:'AWESOME Sink',getSpaceElevator:'Ruimtelift'}
+const feeds={getPower:'Power',getFactory:'Production',getExtractor:'Extraction',getStorageInv:'Storage',getGenerators:'Generators',getTrains:'Trains',getVehicles:'Vehicles',getDrone:'Drones',getResourceSink:'AWESOME Sink',getSpaceElevator:'Space elevator'}
 const num=v=>Number.isFinite(v)?v:0
 const label=v=>typeof v==='string'?v.slice(0,140):''
 const rows=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[]
@@ -49,7 +49,7 @@ export async function dashboard(read,session){
  const machines=[]
  const tripped=trippedCircuits(data.getPower)
  for(const [feed,mode] of [['getFactory','factory'],['getExtractor','extractor']])for(const m of data[feed]??[]){
-  const type=label(m.Name)||label(m.ClassName)||'Onbekend'
+  const type=label(m.Name)||label(m.ClassName)||'Unknown'
   if(!types.has(type))types.set(type,{name:type,count:0,active:0,paused:0,power:0})
   const t=types.get(type)
   t.count++

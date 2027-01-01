@@ -14,7 +14,7 @@ const miners=[
 ].map((m,i)=>({Name:'Miner Mk.'+(1+i%3),ID:'Miner'+i,Recipe:'Iron Ore',IsProducing:false,location:{x:20000+i*2500,y:30000,z:200},...m}))
 const feed={getExtractor:miners,getPower:[{CircuitGroupID:7,FuseTriggered:true}],getFactory:[{Name:'Constructor',IsPaused:true}]}
 const d=await dashboard(async path=>feed[path]??[],async()=>'Test')
-assert.deepEqual(d.machines.slice(1).map(m=>m.reason),['Gepauzeerd','Geen stroomaansluiting','Uitvoerbuffer vol','Zekering uitgevallen','Actief','Oorzaak onbekend'])
+assert.deepEqual(d.machines.slice(1).map(m=>m.reason),['Paused','Disconnected from power','Output buffer full','Fuse tripped','Active','Unknown cause'])
 const b=await chromium.launch({channel:'msedge',headless:true})
 const p=await b.newPage({viewport:{width:1600,height:950}})
 p.setDefaultTimeout(6500)

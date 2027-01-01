@@ -37,7 +37,7 @@ export function marker(v,mode){
  const docked=train?v.Docking==='TDS_Docked':v.IsCurrentlyDocking===true
  const speed=Number.isFinite(v.ForwardSpeed)?Math.abs(v.ForwardSpeed):null
  return {id:mode+'-'+v.ID,mode,name:label(v.Name)||label(v.ID),x,y,speed,
-  state:v.Derailed?'Ontspoord':docked?'Aan het laden of lossen':speed===null?'':speed<0.1?'Stilstaand':'Onderweg',
+  state:v.Derailed?'Derailed':docked?'Loading or unloading':speed===null?'':speed<0.1?'Stopped':'En route',
   next:v.Derailed||(!train&&v.Autopilot===false)?'':next,stops:stops.filter(Boolean),cargo:cargo(v,train)}
 }
 
@@ -98,7 +98,7 @@ export function exploration(db,app,source){
    const since=req.query.scope===key&&/^\d{1,15}$/.test(req.query.since)?Number(req.query.since):0
    const rows=page.all(key,since)
    return {scope:key,points:rows.map(r=>[r.x,r.y]),cursor:rows.at(-1)?.seq??since,more:rows.length===5000}
-  }catch{return reply.code(409).send({error:'Geen toegang tot deze wereld.'})}
+  }catch{return reply.code(409).send({error:'No access to this world.'})}
  })
  db.exec('CREATE TABLE IF NOT EXISTS last_map_data(scope TEXT,feed TEXT,payload TEXT,at INTEGER,PRIMARY KEY(scope,feed))')
  const write=db.prepare('INSERT OR REPLACE INTO last_map_data VALUES(?,?,?,?)')
@@ -111,7 +111,7 @@ export function exploration(db,app,source){
    const s=source(req)
    const row=get.get(scope(s,identity(s)||binding(s)),req.query.feed)
    return row?{...JSON.parse(row.payload),offlineAt:row.at}:{empty:true}
-  }catch{return reply.code(403).send({error:'Geen toegang.'})}
+  }catch{return reply.code(403).send({error:'Access denied.'})}
  })
  function discover(s,session,seed,players){
   const id=hash([s.url,session,String(seed??'')])
@@ -192,13 +192,13 @@ export function fleet(app,source,read,liveSession,discover,scene){
    if(geometryData)return {...result,scene:geometryData}
    if(geometry)return {...result,lines:lines.flatMap((f,i)=>conveyorLines(f.value,i===1)),incomplete:lines.some(f=>!Array.isArray(f.value))}
    return result
-  }catch{return reply.code(503).send({error:'Geen actuele gebouwposities.'})}
+  }catch{return reply.code(503).send({error:'No current building positions.'})}
  })
  app.get('/api/fleet',{config:{rateLimit:{max:90,timeWindow:60000}}},async(req,reply)=>{
   try{
    const s=source(req),key=s.key
    if(!pending.has(key))pending.set(key,collect(s).finally(()=>pending.delete(key)))
    return await pending.get(key)
-  }catch{return reply.code(503).send({error:'Geen actuele FRM-posities.'})}
+  }catch{return reply.code(503).send({error:'No current FRM positions.'})}
  })
 }

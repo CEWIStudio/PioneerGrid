@@ -5,7 +5,7 @@ import {liveScene} from '../../server/livelink.mjs'
 
 const row=(id,kind,path=[])=>[id,'Build_Wall_C',kind,100,200,300,10,-90,20,1,1,1,20,800,400,0,0,200,0,
  'Desc_Concrete_C','SwatchDesc_Slot1_C','None','123456','xyz',0,path]
-test('LiveLink behoudt rotatie, afwerking en wereldcoördinaten en koppelt machines maar één keer',()=>{
+test('LiveLink preserves rotation, finishes and world coordinates and links each machine once',()=>{
  const state={id:'factory-a',state:'Actief'}
  const rows=[row('a','part'),row('b','wall'),row('c','pipe',[0,0,0,25,30,40,50,45,20]),row('d','lift',[]),null]
  const result=decodeScene({rows},[state])
@@ -21,7 +21,7 @@ test('LiveLink behoudt rotatie, afwerking en wereldcoördinaten en koppelt machi
  assert.equal(result.skipped,2)
  assert.equal(decodeScene({rows:[]},[]).parts.length,0)
 })
-test('LiveLink stuurt de sleutel alleen naar de geconfigureerde host en deelt gelijktijdige scans',async()=>{
+test('LiveLink only sends the key to the configured host and shares concurrent scans',async()=>{
  let calls=0
  const scene=liveScene(async(url,path,headers)=>{
   calls++

@@ -1,3 +1,4 @@
+import {apiMessageKey,localizeResponse} from './apiMessages.ts'
 export type Progress={tier:number,alts:string[],milestones?:string[],research?:string[]}
 export type Entry={grid?:{x:number,y:number},pin?:{x:number,y:number},id:string,raw:string,name:string}
 export type MapLayer='realisticLayer'|'gameLayer'|''
@@ -14,7 +15,8 @@ export async function api(path:string,body?:object,method=body?'POST':'GET',worl
  if(r.status===401&&path==='profile')throw Error('Sessie verlopen. Meld je opnieuw aan.')
  if(r.status===413)throw Error('Profiel te groot om op te slaan.')
  const data=await r.json()
- if(!r.ok)throw Object.assign(Error(data.error||'Server niet beschikbaar.'),{status:r.status})
+ if(!r.ok)throw Object.assign(Error(apiMessageKey(data.error||'Server niet beschikbaar.')),{status:r.status})
+ localizeResponse(path,data)
  return data
 }
 export function entry(raw:string,defaultName='IJzerproductie'):Entry{

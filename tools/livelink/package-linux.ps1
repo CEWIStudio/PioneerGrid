@@ -36,4 +36,4 @@ $stage = Join-Path $Output $id
 New-Item -ItemType Directory -Force $stage | Out-Null
 Copy-Item -LiteralPath $dest,"$dest.sha256","$PSScriptRoot/install-linux.py","$PSScriptRoot/LINUX.md" -Destination $stage
 tar -czf $bundle -C $Output "$id/$name" "$id/$name.sha256" "$id/install-linux.py" "$id/LINUX.md"
-if ($LASTEXITCODE) { throw 'Archiveren mislukt' }
+if ($LASTEXITCODE) { throw 'Failed to create archive' }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { monitor, readBuildings } from '../../tools/livelink/watch.mjs'
 
-test('LiveLink toont alleen nieuwe wijzigingen binnen één wereld', async t => {
+test('LiveLink only reports new changes within a single world', async t => {
   const state = { ready: true, session: 'a', sequence: 0, sample: 1, foundations: 0, walls: 0, scanMs: 1, events: [] }
   const server = createServer((req, res) => {
     if (req.url !== '/api/getPioneerGridBuildings') return res.writeHead(404).end()
@@ -23,17 +23,17 @@ test('LiveLink toont alleen nieuwe wijzigingen binnen één wereld', async t => 
   await poll()
   await assert.rejects(readBuildings(url, 'bad'), /token/)
   state.ready = false
-  await assert.rejects(poll(), /wereld/)
+  await assert.rejects(poll(), /world/)
   Object.assign(state, { ready: true, sequence: 2, sample: 3, walls: 0 })
   state.events.push({ ...part, id: 2, added: false })
   await poll()
   Object.assign(state, { session: 'b', sample: 1 })
   await poll()
-  assert.equal(lines.filter(l => l.includes('nulmeting')).length, 2)
+  assert.equal(lines.filter(l => l.includes('baseline')).length, 2)
   assert.deepEqual(lines.filter(l => /^[+-]/.test(l)), [
-    '+ Geplaatst · Muur · Wall · -8.00 / 0.00 / 4.00 m',
-    '- Verwijderd · Muur · Wall · -8.00 / 0.00 / 4.00 m',
+    '+ Placed · Wall · Wall · -8.00 / 0.00 / 4.00 m',
+    '- Removed · Wall · Wall · -8.00 / 0.00 / 4.00 m',
   ])
   update({ ...state, sequence: 5, sample: 2, events: [{ ...part, id: 5 }] })
-  assert.ok(lines.includes('2 wijzigingen gemist'))
+  assert.ok(lines.includes('2 missed changes'))
 })

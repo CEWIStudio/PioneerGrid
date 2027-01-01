@@ -107,7 +107,7 @@ export function journeys(db,app,source,read,discover){
  }
  function launch(t){
   const k=key(t),group=scope(t)
-  const job={states:new Map(),vehicles:[],message:'Voertuigen ophalen…'}
+  const job={states:new Map(),vehicles:[],message:'Loading vehicles…'}
   running.set(k,job)
   const current=()=>running.get(k)===job
   const matches=s=>s.session===t.session&&s.seed===t.seed
@@ -118,8 +118,8 @@ export function journeys(db,app,source,read,discover){
     try{url=resolve(t)}catch{halt(t);return}
     const before=await session(url)
     if(!current())return
-    if(!matches(before)){job.states.clear();job.vehicles=[];job.message='Andere spelsessie actief. Wachten op '+t.session;delay=30000;return}
-    if(before.paused){job.states.clear();job.vehicles=[];job.message='Spel gepauzeerd';return}
+    if(!matches(before)){job.states.clear();job.vehicles=[];job.message='Another game session is active. Waiting for '+t.session;delay=30000;return}
+    if(before.paused){job.states.clear();job.vehicles=[];job.message='Game paused';return}
     const [trains,trucks,players]=await Promise.allSettled(['getTrains','getVehicles','getPlayer'].map(path=>read(url,path)))
     const after=await session(url)
     if(!current())return
@@ -131,7 +131,7 @@ export function journeys(db,app,source,read,discover){
     const states=new Map(),vehicles=[],missing=[]
     const now=Date.now()
     for(const [i,feed] of feeds.entries()){
-     if(feed.status!=='fulfilled'||!Array.isArray(feed.value)){missing.push(i?'vrachtwagens':'treinen');continue}
+     if(feed.status!=='fulfilled'||!Array.isArray(feed.value)){missing.push(i?'No FRM truck data':'No FRM train data');continue}
      for(const raw of feed.value){
       const v=observe(raw,i?'truck':'train')
       if(!v||states.has(v.key))continue
@@ -151,11 +151,11 @@ export function journeys(db,app,source,read,discover){
     }
     job.states=states
     job.vehicles=vehicles
-    job.message=missing.length?'Geen FRM-gegevens voor '+missing.join(' en '):vehicles.length?'':'Geen voertuigen met een bruikbare route en minstens twee haltes.'
+    job.message=missing.length===2?'No FRM train or truck data':missing.length?missing[0]:vehicles.length?'':'No vehicles with a usable route and at least two stops.'
    }catch{
     job.states.clear()
     job.vehicles=[]
-    job.message='FRM onderbroken. Nieuwe poging over 30 seconden.'
+    job.message='FRM disconnected. Retrying in 30 seconds.'
     delay=30000
    }finally{
     if(current())job.timer=setTimeout(poll,delay).unref()
@@ -188,12 +188,12 @@ export function journeys(db,app,source,read,discover){
  app.get('/api/journeys',config,async(req,reply)=>{
   const world=req.headers['x-pioneergrid-world']
   try{return status(req.account,world,source(req).url)}
-  catch{return reply.code(409).send({error:'Controleer of deze wereld is opgeslagen.'})}
+  catch{return reply.code(409).send({error:'Check that this world is saved.'})}
  })
  app.post('/api/journeys',config,async(req,reply)=>{
   const account=req.account,world=req.headers['x-pioneergrid-world']
-  if(world?.startsWith('shared-'))return reply.code(403).send({error:'Alleen de eigenaar beheert de ritregistratie.'})
-  if(!world||typeof req.body?.enabled!=='boolean')return reply.code(400).send({error:'Kies een opgeslagen wereld.'})
+  if(world?.startsWith('shared-'))return reply.code(403).send({error:'Only the owner can manage trip recording.'})
+  if(!world||typeof req.body?.enabled!=='boolean')return reply.code(400).send({error:'Choose a saved world.'})
   try{
    const {url}=source(req)
    if(!req.body.enabled)halt({account,world})
@@ -220,7 +220,7 @@ export function journeys(db,app,source,read,discover){
     }
    }
    return status(account,world,url)
-  }catch{return reply.code(503).send({error:'Geen actieve FRM-sessie met speeltijd. Controleer de verbinding van deze save.'})}
+  }catch{return reply.code(503).send({error:'No active FRM session with playtime data. Check the connection for this save.'})}
  })
  return account=>{
   for(const t of db.prepare('SELECT * FROM tracking WHERE enabled=1 AND account=?').all(account)){

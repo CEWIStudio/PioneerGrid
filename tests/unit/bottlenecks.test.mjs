@@ -1,3 +1,4 @@
+import {localizeResponse} from '../../src/apiMessages.ts'
 import assert from 'node:assert/strict'
 import {dashboard} from '../../server/monitor.mjs'
 import {analyze} from '../../src/bottlenecks.ts'
@@ -6,6 +7,7 @@ const miner={Name:'Miner Mk.1',IsProducing:true,production:[{Name,CurrentProd:30
 const smelter={Name:'Smelter',IsProducing:true,ingredients:[{Name,CurrentConsumed:40,MaxConsumed:90}]}
 async function check(source,sink){
  const d=await dashboard(async key=>({getExtractor:[source,{...miner,IsPaused:true}],getFactory:[sink]}[key]??[]),async()=>'Test')
+ localizeResponse('dashboard',d)
  return analyze(d.machines,d.flows,false)
 }
 const [issue]=await check(miner,smelter)

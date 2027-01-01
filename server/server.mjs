@@ -59,9 +59,9 @@ setInterval(()=>{
  for(const map of [sessions,pending,challenges])for(const [id,v] of map)if(v.until<=Date.now())map.delete(id)
 },60000).unref()
 const external=process.env.PIONEERGRID_ORIGIN?new URL(process.env.PIONEERGRID_ORIGIN):null
-if(external&&(external.protocol!=='https:'||external.origin!==process.env.PIONEERGRID_ORIGIN))throw Error('Gebruik voor PIONEERGRID_ORIGIN een HTTPS-origin zonder pad.')
+if(external&&(external.protocol!=='https:'||external.origin!==process.env.PIONEERGRID_ORIGIN))throw Error('Set PIONEERGRID_ORIGIN to an HTTPS origin without a path.')
 const cookie={httpOnly:true,sameSite:'strict',path:'/api'}
-const deny=(reply,status=401)=>reply.code(status).send({error:'Aanmelding of code ongeldig.'})
+const deny=(reply,status=401)=>reply.code(status).send({error:'Invalid credentials or code.'})
 const find=name=>db.prepare('SELECT name,digest,secret,counter,recovery FROM users WHERE name=?').get(name)
 const totp=(name,secret)=>new TOTP({issuer:'PioneerGrid',label:name,secret,period:30,digits:6})
 function checkCode(otp,token){
@@ -89,9 +89,9 @@ app.addHook('onRequest',async(req,reply)=>{
  req.until=session.until
 })
 app.setErrorHandler((err,req,reply)=>{
- if(err.message==='Je hebt hiervoor geen rechten.'||err.message==='Ongeldig gedeeld fabrieksplan.')return reply.code(err.statusCode).send({error:err.message})
+ if(err.message==='You do not have permission to do this.'||err.message==='Invalid shared factory plan.')return reply.code(err.statusCode).send({error:err.message})
  const status=err.statusCode||500
- reply.code(status).send({error:status===429?'Te veel pogingen. Wacht een minuut.':'Verzoek mislukt.'})
+ reply.code(status).send({error:status===429?'Too many attempts. Wait a minute.':'Request failed.'})
 })
 modelLibrary(app,db)
 const valid=b=>b&&typeof b.name==='string'&&/^[a-z0-9._-]{3,32}$/.test(b.name)&&typeof b.password==='string'&&b.password.length>=15&&b.password.length<=200
@@ -105,7 +105,7 @@ app.post('/api/enrol',auth,async(req,reply)=>{
  if(!valid(req.body))return deny(reply,400)
  const {name,password}=req.body
  const passwordHash=await hash(password,params)
- if(find(name))return reply.code(409).send({error:'Kies een andere profielnaam.'})
+ if(find(name))return reply.code(409).send({error:'Choose a different profile name.'})
  return enrol(reply,name,passwordHash)
 })
 app.post('/api/confirm',auth,async(req,reply)=>{
@@ -144,7 +144,7 @@ app.post('/api/mfa',auth,async(req,reply)=>{
  const challenge=challenges.get(id)
  const {name,code}=req.body??{}
  if(!challenge||challenge.until<=Date.now()||challenge.name!==name||challenge.attempts>=5){
-  return reply.code(410).send({error:'Verificatie verlopen. Meld je opnieuw aan.'})
+  return reply.code(410).send({error:'Verification expired. Sign in again.'})
  }
  challenge.attempts++
  if(typeof code!=='string')return deny(reply)
@@ -168,7 +168,7 @@ app.post('/api/logout',async(req,reply)=>{
 // credentials to the host, follow redirects or accept a client-supplied URL.
 const frm=new URL(process.env.FRM_URL||'http://host.docker.internal:8080')
 if(!['http:','https:'].includes(frm.protocol)||frm.username||frm.password||frm.pathname!=='/'||frm.search||frm.hash)
- throw Error('FRM_URL moet een http(s)-adres zonder pad of inloggegevens zijn')
+ throw Error('FRM_URL must be an HTTP or HTTPS URL without a path or credentials')
 const allowed=new Set((process.env.FRM_ALLOWED||'').split(',').map(s=>s.trim()).filter(Boolean))
 function validEndpoint(value){
  if(value===undefined)return true
@@ -216,12 +216,12 @@ async function liveSession(monitor){
 }
 app.post('/api/frm/test',{bodyLimit:512,config:{rateLimit:{max:8,timeWindow:60000}}},async(req,reply)=>{
  const {world,endpoint}=req.body??{}
- if(typeof world!=='string'||world.startsWith('shared-')||!savedEndpoint.get(req.account,world))return reply.code(400).send({error:'Sla de wereld eerst op.'})
+ if(typeof world!=='string'||world.startsWith('shared-')||!savedEndpoint.get(req.account,world))return reply.code(400).send({error:'Save the world first.'})
  const url=origin(endpoint)
- if(!url)return reply.code(400).send({error:'Gebruik een toegestaan privé-IPv4-adres en een poort van 1 t/m 65535. Controleer ook FRM_ALLOWED op de server.'})
+ if(!url)return reply.code(400).send({error:'Use an allowed private IPv4 address and a port from 1 to 65535. Check FRM_ALLOWED on the server.'})
  try{
   return {session:await liveSession(path=>read(url,path))}
- }catch{return reply.code(503).send({error:'Geen actieve FRM-sessie gevonden. Controleer het adres, de firewall en /frm http start in de spelchat.'})}
+ }catch{return reply.code(503).send({error:'No active FRM session found. Check the address and firewall and run /frm http start in game chat.'})}
 })
 app.get('/api/drone-times',{config:{rateLimit:{max:10,timeWindow:60000}}},async(req,reply)=>{
  try{
@@ -239,7 +239,7 @@ app.get('/api/drone-times',{config:{rateLimit:{max:10,timeWindow:60000}}},async(
    if(seconds>0&&Number.isSafeInteger(seconds))trips.push({station:s.Name.slice(0,128),destination:s.PairedStation.slice(0,128),seconds,session,at})
   }
   return {session,trips}
- }catch{return reply.code(503).send({error:'Geen dronegegevens. Controleer de FRM-verbinding van deze wereld en laad je save.'})}
+ }catch{return reply.code(503).send({error:"No drone data. Check this world's FRM connection and load your save."})}
 })
 app.get('/api/frm',{config:{rateLimit:{max:12,timeWindow:60000}}},async(req,reply)=>{
  try{
@@ -270,11 +270,11 @@ app.get('/api/frm',{config:{rateLimit:{max:12,timeWindow:60000}}},async(req,repl
    const counts=new Map()
    if(!Array.isArray(p.Inventory)||p.Inventory.some(i=>!i?.Name||!Number.isFinite(i.Amount)))return null
    for(const i of p.Inventory)if(materials.has(i.Name))counts.set(i.Name,(counts.get(i.Name)??0)+i.Amount)
-   return {id:digest(String(p.ID||p.Name)),name:String(p.Name||'Speler').slice(0,100),items:Object.fromEntries(counts),
+   return {id:digest(String(p.ID||p.Name)),name:String(p.Name||'Player').slice(0,100),items:Object.fromEntries(counts),
     location:Number.isFinite(p.location?.x)&&Number.isFinite(p.location?.y)?{x:p.location.x,y:p.location.y}:undefined}
   }).filter(Boolean):players===undefined?undefined:null
   return {session,ids,milestones,bags,tier:tier<0?undefined:tier,done:group.filter(o=>o.Purchased===true).length,total:group.length}
- }catch{return reply.code(503).send({error:'Geen actieve FRM-sessie. Controleer de mod en het ingestelde FRM-adres.'})}
+ }catch{return reply.code(503).send({error:'No active FRM session. Check the mod and configured FRM address.'})}
 })
 const discover=exploration(db,app,source)
 fleet(app,source,read,liveSession,discover,liveScene(read))
@@ -302,7 +302,7 @@ app.get('/api/dashboard',{config:{rateLimit:{max:18,timeWindow:60000}}},async(re
   state.snapshot=snapshot
   discover.remember(s,'dashboard',snapshot)
   return snapshot
- }catch{return reply.code(503).send({error:'Geen actieve FRM-sessie.'})}
+ }catch{return reply.code(503).send({error:'No active FRM session.'})}
 })
 app.get('/api/profile',async req=>{
  const {revision}=db.prepare('SELECT revision FROM users WHERE name=?').get(req.account)

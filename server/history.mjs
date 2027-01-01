@@ -14,8 +14,8 @@ export function history(db,app,current){
  app.post('/api/record',config,async(req,reply)=>{
   const {world,session,at}=req.body??{}
   const d=current(req,world)
-  if(typeof world!=='string'||!worldExists.get(req.account,world))return reply.code(400).send({error:'Wereld nog niet opgeslagen.'})
-  if(!d||session!==d.session||at!==d.at||Date.now()-at>30000)return reply.code(409).send({error:'Wacht op de volgende meting.'})
+  if(typeof world!=='string'||!worldExists.get(req.account,world))return reply.code(400).send({error:'World not saved yet.'})
+  if(!d||session!==d.session||at!==d.at||Date.now()-at>30000)return reply.code(409).send({error:'Wait for the next reading.'})
   const add=(metric,made,used,max,ms)=>insert.run(req.account,world,session,metric,Math.floor(at/ms),at,made,used,max)
   db.exec('BEGIN')
   try{
@@ -23,7 +23,7 @@ export function history(db,app,current){
     const sum=k=>d.grids.reduce((n,g)=>n+g[k],0)
     add('',sum('made'),sum('used'),sum('capacity'),10000)
    }
-   if(!d.missing.some(s=>['Winning','Productie'].includes(s))){
+   if(!d.missing.some(s=>['Extraction','Production'].includes(s))){
     for(const p of d.products)if(p.name&&(p.made||p.used||p.max))add(p.name,p.made,p.used,p.max,60000)
    }
    db.exec('COMMIT')
@@ -32,7 +32,7 @@ export function history(db,app,current){
  })
  app.post('/api/trends',config,async(req,reply)=>{
   const {world,session='',metric='',minutes=60}=req.body??{}
-  if(![world,session,metric].every(x=>typeof x==='string')||![10,60,1440,10080,43200].includes(minutes))return reply.code(400).send({error:'Ongeldig tijdvak.'})
+  if(![world,session,metric].every(x=>typeof x==='string')||![10,60,1440,10080,43200].includes(minutes))return reply.code(400).send({error:'Invalid time range.'})
   const sessions=db.prepare('SELECT session,max(at) AS last FROM trends WHERE account=? AND world=? GROUP BY session ORDER BY last DESC').all(req.account,world)
   const name=session||sessions[0]?.session||''
   const metrics=db.prepare("SELECT DISTINCT metric FROM trends WHERE account=? AND world=? AND session=? AND metric<>'' ORDER BY metric").all(req.account,world,name).map(r=>r.metric)
