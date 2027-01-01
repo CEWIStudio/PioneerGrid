@@ -23,8 +23,6 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
-    volumes:
-      - ./public/maps:/usr/share/nginx/html/maps:ro
     ports:
       - "127.0.0.1:${PIONEERGRID_PORT:-5180}:80"
     restart: unless-stopped

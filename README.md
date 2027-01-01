@@ -32,9 +32,24 @@ cd PioneerGrid
 docker compose up -d --build
 ```
 
+De editor-image bevat **Terrein en Reliëf**. De eerste build haalt ontbrekende kaartgegevens op en controleert alle 14.417 tegels. Reken op enkele minuten extra bouwtijd en ongeveer 500 MB extra schijfruimte voor de kaartlaag in de image. Daarna serveert de editor de kaarten zelf, ook zonder internetverbinding of FRM.
+
 1. Open [PioneerGrid op je computer](http://127.0.0.1:5180/) en maak een profiel aan.
 2. Koppel je authenticator en bewaar de herstelcodes buiten de app.
 3. De planner opent automatisch met **Eerste wereld**. Onder **Mijn profiel** kies je Nederlands, Engels, Duits of Spaans.
+
+### Bestaande server bijwerken
+
+Gebruik je de standaardstack en draait de accountservice al? Voer dan vanuit de bestaande projectmap op `main` de volgende opdrachten uit. Hiermee bouw je alleen de editor opnieuw. De volumes voor profielen, sleutels en modellen blijven behouden.
+
+```sh
+git pull --ff-only origin main
+docker compose up -d --build --no-deps editor
+```
+
+Werk je met een beheerpaneel? Kies de nieuwste commit op `main` en bouw de editor opnieuw met de repository als bouwcontext en `docker/Dockerfile` als Dockerfile. Behoud je eigen domein, poorten en omgevingsvariabelen. De editor heeft tijdens de eerste build internettoegang nodig. Een apart kaartvolume is optioneel.
+
+Open daarna **Wereldkaart → Toon hele wereld** en wissel tussen **Terrein** en **Reliëf**. Zie je alleen het raster? Controleer de [kaartbestanden en proxy](tools/maps/README.md#kaartlagen-in-docker).
 
 <details>
 <summary>Bekijk het inlogscherm</summary>
@@ -128,7 +143,7 @@ De kaart opent met het gebied dat je team heeft verkend. Kies **Toon hele wereld
 
 Met **Wereldraster** schakel je het raster op elke kaartlaag in of uit. De knop toont de breedte van één vak. Zoom in tot **8 × 8 meter** om op het formaat van één fundering te plannen.
 
-Ontbreekt de gekozen kaartlaag, dan probeert PioneerGrid de andere lokale laag en daarna **Schema**. Je voorkeur blijft bewaard. Zie [lokale kaarttegels herstellen](tools/maps/README.md) voor de installatie op een andere server.
+De schakelaar **Toon hele wereld** bepaalt wat je ziet. Ook met beide kaarten ingebouwd blijft de verkende wereld de standaard. Voor een serververhuizing volstaat dezelfde editor-image. Zie [kaartlagen in Docker](tools/maps/README.md) voor installatie en herstel.
 
 | Wat wil je zien? | Wat heb je nodig? |
 | --- | --- |
@@ -191,7 +206,7 @@ Kies in het FRM-paneel **Alle miners** en **Stilstaand** om alle Mk.-niveaus te 
 Klik op een symbool in de legenda om op die status te filteren. De legenda telt per machinetype in het gekozen gebied. De teller boven de filters laat zien hoeveel machines aan beide filters voldoen. Klik op een machine voor de mogelijke oorzaak van stilstand. Een stippelrand geeft een opgeslagen meting aan. Opslag en voertuigen hebben eigen schakelaars.
 
 > [!NOTE]
-> **Schema** werkt direct na installatie. De terreinkaart op de afbeelding en de reliëflaag gebruiken extra lokale bestanden. Volg de [kaartinstructies](tools/maps/README.md) om deze lagen op te bouwen. Optionele speliconen gaan in `public/icons`, bijvoorbeeld `Iron_Ore.png`. Bouw daarna de editor opnieuw. Zonder speliconen toont Docker een algemeen pictogram.
+> Optionele speliconen gaan in `public/icons`, bijvoorbeeld `Iron_Ore.png`. Bouw daarna de editor opnieuw. Zonder speliconen toont Docker een algemeen pictogram.
 
 ## Documentatie en ontwikkeling
 

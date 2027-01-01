@@ -5,6 +5,7 @@
 !vite.config.ts
 !src/
 !public/
-public/maps/
+!tools/maps/package*.json
+!tools/maps/*.mjs
 !server/
 !docker/nginx.conf
