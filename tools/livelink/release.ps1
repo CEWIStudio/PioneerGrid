@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory)][string]$Project,
     [string]$Engine,
     [string]$Output = (Join-Path $PSScriptRoot '../../private-releases'),
-    [switch]$VerifyOnly
+    [switch]$VerifyOnly,
+    [switch]$RequestPublication
 )
 $ErrorActionPreference = 'Stop'
 $id = 'PioneerGridLiveLink'
@@ -115,3 +116,12 @@ Copy-Item "$plugin/Resources/Icon128.png" "$dest/pioneergrid.png"
 Copy-Item "$PSScriptRoot/SMR.md" $dest
 $names | ForEach-Object { "$((Get-FileHash "$dest/$_").Hash)  $_" } | Set-Content "$dest/SHA256SUMS.txt" -Encoding ascii
 Get-Content "$dest/SHA256SUMS.txt"
+if ($RequestPublication) {
+    $request = [ordered]@{
+        version = $descriptor.VersionName
+        checksums = (Get-FileHash "$dest/SHA256SUMS.txt").Hash.ToLowerInvariant()
+        publish = $true
+    }
+    $request | ConvertTo-Json | Set-Content "$PSScriptRoot/release-request.json" -Encoding utf8NoBOM
+    Write-Output "Create a GitHub draft for livelink-v$($request.version) targeting main. Attach the four ZIPs and SHA256SUMS.txt before pushing release-request.json."
+}
