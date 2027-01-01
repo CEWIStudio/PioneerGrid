@@ -3,7 +3,6 @@ test-profile/
 /private-releases/
 /tools/livelink/*.compose.yaml
 !/tools/livelink/example.compose.yaml
-/compose.override.yaml
 plan.js
 game.js
 *.sfmd
