@@ -8,6 +8,7 @@ export async function register(page,check=false){
  const name='test-'+randomBytes(8).toString('hex')
  const password=randomBytes(16).toString('hex')
  await page.goto(url)
+ await page.locator('.login-language select').selectOption('nl')
  await page.getByText('Nieuw profiel maken').waitFor()
  if(check){
   await page.waitForTimeout(650)

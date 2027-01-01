@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {tr} from "./i18n"
+import {tr,languageNames,defaultLanguage} from "./i18n"
 import TeamPanel from './TeamPanel.vue'
 import type {Member} from './collaboration'
 import type {World} from './account'
@@ -41,8 +41,8 @@ function save(){
      <small>{{tr('Gebruikersnaam voor inloggen')}}</small>
      <strong>{{username}}</strong>
      <label>{{tr('Taal')}}
-      <select :value="profile.language??'nl'" :aria-label="tr('Taal')" @change="emit('language',($event.target as HTMLSelectElement).value as import('./i18n').Language)">
-       <option value="nl">Nederlands</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option>
+      <select :value="profile.language??defaultLanguage" :aria-label="tr('Taal')" @change="emit('language',($event.target as HTMLSelectElement).value as import('./i18n').Language)">
+       <option v-for="(label,code) in languageNames" :key="code" :value="code" :lang="code">{{label}}</option>
       </select>
      </label>
      <form @submit.prevent="save">

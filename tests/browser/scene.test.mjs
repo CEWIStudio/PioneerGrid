@@ -11,6 +11,7 @@ try{
  page.setDefaultTimeout(15500)
  await page.clock.setFixedTime(new Date(2026,1,1,Number(process.env.HOUR||12)))
  await page.goto(process.env.URL||'http://127.0.0.1:5181')
+ await page.locator('.login-language select').selectOption('nl')
  await page.locator('.cinematic').waitFor()
  assert.equal(await page.locator('.scene-mode').count(),0)
  const caption=await page.locator('.station').innerText()
@@ -67,6 +68,7 @@ try{
  const fallback=await browser.newPage()
  await fallback.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null})
  await fallback.goto(process.env.URL||'http://127.0.0.1:5181')
+ await fallback.locator('.login-language select').selectOption('nl')
  for(const [id,title,stats] of [
   ['miner','Miner Mk.1',/60 st\/min.*5 MW.*Tier 0/],
   ['smelter','Smelter',/30 st\/min.*4 MW.*Tier 0/],

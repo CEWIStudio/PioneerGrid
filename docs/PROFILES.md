@@ -4,6 +4,8 @@ Start Docker Desktop, run `docker compose up -d --build` from the project direct
 
 ## Create a profile
 
+The sign-in screen starts in English. Use the globe menu to choose English, Dutch, German or Spanish. Your browser remembers this choice for sign-in and MFA. A new profile starts with this language. Existing profiles use their own saved preference after sign-in, with English as the fallback.
+
 1. Select **Create profile**. Choose a unique username and a unique password of 15 to 200 characters.
 2. Scan the locally generated QR code with an authenticator app. Confirm the six-digit code and save all eight recovery codes in a password manager outside PioneerGrid.
 3. The planner opens **First world** automatically. To copy an existing browser plan and its progress, select **My profile → New world → Import local factories**. Anyone using the original browser profile can still read the old copy.

@@ -43,7 +43,7 @@ try{
   await p.locator('h2').filter({hasText:label}).first().waitFor()
  }
  await p.getByText('Guardado',{exact:true}).first().waitFor()
- await p.evaluate(()=>localStorage.removeItem('pioneergrid.language'))
+ await p.evaluate(()=>localStorage.removeItem('pioneergrid.loginLanguage'))
  await p.reload()
  await p.getByRole('button',{name:'Mapa del mundo',exact:true}).waitFor()
  assert.deepEqual(errors,[])

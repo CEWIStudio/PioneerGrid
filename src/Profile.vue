@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import {tr} from "./i18n"
-import {language} from './i18n'
+import {tr,language,loginLanguage,languageNames,defaultLanguage} from './i18n'
 import TeamPanel from './TeamPanel.vue'
 import {reconcile,copy,roleNames,type Member} from './collaboration'
 import Brand from "./Brand.vue"
 import {summary} from './progress'
-import {computed,ref,watch,onMounted,onUnmounted,nextTick} from 'vue'
+import {computed,ref,watch,watchSyncEffect,onMounted,onUnmounted,nextTick} from 'vue'
 import {ArrowRight,Plus,Globe2,LogOut,ShieldCheck,Check,Factory,UserRound} from '@lucide/vue'
 import ProfilePage from './ProfilePage.vue'
 import Workspace from './Workspace.vue'
@@ -21,7 +20,6 @@ const user=ref(''),password=ref(''),code=ref(''),message=ref(''),busy=ref(false)
 const enrol=ref<{token:string,secret:string,qr:string}>()
 const backup=ref<string[]>([])
 const doc=ref<Profile>(),revision=ref(0)
-watch(()=>doc.value?doc.value.language??'nl':undefined,v=>{if(v)language.value=v},{flush:'sync'})
 const world=computed(()=>doc.value?.worlds.find(w=>w.id===doc.value?.active))
 const title=ref(''),saveError=ref(''),pending=ref(false)
 const legacy=ref(false)
@@ -41,6 +39,9 @@ watch(step,(value,previous)=>{
  if(value==='login' && ['loading','editor','worlds','account'].includes(previous))backdrop.value=nextScene(true)
 })
 const locked=ref('')
+watchSyncEffect(()=>{
+ language.value=doc.value&&!locked.value ? doc.value.language??defaultLanguage : loginLanguage.value
+})
 function lock(){
  if(!doc.value)return
  clearTimeout(timer)
@@ -166,7 +167,7 @@ async function load(initial=false){
   stop.value?.()
   user.value=data.name
   revision.value=data.revision
-  doc.value=data.doc||{worlds:[],active:''}
+  doc.value=data.doc||{worlds:[],active:'',language:loginLanguage.value}
   base=copy(doc.value!)
   stop.value=watch(doc,schedule,{deep:true,flush:'sync'})
   if(!doc.value!.worlds.length){
@@ -328,7 +329,15 @@ function create(importLocal=false){
    <div>{{fmt(backdrop.rate)}} {{tr(backdrop.unit)}} &nbsp; · &nbsp; {{fmt(backdrop.recipe.mw)}} MW &nbsp; · &nbsp; {{tr('Tier')}} {{backdrop.recipe.tier}}</div>
   </div>
   <div class="panel">
-   <div class="eyebrow"><UserRound v-if="step==='worlds'"/><ShieldCheck v-else/>{{step==='worlds'?(doc?.displayName||user):tr('Beveiligd profiel')}}</div>
+   <div class="panel-top">
+    <div class="eyebrow"><UserRound v-if="step==='worlds'"/><ShieldCheck v-else/>{{step==='worlds'?(doc?.displayName||user):tr('Beveiligd profiel')}}</div>
+    <div v-if="step!=='worlds'&&step!=='loading'" class="login-language">
+     <Globe2 aria-hidden="true"/>
+     <select v-model="loginLanguage" :aria-label="tr('Taal')" :title="tr('Taal')">
+      <option v-for="(label,code) in languageNames" :key="code" :value="code" :lang="code">{{label}}</option>
+     </select>
+    </div>
+   </div>
    <h1>{{tr(labels[step])}}</h1>
    <template v-if="step==='worlds'&&doc">
     <button v-if="world" class="text-btn" @click="change('account')"><UserRound/>{{tr('Mijn profiel')}}</button>
@@ -389,7 +398,18 @@ function create(importLocal=false){
 .station span,.eyebrow{font-weight:700;letter-spacing:2px;color:#ffbd69;font-size:11px;display:flex;align-items:center;gap:8px;text-transform:uppercase}
 .station strong{display:block;font-size:clamp(28px,3vw,54px);letter-spacing:-.035em;color:white;margin:5px 0}
 .panel{width:min(434px,100%);background:linear-gradient(140deg,#122434ed,#08121dec);border:1px solid #cce6ff33;border-radius:22px;box-shadow:0 20px 90px #0006;backdrop-filter:blur(19px);padding:clamp(24px,3vw,40px);max-height:calc(100dvh - 60px);overflow:auto;scrollbar-width:thin}
-.panel h1{font-size:32px;line-height:1.13;letter-spacing:-1px;margin:12px 0 25px}
+.panel-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.eyebrow{overflow-wrap:anywhere;min-width:0}
+.eyebrow svg,.login-language{flex-shrink:0}
+.login-language{position:relative;margin-left:auto}
+@media(max-width:440px){
+ .panel-top .eyebrow{font-size:10px;letter-spacing:1px;line-height:1.55}
+}
+@media(max-width:350px){.panel-top{flex-wrap:wrap}}
+.login-language svg{position:absolute;top:50%;left:10px;transform:translateY(-50%);width:15px;height:15px;color:var(--mint);pointer-events:none}
+.login-language select{margin:0;width:auto;padding:8px 6px 8px 31px;font-size:13px;background-color:#101c2a}
+.login-language select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.panel h1{font-size:32px;line-height:1.13;letter-spacing:-1px;margin:12px 0 25px;overflow-wrap:anywhere}
 .panel form,.worlds{display:grid;gap:17px}
 .panel label{display:grid;gap:8px;font-size:13px;font-weight:600}
 .panel input,.panel button{width:100%;padding:14px;border-radius:10px;font-size:15px}

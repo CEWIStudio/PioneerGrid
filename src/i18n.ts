@@ -1,12 +1,20 @@
-import {ref,watchEffect} from 'vue'
+import {ref,watch,watchEffect} from 'vue'
 import messages from './translations.json'
 export type Language='nl'|'en'|'de'|'es'
 const languages:Language[]=['nl','en','de','es']
-export const language=ref<Language>('nl')
+export const defaultLanguage:Language='en'
+export const languageNames:Record<Language,string>={en:'English',nl:'Nederlands',de:'Deutsch',es:'Español'}
+// The old browser setting also cached the last signed-in user's profile language.
+const loginKey='pioneergrid.loginLanguage'
+export const loginLanguage=ref<Language>(defaultLanguage)
 try{
- const saved=localStorage.getItem('pioneergrid.language') as Language
- if(languages.includes(saved))language.value=saved
+ const saved=localStorage.getItem(loginKey) as Language
+ if(languages.includes(saved))loginLanguage.value=saved
 }catch{}
+watch(loginLanguage,value=>{
+ try{localStorage.setItem(loginKey,value)}catch{}
+},{flush:'sync'})
+export const language=ref<Language>(loginLanguage.value)
 export function tr(key?:string|number|null){
  if(typeof key==="number")return String(key)
  if(!key)return ''
@@ -23,5 +31,4 @@ export function transportLabel(label?:string){
 watchEffect(()=>{
  document.documentElement.lang=language.value
  document.title='PioneerGrid · '+tr('Plan, bouw en beheer je wereld')
- try{localStorage.setItem('pioneergrid.language',language.value)}catch{}
 })

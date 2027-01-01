@@ -33,7 +33,7 @@ The first build needs internet access to fetch missing map data. Allow a few ext
 
 1. Open [PioneerGrid](http://127.0.0.1:5180/) and create a profile.
 2. Pair your authenticator app, confirm the six-digit code and store your recovery codes somewhere safe.
-3. The planner opens **First world** automatically. Under **My profile**, choose English, Dutch, German or Spanish.
+3. The planner opens **First world** automatically. Sign-in defaults to English. Choose English, Dutch, German or Spanish on the sign-in screen. New profiles inherit that choice. After sign-in, the language saved under **My profile** takes priority.
 
 <details>
 <summary>Preview the sign-in screen</summary>
