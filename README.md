@@ -137,6 +137,8 @@ Installeer de losse mod naast de officiële Ficsit Remote Monitoring 1.5.6 op de
 
 [Windows en Steam/Epic](tools/livelink/WINDOWS.md) · [Linux en Docker](tools/livelink/LINUX.md) · [Configuratie en testen](tools/livelink/README.md#live-3d-in-pioneergrid)
 
+De [LiveLink-releasecontrole](https://github.com/CEWIStudio/PioneerGrid/actions/workflows/livelink-release.yml) controleert de pakketten met SHA-256, vergelijkt de inhoud per platform en scant met ClamAV. Zie [veilig publiceren](tools/livelink/WINDOWS.md#veilig-publiceren) voor het proces.
+
 Sleep om te draaien, sleep met rechts om te verschuiven en scroll om te zoomen. Klik op een gebouw voor de status en productie of op een band voor de capaciteit. Selecteer een verdieping of vergroot de tussenruimte om de machines eronder te zien.
 
 De 3D-weergave gebruikt WebGL 2 en de kaartfilters. Alleen gebouwen met een bekende hoogte verschijnen. Hoogteverschillen vanaf vier meter vormen een nieuwe laag. Voor banden gebruikt de viewer de routepunten van FRM als die beschikbaar zijn. Anders verbindt hij de uiteinden met een rechte lijn.

@@ -29,3 +29,14 @@ $env:LINUX_MULTIARCH_ROOT = 'D:\PioneerGridDev\v25_clang-18.1.0-rockylinux8'
 ```
 
 Met `-VerifyOnly` controleer en kopieer je de bestaande Alpakit-archieven zonder opnieuw te compileren. In `private-releases/0.1.0` komen de drie platformpakketten, de upload-ZIP, het pictogram, de checksums en de [Engelse publicatietekst](SMR.md).
+
+## Veilig publiceren
+
+1. Controleer de bronwijzigingen en bouw de nieuwe versie met het bovenstaande commando plus `-RequestPublication`. Dit maakt lokaal een publicatieverzoek in `tools/livelink/release-request.json`. Controleer het versienummer en de SHA-256 van `SHA256SUMS.txt`.
+2. Sla op GitHub een **concept** op met een nieuwe tag `livelink-vX.Y.Z` op `main`. Voeg alleen de vier ZIP-bestanden en `SHA256SUMS.txt` toe. Kies indien gewenst een prerelease. Laat het concept ongepubliceerd.
+3. Laat het verzoek samen met de bijbehorende code beoordelen en voeg het toe aan `main`. De wijziging van het verzoek start [LiveLink security and release](https://github.com/CEWIStudio/PioneerGrid/actions/workflows/livelink-release.yml). Alleen een geslaagde controle met `"publish": true` publiceert het concept. Met `false` kun je de pakketten alleen controleren.
+4. Bij fouten blijft het concept staan. Bekijk de mislukte stap. Na een tijdelijke storing kun je via **Run workflow** op `main` opnieuw controleren. Bij gewijzigde bestanden moet je eerst de checksums en het verzoek opnieuw genereren.
+
+De controle stopt ook bij openstaande gepubliceerde GitHub-beveiligingsmeldingen in de SML- of FRM-repository, onbereikbare controles of verouderde virusdefinities. Controleer meldingen handmatig op relevantie. De scan voert de mod niet uit en geeft geen garantie over gedrag tijdens het spelen. Controleer daarom ook nieuwe netwerkverzoeken en code die bestanden laadt.
+
+Gebruik voor publicatie uitsluitend de workflow. Handmatig publiceren via de GitHub-interface of API omzeilt deze controle.

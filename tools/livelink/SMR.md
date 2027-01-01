@@ -1,5 +1,7 @@
 # PioneerGrid LiveLink · publicatie op Ficsit.app
 
+Gebruik voor SMR uitsluitend de gecombineerde ZIP van de [gecontroleerde GitHub-release](WINDOWS.md#veilig-publiceren). Vergelijk de SHA-256 met het scanverslag voor die versie. De GitHub-workflow uploadt zelf niets naar Ficsit.app.
+
 Gebruik het [SMR-uploadproces](https://docs.ficsit.app/satisfactory-modding/latest/UploadToSMR.html) met het samengevoegde archief `PioneerGridLiveLink.zip`. Controleer vóór publicatie de versie op de site, de [contentregels](https://ficsit.app/content-policy), de bereikbaarheid van de repo en de rechten op het logo. Plaats geen configuraties, tokens, saves of losse FRM-bestanden bij de upload.
 
 | Field | Value |
