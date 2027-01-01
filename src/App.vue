@@ -110,7 +110,7 @@ const total=computed(()=>planned.value.filter(n=>!kind(n)).reduce((sum,n)=>sum+n
 const power=computed(()=>powerBudget(plan.value))
 function balanceLabel(value:number){
  if(Math.abs(value)<1e-6)return '0 MW in balans'
- return fmt(Math.abs(value))+' MW '+(value<0?'tekort':'over')
+ return fmt(Math.abs(value))+' MW '+tr(value<0?'tekort':'over')
 }
 const report=ref<HTMLDialogElement>()
 type Report='Machines'|'Stroom'|'Verbindingen'|'Materialen'

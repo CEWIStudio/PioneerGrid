@@ -1,30 +1,27 @@
-<p align="center">
-  <img src="public/pioneergrid.png" width="104" alt="">
-</p>
-
+<p align="center"><img src="public/pioneergrid.png" width="104" alt=""></p>
 <h1 align="center">PioneerGrid</h1>
-<p align="center"><strong>Plan, bouw en beheer je wereld.</strong></p>
+<p align="center"><strong>Plan, build and manage your world.</strong></p>
 <p align="center">
-  <a href="#snel-starten">Installeren</a> ·
-  <a href="#productie-volgen">Dashboard</a> ·
-  <a href="#knelpuntanalyse">Knelpunten</a> ·
-  <a href="#fabrieken-plannen">Planner</a> ·
-  <a href="#wereldkaart">Wereldkaart</a> ·
-  <a href="#fabriek-in-3d">3D-viewer</a> ·
-  <a href="#gedeelde-modelbibliotheek">Modelbibliotheek</a> ·
-  <a href="docs/WENSENLIJST.md">Wensenlijst</a>
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#production-dashboard">Dashboard</a> ·
+  <a href="#bottleneck-analysis">Bottlenecks</a> ·
+  <a href="#factory-planner">Planner</a> ·
+  <a href="#world-map">World map</a> ·
+  <a href="#3d-factory">3D factory</a> ·
+  <a href="#shared-model-library">Model library</a> ·
+  <a href="docs/WISHLIST.md">Wishlist</a>
 </p>
 
-![Het productiedashboard met twee stroomnetten, 205 actieve machines en een grafiek van de laatste tien minuten](docs/screenshots/dashboard.png)
+**PioneerGrid** is a self-hosted web app for Satisfactory. Design production lines, calculate how many machines you need and track what your factories actually produce while you play. Keep multiple worlds under one profile and invite teammates to work on shared plans.
 
-**PioneerGrid** is een zelf te hosten webapp voor Satisfactory. Teken een productielijn, bereken hoeveel machines je nodig hebt en volg je productie tijdens het spelen. Met een eigen profiel kun je aan meerdere werelden werken en andere spelers uitnodigen.
+![Production dashboard with live power graphs, machine activity and product balances](docs/screenshots/dashboard.png)
 
 > [!TIP]
-> Geen spel gestart? Kies **Productiedashboard → Demo**. Je kunt de widgets indelen, filters proberen en grafieken bekijken met voorbeeldgegevens. Voor een interactieve fabriek met drie verdiepingen kies je **Wereldkaart → Fabriek in 3D → Demo**. Alle screenshots komen uit een aparte testomgeving.
+> Try **Production dashboard → Demo** to customize widgets and explore trends without starting the game. Choose **World map → 3D factory → Demo** to explore a three-story factory. The screenshots in this guide use a separate test environment.
 
-## Snel starten
+## Quick start
 
-Installeer Git en Docker met Docker Compose. Voer daarna deze opdrachten uit.
+With Git and Docker Compose installed, run the following commands.
 
 ```sh
 git clone https://github.com/CEWIStudio/PioneerGrid.git
@@ -32,90 +29,77 @@ cd PioneerGrid
 docker compose up -d --build
 ```
 
-De editor-image bevat **Terrein en Reliëf**. De eerste build haalt ontbrekende kaartgegevens op en controleert alle 14.417 tegels. Reken op enkele minuten extra bouwtijd en ongeveer 500 MB extra schijfruimte voor de kaartlaag in de image. Daarna serveert de editor de kaarten zelf, ook zonder internetverbinding of FRM.
+The first build needs internet access to fetch missing map data. Allow a few extra minutes and about 500 MB of disk space. The editor image includes **Terrain** and **Relief**, with all 14,417 tiles verified during the build. Once installed, the editor serves the maps locally, even without internet access or FRM.
 
-1. Open [PioneerGrid op je computer](http://127.0.0.1:5180/) en maak een profiel aan.
-2. Koppel je authenticator en bewaar de herstelcodes buiten de app.
-3. De planner opent automatisch met **Eerste wereld**. Onder **Mijn profiel** kies je Nederlands, Engels, Duits of Spaans.
+1. Open [PioneerGrid](http://127.0.0.1:5180/) and create a profile.
+2. Pair your authenticator app, confirm the six-digit code and store your recovery codes somewhere safe.
+3. The planner opens **First world** automatically. Under **My profile**, choose English, Dutch, German or Spanish.
 
-### Bestaande server bijwerken
+<details>
+<summary>Preview the sign-in screen</summary>
 
-Gebruik je de standaardstack en draait de accountservice al? Voer dan vanuit de bestaande projectmap op `main` de volgende opdrachten uit. Hiermee bouw je alleen de editor opnieuw. De volumes voor profielen, sleutels en modellen blijven behouden.
+![Sign-in form against a riverside Water Extractor scene](docs/screenshots/login.png)
+
+</details>
+
+### Update an existing server
+
+[Back up your Docker volumes](docs/PROFILES.md) first. To update the editor for the bundled maps on an existing `main` checkout with the accounts service running, run these commands from the repository root.
 
 ```sh
 git pull --ff-only origin main
 docker compose up -d --build --no-deps editor
 ```
 
-Werk je met een beheerpaneel? Kies de nieuwste commit op `main` en bouw de editor opnieuw met de repository als bouwcontext en `docker/Dockerfile` als Dockerfile. Behoud je eigen domein, poorten en omgevingsvariabelen. De editor heeft tijdens de eerste build internettoegang nodig. Een apart kaartvolume is optioneel.
+For a deployment panel, rebuild from the latest `main` with the repository root as the build context and `docker/Dockerfile` as the editor Dockerfile. Preserve the existing volumes, domain, port mappings and environment settings. To rebuild both services, use `docker compose up -d --build`.
 
-Open daarna **Wereldkaart → Toon hele wereld** en wissel tussen **Terrein** en **Reliëf**. Zie je alleen het raster? Controleer de [kaartbestanden en proxy](tools/maps/README.md#kaartlagen-in-docker).
+Open **World map → Show entire world** and switch between **Terrain** and **Relief**. If only the grid appears, [check the map tiles and reverse proxy](tools/maps/README.md#map-layers-in-docker).
 
-<details>
-<summary>Bekijk het inlogscherm</summary>
+## Production dashboard
 
-![Inlogscherm met een Water Extractor in een rivier bij schemerlicht en lege invoervelden](docs/screenshots/login.png)
+Live readings require **FICSIT Remote Monitoring** (FRM). Load your world and type `/frm http start` in game chat. Set the host and port under **My profile → My worlds → FRM**. See the [server guide](docs/FRM-server.md) if the game and PioneerGrid run on different machines.
 
-</details>
+Choose **Customize** to add, move or duplicate widgets. For example, put two machine counters side by side and filter one to miners and the other to constructors. Click a counter to investigate stopped machines and locate them on the map.
 
-Voor live metingen heb je **FICSIT Remote Monitoring** (FRM) nodig. Laad je spelwereld en typ `/frm http start` in de spelchat. Draait PioneerGrid op een andere computer? Stel onder **Mijn profiel → Mijn werelden → FRM** de verbinding in. Bekijk de [serverhandleiding](docs/FRM-server.md) voor de netwerkconfiguratie.
+### How many iron ingots can you spare?
 
-## Productie volgen
+![One hour of Iron Ingot production, consumption and maximum output](docs/screenshots/trends.png)
 
-Kies **Indelen** om widgets toe te voegen, te verslepen of te dupliceren. Zet bijvoorbeeld alle miners naast de Constructors. Klik op een teller om stilstaande machines te onderzoeken en hun locatie op de kaart te openen.
+At the selected sample, smelters produce **960 Iron Ingots per minute** and other machines consume 885. That leaves **75 per minute** for another line. The blue line shows the maximum output of 1,080 per minute.
 
-### Hoeveel ijzer houd je over?
+Choose **Trends → Record readings** to build a history for your world. If FRM goes offline, the last saved reading remains visible with its timestamp.
 
-![Trendgrafiek voor Iron Ingot met productie, verbruik en maximum over één uur](docs/screenshots/trends.png)
+### Pioneer Assistant
 
-Op het laatste meetpunt produceren de smelters **960 Iron Ingots per minuut**. Daarvan gaan er 930 naar andere machines. Je houdt dus **30 per minuut** over. De blauwe lijn toont de maximale productie van 1.080 per minuut.
+![Pioneer Assistant showing a disconnected Constructor, a low power reserve and missing milestone materials](docs/screenshots/assistant.png)
 
-Kies **Trends → Metingen opslaan** om je eigen historie op te bouwen. Als FRM wegvalt, zie je de laatst bewaarde meting met tijdstip.
+Add **Pioneer Assistant** under **Production dashboard → Customize**. In this example, a Constructor has lost power and grid 1 has only 10 MW in reserve. The team still needs 200 Motors and 400 Plastic for Industrial Manufacturing. The assistant shows when the available readings cannot support a reliable completion time.
 
-### Wat kun je als volgende vrijspelen?
+### How long until the next HUB milestone?
 
-<table>
-<tr>
-<td width="52%"><img src="docs/screenshots/assistant.png" alt="Pioneer Assistant toont de ontbrekende materialen voor FICSIT Blueprints Mk.2"></td>
-<td>
+Click the tier on the dashboard to compare milestones. Green markers indicate completed tiers and milestones. Choose which inventories to include alongside storage.
 
-De <strong>Pioneer Assistant</strong> vergelijkt mijlpalen met wat er in opslag en in de inventarissen van je team ligt.
+![Tier 6 Industrial Manufacturing requirements with team inventory and estimated production time](docs/screenshots/hub.png)
 
-In dit voorbeeld is er genoeg Concrete. Voor het volgende doel ontbreken nog 100 Heavy Modular Frames, 100 Computers en 400 Rubber.
+In this separate example, **Motors** determine the wait. The milestone needs 200. Storage holds 120 and the team carries 16, leaving 64 to produce. At a net rate of 8 per minute, that takes **8 minutes**. The other lines run in parallel and finish sooner.
 
-Klik op de mijlpaal voor de berekening per materiaal. Als de netto productie onvoldoende is, blijft de eindtijd onbekend.
+### Bottleneck analysis
 
-</td>
-</tr>
-</table>
+Browse alerts in Pioneer Assistant and select an affected machine to open it on the map. A full output buffer or empty input is a clue. Check the upstream and downstream machines before changing a line.
 
-### Hoe lang duurt de volgende HUB-mijlpaal?
+If miners can supply 60 ore per minute and smelters need 90, the line is short by **30 per minute** at full load. Capacity estimates exclude paused machines, fuel and transport. Missing readings can prevent a recommendation.
 
-Klik op de tier in het **Productiedashboard**. Groene stippen markeren afgeronde tiers en mijlpalen. Het venster blijft even groot als je tussen mijlpalen wisselt, zodat je de materiaalbehoefte makkelijk kunt vergelijken.
+#### Conveyor belts and lifts
 
-![HUB-mijlpalen met tiers 0 tot en met 5 afgerond en de materiaalberekening voor Industrial Manufacturing in tier 6](docs/screenshots/hub.png)
+PioneerGrid follows connection IDs from [getBelts](https://docs.ficsit.app/ficsitremotemonitoring/latest/json/Read/getBelts.html) and [getLifts](https://docs.ficsit.app/ficsitremotemonitoring/latest/json/Read/getLifts.html). Required capacity at full load is the smaller of supply and demand. A miner supplying 150 items per minute to a machine that needs 90 requires a belt rated for at least 90. A 60-item Mk.1 belt therefore gets a **Mk.1 → Mk.2** recommendation. Use **Show start on map** to find the segment.
 
-In dit rekenvoorbeeld bepaalt **Motor** de wachttijd. Van de 200 benodigde motoren liggen er 120 in de opslag en 16 in de inventarissen van het team. Met 8 extra motoren per minuut zijn de resterende 64 na **8 minuten** klaar. De andere productielijnen draaien tegelijk en zijn eerder klaar.
+This estimate describes design capacity. Actual throughput and unlocked belt tiers may differ. Complex branches and missing connection IDs can prevent the assistant from isolating a segment.
 
-### Knelpuntanalyse
+## Factory planner
 
-Kies **Productiedashboard → Indelen → Pioneer Assistant**. Blader door de meldingen en kies een betrokken machine om die op de wereldkaart te openen.
+![Iron production line with four smelters and a splitter feeding two branches](docs/screenshots/planner.png)
 
-De Assistant vergelijkt de huidige productie en het verbruik met de maximale waarden van FRM. Als miners samen 60 erts per minuut kunnen leveren en smelters op volle belasting 90 vragen, ontbreekt er 30 per minuut. Dit is een berekening voor de hele wereld, exclusief gepauzeerde machines, brandstof en transport. Bij ontbrekende productie- of winningsgegevens vervalt de vergelijking.
-
-Een volle uitvoer en een lege invoer voor hetzelfde product zijn een aanwijzing voor een transportprobleem. Controleer in de game of beide machines verbonden zijn. Ook een korte stilstand tussen cycli kan de meting beïnvloeden.
-
-#### Transportbanden en liften
-
-Met de verbindings-ID’s van [getBelts](https://docs.ficsit.app/ficsitremotemonitoring/latest/json/Read/getBelts.html) en [getLifts](https://docs.ficsit.app/ficsitremotemonitoring/latest/json/Read/getLifts.html) volgt PioneerGrid de route tussen machines. Bij volle belasting bepaalt de laagste waarde van aanbod en vraag de benodigde capaciteit. Een band van 60 st/min tussen een miner van 150 en een afnemer van 90 krijgt bijvoorbeeld het advies **Mk.1 → Mk.2**. Kies **Begin op kaart** om het segment te vinden.
-
-De teller geeft aan hoeveel segmenten beoordeeld konden worden. De analyse ondersteunt directe verbindingen en eenvoudige vertakkingen met gewone splitters of mergers. Bij onbekende verdeling, opslag tussen machines, gemengde routes of ontbrekende ID’s kan een advies ontbreken. Het advies gaat over ontwerpcapaciteit. Het is geen gemeten goederenstroom of controle van je vrijgespeelde tiers.
-
-## Fabrieken plannen
-
-![Planner met ijzerwinning, vier smelters, een splitter en twee productielijnen](docs/screenshots/planner.png)
-
-Volg de ijzerstroom uit het voorbeeld. De vier smelters leveren samen 120 ingots per minuut. Een splitter verdeelt die over twee lijnen.
+Four Smelters turn 120 Iron Ore per minute into 120 Iron Ingots. Send three quarters to plates and the rest to rods and screws.
 
 ```mermaid
 flowchart LR
@@ -133,98 +117,109 @@ flowchart LR
     class F,I product
 ```
 
-Pas de verdeling, kloksnelheid of transportband aan om te zien waar een tekort ontstaat. In het **Fabrieksoverzicht** verbind je complete fabrieken en kies je een band, vrachtwagen, trein of drone voor het vervoer.
+Adjust the split, clock speed or belt tier to see where shortages appear. In **Factory overview**, connect entire factories and choose a belt, truck, train or drone to move goods between them.
 
-## Wereldkaart
+## World map
 
-De kaart opent met het gebied dat je team heeft verkend. Kies **Toon hele wereld** voor het volledige overzicht. Filter grondstoffen op zuiverheid en plaats fabrieken om de afstand tussen locaties te berekenen.
+![Terrain map with iron ore, pure coal and a world grid](docs/screenshots/map.png)
 
-![Volledige terreinkaart met ijzererts, pure kolen en een wereldraster van 512 meter](docs/screenshots/kaart.png)
+The map starts with the area your team has explored. Choose **Show entire world** to reveal the rest. Filter resources by purity and place factories to calculate distances between locations.
 
-Met **Wereldraster** schakel je het raster op elke kaartlaag in of uit. De knop toont de breedte van één vak. Zoom in tot **8 × 8 meter** om op het formaat van één fundering te plannen.
+Toggle **World grid** on any layer. The button shows the current cell width. Zoom in to **8 × 8 meters** to plan at the scale of a single foundation.
 
-De schakelaar **Toon hele wereld** bepaalt wat je ziet. Ook met beide kaarten ingebouwd blijft de verkende wereld de standaard. Voor een serververhuizing volstaat dezelfde editor-image. Zie [kaartlagen in Docker](tools/maps/README.md) voor installatie en herstel.
+### Machine status
 
-| Wat wil je zien? | Wat heb je nodig? |
+In the FRM panel, select **All miners** and **Stopped** to check every miner tier, including paused miners. Choose **Idle, excluding paused** to leave paused machines out.
+
+| Marker | Status |
 | --- | --- |
-| Een voorbeeldfabriek verkennen | Alleen de demo |
-| Actuele machinestatus en productie | Een actieve FRM-verbinding |
-| Funderingen en bandbochten uit je eigen wereld | FRM met LiveLink voor live gegevens of een lokale `.sav` voor een momentopname |
-| Zelfgekozen modellen voor je hele team | Eenmalig GLB-bestanden delen via de modelbibliotheek |
+| Green ▶ | Running |
+| Red ■ | Idle |
+| Orange Ⅱ | Paused |
+| Gray ? | Unknown |
 
-### Fabriek in 3D
-
-Open **Wereldkaart → Fabriek in 3D**. Kies eerst een machine op de kaart om daar te beginnen. Met **Demo** kun je ook zonder FRM een fabriek met drie verdiepingen bekijken.
-
-![Fabriek met drie verdiepingen, oranje machinearmen, transportbanden en opslagcontainers](docs/screenshots/factory3d.png)
-
-Zoom in om de enkele set machinearmen van een Constructor te vergelijken met de dubbele set van een Assembler. De gekleurde lampen laten zien welke machines draaien, stilstaan of gepauzeerd zijn.
-
-#### PioneerGrid LiveLink · bèta
-
-[Download LiveLink 0.1.0 op GitHub](https://github.com/CEWIStudio/PioneerGrid/releases/tag/livelink-v0.1.0). Kies het pakket voor de host van je wereld. Gebruik **Windows** voor Steam of Epic, **WindowsServer** voor een Windows-server en **LinuxServer** voor Linux of Docker op Linux. De ZIP zonder platformnaam is voor de modcatalogus.
-
-Met [PioneerGrid LiveLink](tools/livelink/README.md) zie je ook funderingen, muren, afwerkingen, transportbanden, liften en leidingen zonder een save te uploaden. De 3D-weergave vraagt tijdens het kijken ongeveer elke tien seconden een nieuwe momentopname op. De vormen en kleuren zijn benaderingen. Een grote wereld kan bij het uitlezen kort haperen.
-
-Installeer de losse mod naast de officiële Ficsit Remote Monitoring 1.5.6 op de host. Configureer het FRM-token op de PioneerGrid-server. De gewone FRM-weergave blijft beschikbaar zonder LiveLink.
-
-[Windows en Steam/Epic](tools/livelink/WINDOWS.md) · [Linux en Docker](tools/livelink/LINUX.md) · [Configuratie en testen](tools/livelink/README.md#live-3d-in-pioneergrid)
-
-De [LiveLink-releasecontrole](https://github.com/CEWIStudio/PioneerGrid/actions/workflows/livelink-release.yml) controleert de pakketten met SHA-256, vergelijkt de inhoud per platform en scant met ClamAV. Zie [veilig publiceren](tools/livelink/WINDOWS.md#veilig-publiceren) voor het proces.
-
-Sleep om te draaien, sleep met rechts om te verschuiven en scroll om te zoomen. Klik op een gebouw voor de status en productie of op een band voor de capaciteit. Selecteer een verdieping of vergroot de tussenruimte om de machines eronder te zien.
-
-De 3D-weergave gebruikt WebGL 2 en de kaartfilters. Alleen gebouwen met een bekende hoogte verschijnen. Hoogteverschillen vanaf vier meter vormen een nieuwe laag. Voor banden gebruikt de viewer de routepunten van FRM als die beschikbaar zijn. Anders verbindt hij de uiteinden met een rechte lijn.
-
-Via **.sav inladen** lees je een lokale Satisfactory-save in de browser met [Satisfactory File Parser](https://github.com/etothepii4/satisfactory-file-parser). Je ziet standaard 8 × 8 m funderingen van 1, 2 en 4 m dik, ondersteunde machines, liften en bandbochten. De weergave respecteert verkend gebied. Kies vooraf **Toon hele wereld** als je nog geen locaties hebt verkend. **Dak verbergen** verbergt funderingen die meer dan een meter boven de hoogste zichtbare machinebasis liggen. De save is een momentopname. Alleen bij overeenkomende sessie, object-ID en positie worden beschikbare FRM-metingen toegevoegd.
-
-PioneerGrid bevat schematische machines. Originele spelmodellen worden niet meegeleverd. Klik een gebouw aan en kies **GLB voor dit type** om voor dat type een eigen, zelfstandig 3D-model te laden (maximaal 64 MB, meters, Y omhoog, oorsprong midden onder). Met **GLB-modellen koppelen** kun je meerdere eigen modellen tegelijk kiezen. Gebruik de klassenaam of de machinenaam als bestandsnaam, bijvoorbeeld `Build_MinerMk2_C.glb` of `Smelter.glb`. Onder **Lokale modellen** zie je hoeveel typen in beeld gekoppeld zijn en kun je een model verwijderen.
-
-De browser bewaart de GLB-bestanden lokaal in IndexedDB voor alle profielen op hetzelfde webadres. Een andere browser, pc of server-URL heeft een eigen bibliotheek. Bewaar een kopie van je modellen en saves buiten de game. Als je sitegegevens wist, moet je de modellen opnieuw importeren. De save sluit met de 3D-weergave. De import verandert de opgeslagen plannen en voortgang niet.
-
-### Gedeelde modelbibliotheek
-
-Open **Wereldkaart → Fabriek in 3D → Gedeelde modellen → GLB delen met iedereen**. Kies een of meer zelfstandige GLB-bestanden met ingesloten binaire gegevens, bijvoorbeeld `Build_MinerMk2_C.glb`. Voor een al lokaal gekoppeld model gebruik je **Lokale modellen → Delen**. Deel alleen modellen die je met alle servergebruikers mag delen.
-
-Alle ingelogde gebruikers zien gedeelde modellen automatisch. De viewer controleert de lijst bij openen en daarna elke 15 seconden terwijl het tabblad zichtbaar is. Alleen modellen voor zichtbare machinetypen worden opgehaald. Gedeelde modellen hebben voorrang. Als de beheerder een gedeeld model verwijdert, wordt een eventuele lokale versie weer zichtbaar.
-
-Standaard beheert het eerst geregistreerde account de bibliotheek. Stel op een nieuwe server vóór openstelling de gebruikersnaam in met `PIONEERGRID_MODEL_ADMIN` in het Compose-`.env`-bestand en registreer dat profiel zelf. Gebruik bij een wijziging `docker compose up -d`. Deze rol geldt voor de hele server, onafhankelijk van wereldrechten.
-
-Het Docker-volume `models` bevat `/models/library.sqlite` in de accountscontainer. De limieten zijn 64 MiB per bestand en 2 GiB aan modellen in totaal. Stel een eventuele eigen reverse proxy ook in op uploads van minimaal 64 MiB. Neem het volume mee in back-ups en bij verhuizing naar een andere server. Gewoon opnieuw opbouwen behoudt de modellen. `docker compose down -v` verwijdert ook de volumes met profielen en sleutels.
-
-### Machinestatus
-
-Kies in het FRM-paneel **Alle miners** en **Stilstaand** om alle Mk.-niveaus te controleren. Dit filter omvat ook gepauzeerde miners. Kies **Inactief zonder pauze** om die weg te laten.
-
-| Symbool | Status |
-| --- | --- |
-| Groen ▶ | Actief |
-| Rood ■ | Inactief |
-| Oranje Ⅱ | Gepauzeerd |
-| Grijs ? | Status onbekend |
-
-Klik op een symbool in de legenda om op die status te filteren. De legenda telt per machinetype in het gekozen gebied. De teller boven de filters laat zien hoeveel machines aan beide filters voldoen. Klik op een machine voor de mogelijke oorzaak van stilstand. Een stippelrand geeft een opgeslagen meting aan. Opslag en voertuigen hebben eigen schakelaars.
+Click a legend symbol to filter by status. The legend counts machines of the selected type in the visible area. The counter above the filters shows how many match both filters. Click a machine to investigate downtime. A dotted border indicates a saved reading. Storage and vehicles have separate toggles.
 
 > [!NOTE]
-> Optionele speliconen gaan in `public/icons`, bijvoorbeeld `Iron_Ore.png`. Bouw daarna de editor opnieuw. Zonder speliconen toont Docker een algemeen pictogram.
+> To add optional game icons, place files such as `Iron_Ore.png` in `public/icons` and rebuild the editor. The default image uses a generic icon when artwork is missing.
 
-## Documentatie en ontwikkeling
+### 3D factory
 
-| Onderdeel | Waar vind je het? |
+Open **World map → 3D factory**. Select a machine on the map first to start there, or choose **Demo** to explore the sample factory without FRM.
+
+![Three-story factory with orange machine arms, conveyors and storage containers](docs/screenshots/factory3d.png)
+
+Drag to orbit, right-drag to pan and scroll to zoom. The viewer uses WebGL 2 and respects map filters. It displays buildings with known elevations and starts a new level at elevation gaps of at least four meters. Conveyor belts follow FRM route points when available. Otherwise, a straight line joins the endpoints.
+
+| What you want to see | What to use |
 | --- | --- |
-| Accounts, rollen, MFA en back-ups | [Profielen en samenwerken](docs/PROFIELEN.md) |
-| FRM op een andere computer | [Serverconfiguratie](docs/FRM-server.md) |
-| Geplande functies | [Wensenlijst](docs/WENSENLIJST.md) |
-| Vue 3, TypeScript, Vue Flow en de rekenlogica | [src](src/) |
-| Fastify, opslag in SQLite en FRM | [server](server/) |
-| Containers en webserver | [docker](docker/) |
-| Rekenproeven en browsertests | [tests](tests/) |
-| Kaartlagen, spelgegevens en Blender | [tools](tools/) |
+| Live machine data | FRM |
+| Live structures, finishes and transport paths | FRM with LiveLink |
+| A snapshot of a saved factory | A local `.sav` file |
+| Custom machine geometry for your team | Shared GLB models |
 
-Gebruik Node.js 24 en voer vanuit de projectmap `npm ci`, `npm test` en `npm run build` uit. Voer `tests/browser/shared-models.test.mjs` als eerste uit op een lege teststack, zodat het eerste testaccount beheerder is. De [browsertests](tests/browser/) gebruiken Edge en een aparte teststack op poort 5181. Ze maken testprofielen aan. Sommige tests vereisen gesimuleerde FRM-gegevens.
+#### PioneerGrid LiveLink beta
 
-Maak vóór een update of verhuizing een back-up van alle drie de Docker-volumes. In `profiles` staan de accounts, plannen en metingen, in `keys` de MFA-sleutel en in `models` de gedeelde 3D-modellen. Volg de [back-upinstructies](docs/PROFIELEN.md).
+[Download LiveLink 0.1.0](https://github.com/CEWIStudio/PioneerGrid/releases/tag/livelink-v0.1.0) for the machine hosting the world. Choose **Windows** for Steam or Epic, **WindowsServer** for a Windows dedicated server or **LinuxServer** for Linux and Docker on Linux. The ZIP without a platform name is for the mod catalog.
+
+Install LiveLink alongside official FRM 1.5.6 on the host. Configure the FRM token privately on the PioneerGrid backend. Follow the [Windows](tools/livelink/WINDOWS.md) or [Linux](tools/livelink/LINUX.md) instructions and [verify the connection](tools/livelink/README.md#live-3d-in-pioneergrid).
+
+LiveLink adds foundations, walls, finishes, conveyor belts, lifts and pipes without uploading a save. While open, the viewer requests a new snapshot about every ten seconds. Shapes and colors are approximate. Scanning a large world may briefly interrupt gameplay.
+
+The [release workflow](https://github.com/CEWIStudio/PioneerGrid/actions/workflows/livelink-release.yml) verifies SHA-256 checksums, compares package contents across platforms and scans them with ClamAV. See [Safe publishing](tools/livelink/WINDOWS.md#safe-publishing).
+
+#### Load a save
+
+Choose **Load .sav** to read a local save in your browser with [Satisfactory File Parser](https://github.com/etothepii4/satisfactory-file-parser). The viewer supports standard 8 × 8 m foundations with 1, 2 or 4 m thickness, supported machines, lifts and curved belts.
+
+If you have no explored locations yet, select **Show entire world** first. **Hide roof** hides foundations more than one meter above the highest visible machine base. The save provides a snapshot. Live readings appear only when the session, object ID and position match. Closing the viewer closes the save. Importing it leaves your plans and progress unchanged.
+
+### Shared model library
+
+PioneerGrid ships with simplified machine shapes. Original game models are not included. To use your own models, prepare self-contained GLB files with embedded data, measured in meters with Y up and the origin at the bottom center. Name each file after its class or machine, such as `Build_MinerMk2_C.glb` or `Smelter.glb`.
+
+- **One type** — Select a building and choose **GLB for this type**.
+- **Multiple types** — Choose **Link GLB models**. Check matched types or remove a file under **Local models**.
+- **Team library** — Open **World map → 3D factory → Shared models → Share GLB with everyone**. For an existing local model, use **Local models → Share**. Only share models you have permission to distribute to every server user.
+
+Local models live in IndexedDB and are available to all profiles using the same browser profile and site address. A different browser, computer or server URL has a separate library. Keep backups of models and saves. Clearing site data removes local models.
+
+All signed-in users see shared models. The viewer refreshes the list on opening and every 15 seconds while the tab is visible. It downloads models only for visible machine types. Shared models take priority. Removing one restores the local version if available.
+
+#### Server administration
+
+By default, the first registered account manages the library. Before opening a new server to others, set `PIONEERGRID_MODEL_ADMIN` in the Compose `.env` file and register that username yourself. Apply changes with `docker compose up -d`. This role applies across the server independently of world permissions.
+
+The accounts container stores the library at `/models/library.sqlite` in the `models` volume. Limits are **64 MiB per file** and **2 GiB total**. Allow uploads of at least 64 MiB through your reverse proxy.
+
+## Documentation and development
+
+| Topic | Guide or source |
+| --- | --- |
+| Accounts, permissions, MFA and backups | [Profiles and collaboration](docs/PROFILES.md) |
+| Connecting a remote game host | [FRM server setup](docs/FRM-server.md) |
+| Map tiles and offline verification | [Local world map](tools/maps/README.md) |
+| Live 3D and construction tests | [LiveLink](tools/livelink/README.md) |
+| Feature tracking | [Wishlist](docs/WISHLIST.md) |
+| Vue 3, TypeScript, Vue Flow and calculations | [Frontend](src/) |
+| Fastify, SQLite and FRM | [Backend](server/) |
+| Containers and web server | [Docker](docker/) |
+| Calculation and browser tests | [Tests](tests/) |
+| Map layers, game data and Blender | [Tools](tools/) |
+
+Use Node.js 24 and run the following from the repository root.
+
+```sh
+npm ci
+npm test
+npm run build
+```
+
+The [browser tests](tests/browser/) use Edge and an isolated stack on port 5181. They create test profiles. Run `tests/browser/shared-models.test.mjs` first on an empty test stack so the first test account becomes administrator. Some tests require simulated FRM data.
+
+> [!WARNING]
+> Before updating or moving servers, [back up all three volumes](docs/PROFILES.md). The `profiles` volume holds accounts, plans and readings, `keys` holds the MFA key and `models` holds shared 3D models. Rebuilding preserves these volumes. **`docker compose down -v` deletes them.**
 
 ---
 
-PioneerGrid is een onafhankelijk fanproject. Satisfactory is van Coffee Stain Studios. De kaart gebruikt gegevens van [Satisfactory Calculator](https://satisfactory-calculator.com/) en [FICSIT Atlas](https://ficsit-atlas.com/). De 3D-omgeving gebruikt onder meer materialen en modellen van [Poly Haven](https://polyhaven.com/).
+PioneerGrid is an independent fan project. Satisfactory belongs to Coffee Stain Studios. Map data comes from [Satisfactory Calculator](https://satisfactory-calculator.com/) and [FICSIT Atlas](https://ficsit-atlas.com/). The 3D environment includes materials and models from [Poly Haven](https://polyhaven.com/).

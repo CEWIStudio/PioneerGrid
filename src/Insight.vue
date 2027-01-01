@@ -159,6 +159,8 @@ summary{cursor:pointer;color:var(--mint);padding:8px 0}
 h2,.line,.target,.chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 h2{font-size:16px;margin:0 0 14px}h2 svg{color:var(--amber);width:19px}
 .content{display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:350px;padding-right:4px;overflow-wrap:anywhere}
+.hero .content{max-height:640px}
+.content > *{flex-shrink:0}
 .line,.target{justify-content:space-between;font-size:14px}.line{padding:6px 0;border-bottom:1px solid #293546}
 .target{width:100%;text-align:left;background:#101925;white-space:normal}.target strong{font-size:18px}
 small{color:#a7b9d1;line-height:1.55}b{color:var(--mint)}.warn{color:#ffb070}

@@ -323,7 +323,7 @@ function create(importLocal=false){
   <Cinematic :key="backdrop.id" :backdrop="backdrop"/>
   <Brand hero/>
   <div class="station" :title="tr('Per machine bij 100% kloksnelheid')">
-   <span>{{backdrop.number}} &nbsp; / &nbsp; {{backdrop.label}}</span>
+   <span>{{backdrop.number}} &nbsp; / &nbsp; {{tr(backdrop.label)}}</span>
    <strong>{{backdrop.recipe.machine}}</strong>
    <div>{{fmt(backdrop.rate)}} {{backdrop.unit}} &nbsp; · &nbsp; {{fmt(backdrop.recipe.mw)}} MW &nbsp; · &nbsp; Tier {{backdrop.recipe.tier}}</div>
   </div>

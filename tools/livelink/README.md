@@ -1,10 +1,12 @@
 # PioneerGrid LiveLink
 
-De losse mod registreert twee beveiligde routes vóór FRM zijn HTTP-worker start. FRM en LiveLink blijven aparte plugins. Zie [Windows en releasebouw](WINDOWS.md), [Linux-installatie](LINUX.md) en [publicatie op Ficsit.app](SMR.md).
+LiveLink registers two authenticated routes before FRM starts its HTTP worker. LiveLink and FRM are separate plugins.
 
-## Zelf bouwen
+[Windows installation and releases](WINDOWS.md) · [Linux installation](LINUX.md) · [Publishing on Ficsit.app](SMR.md)
 
-Gebruik de SML 3.12.1-ontwikkelomgeving met UE 5.6.1-CSS 87 en de Linux v25-toolchain. Voer vanuit de repository uit met een nieuw doel voor de mod. Het script controleert de originele FRM-commit en wijzigt FRM niet.
+## Build from source
+
+Use the SML 3.12.1 development environment with UE 5.6.1-CSS 87 and Linux toolchain v25. Run these commands from the repository root with a fresh mod target. The preparation script verifies the original FRM commit and leaves FRM unchanged.
 
 ```powershell
 node tools/livelink/prepare.mjs "D:\PioneerGridDev\SML\Mods"
@@ -12,52 +14,54 @@ node tools/livelink/prepare.mjs "D:\PioneerGridDev\SML\Mods"
 ./tools/livelink/package-linux.ps1 -Project D:\PioneerGridDev\SML
 ```
 
-De ZIP bevat alleen de descriptor, het SML-modulemanifest en de Linux-bibliotheek van LiveLink. Bij een nieuwe FRM-versie moet de C++-compatibiliteit opnieuw worden gecontroleerd.
+The Linux ZIP contains only LiveLink's descriptor, SML module manifest and Linux library. Recheck C++ compatibility whenever you change FRM versions.
 
-## Plaatsen en verwijderen testen
+## Test construction and removal
 
-Laad de testwereld en start zo nodig FRM via `/frm http start`. Gebruik op de game-pc PowerShell 7. Houd het FRM-token privé. De monitor stuurt het mee naar de lokale HTTP-server.
+Load a test world and run `/frm http start` if needed. Use PowerShell 7 on the game PC. Keep the token private. The monitor sends it to the local HTTP server.
 
 ```powershell
-$env:FRM_TOKEN = Read-Host 'FRM-token' -MaskInput
+$env:FRM_TOKEN = Read-Host 'FRM token' -MaskInput
 try { node tools/livelink/watch.mjs } finally { Remove-Item Env:FRM_TOKEN }
 ```
 
-Wacht telkens op een nieuw meetnummer. Gebruik voor alle stappen losse standaardonderdelen en laat andere spelers tijdens de proef niets bouwen.
+Wait for a new sample number after each step. Use individual standard parts and ask other players to pause construction during the test.
 
-| Stap | Funderingen t.o.v. start | Muren t.o.v. start |
+| Step | Foundations vs. baseline | Walls vs. baseline |
 | --- | ---: | ---: |
-| Nulmeting | 0 | 0 |
-| Fundering plaatsen | +1 | 0 |
-| Muur plaatsen | +1 | +1 |
-| Muur verwijderen | +1 | 0 |
-| Fundering verwijderen | 0 | 0 |
+| Baseline | 0 | 0 |
+| Build a foundation | +1 | 0 |
+| Build a wall | +1 | +1 |
+| Remove the wall | +1 | 0 |
+| Remove the foundation | 0 | 0 |
 
-Controleer per stap één melding met de juiste positie in meters. Controleer ook een wereldwissel en een onderbroken verbinding. Een nieuwe sessie moet met een nulmeting beginnen. Stop met Ctrl+C.
+Check for one event per change with the correct position in meters. Test switching worlds and losing the connection. Each new session should start with a fresh baseline. Stop with Ctrl+C.
 
-## Wat wordt gemeten?
+## What the monitor measures
 
-Elke twee seconden vraagt de monitor `GET /api/getPioneerGridBuildings` op met de FRM-header `X-FRM-Authorization`. De host leest gewone en lichtgewicht bouwdelen op de gamethread en vergelijkt type, positie en rotatie. Het antwoord bevat de laatste 128 wijzigingen en de scantijd. Controleer die tijd bij grote werelden op haperingen. De proef gebruikt één actieve wereld per hostproces.
+Every two seconds the monitor requests `GET /api/getPioneerGridBuildings` with the `X-FRM-Authorization` header. The host reads regular and lightweight structures on the game thread and compares type, position and rotation. The response includes the latest 128 changes and scan time. Watch scan time for stutters in large worlds. This test assumes one active world per host process.
 
-Dit zijn momentopnamen. Plaatsen en weer verwijderen tussen twee metingen kan onzichtbaar blijven. Identieke overlappende onderdelen tellen als één. Een rotatiewijziging kan verschijnen als verwijderen en plaatsen. Test vooral of de lichtgewicht instanties op een dedicated server geldig zijn. Er is geen permanente historie.
+Snapshots can miss parts built and removed between scans. Identical overlapping parts count as one. Rotation changes may appear as removal followed by construction. Check lightweight instances specifically on dedicated servers. The feed keeps no permanent history.
 
 ## Live 3D in PioneerGrid
 
-Dezelfde FRM-mod levert ook `GET /api/getPioneerGridScene`. Open Wereldkaart → Fabriek in 3D. Alleen bij geopende 3D-weergave vraagt de backend met de gebouwmeting een volledige momentopname op, ongeveer elke tien seconden. De server controleert de sessie en de seed voor en na de meting. Ontbreekt het uitleespunt of is het onbereikbaar, dan blijft de gewone FRM-weergave beschikbaar.
+LiveLink also registers `GET /api/getPioneerGridScene`. Open **World map → 3D factory**. While the viewer is open, the backend requests a full snapshot alongside building data about every ten seconds. It checks the session and seed before and after each reading. Basic FRM data remains available if the scene endpoint is missing or unreachable.
 
-De beheerder zet een JSON-lijst in `/keys/livelink.json` in het bestaande Docker-volume van accounts. Beperk de leesrechten tot de servicegebruiker. Gebruik per host een eigen vermelding. De optionele alias is het adres dat bij de save in het profiel staat. De backend stuurt het token uitsluitend naar de vaste origin. Gebruik een vertrouwde lokale verbinding. Houd de sleutel buiten Git en buiten de browser. Werk deze lijst bij als het FRM-token wijzigt.
+Store a JSON array in `/keys/livelink.json` in the accounts service's existing Docker keys volume. Restrict access to the service user. Add one entry per host. The optional alias matches the address in the world profile. The backend sends the token only to the fixed origin. Use a trusted local connection. Keep tokens out of Git and the browser. Update the file when FRM tokens change.
 
 ```json
-[{"origin":"http://host.docker.internal:8080","alias":"http://192.168.1.2:8080","token":"VERVANG_DOOR_FRM_TOKEN"}]
+[{"origin":"http://host.docker.internal:8080","alias":"http://192.168.1.2:8080","token":"REPLACE_WITH_FRM_TOKEN"}]
 ```
 
-Versie 1 bevat `scanMs` en `rows` als compacte JSON-string. Elke rij bevat de actor-ID of klasse met instantie-index, klasse, categorie, XYZ in cm, pitch/yaw/roll in graden, schaal, afmetingen en lokale offset in cm, hoogteverschil, materiaal, kleurstaal, verfafwerking, twee sRGB-kleuren, bandsnelheid en een vlakke lijst van XYZ-routepunten. De viewer koppelt machinegegevens op actor-ID. Standaardkleuren en eenvoudige vormen zijn benaderingen. Vrije ruimte rond een gebouw kan afwijken van de werkelijke mesh. Banden en leidingen volgen de spline met maximaal 512 segmenten per deel, liften verbinden de twee aansluitpunten. Voor grote saves geldt een antwoordlimiet van 64 MiB. Een volledige scan draait op de gamethread en kan kort haperen.
+Version 1 returns `scanMs` and a compact JSON string in `rows`. Each row includes the actor ID or class with instance index, class, category, XYZ in centimeters, pitch/yaw/roll in degrees, scale, dimensions and local offset in centimeters, elevation difference, material, swatch, paint finish, two sRGB colors, belt speed and a flat list of XYZ path points.
 
-## Tests zonder game
+The viewer joins machine data by actor ID. Default colors, simplified geometry and clearance are approximate. Belts and pipes follow splines with up to 512 segments per section. Lifts join the two connection points. Responses are limited to 64 MiB. Full scans run on the game thread and can cause brief stutters.
+
+## Tests without the game
 
 ```powershell
 node --test tests/unit/livelink.test.mjs
 docker run --rm --network none -v "${PWD}/tools/livelink:/src:ro" -w /src gcc:14 sh -c 'g++ -std=c++20 -Wall -Wextra -Werror -O2 tracker.test.cpp -o /tmp/test && /tmp/test'
 ```
 
-De tests controleren de HTTP-monitor met een testserver en de C++-vergelijking met synthetische onderdelen. Alleen een Unreal-build en de bovenstaande proef kunnen aantonen dat de game de juiste gegevens levert.
+These tests exercise the HTTP monitor against a test server and the C++ comparison logic against synthetic structures. Verify actual game data with an Unreal build and the construction test above.

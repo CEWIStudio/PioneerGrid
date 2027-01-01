@@ -32,7 +32,7 @@ const eta=computed(()=>{
  if(times.includes(Infinity))return 'Geen eindtijd · onvoldoende netto productie'
  if(times.includes(null))return 'Eindtijd onbekend'
  const max=Math.max(...times as number[])
- return max?'Nog circa '+duration(max)+' produceren':'Alle materialen beschikbaar'
+ return max?tr('Nog circa {time} produceren').replace('{time}',duration(max).replace(' u',tr(' u'))):'Alle materialen beschikbaar'
 })
 const amount=(n:number|null)=>n===null?'—':fmt(n)
 </script>

@@ -48,7 +48,7 @@ function inspect(e:PointerEvent){
 </script>
 <template>
  <div class="history">
-  <h2>{{tr('Trendgrafiek')}} <small>{{demo?tr('Voorbeeldgegevens'):tr('30 dagen bewaard')}} · {{metric?transport(metric).unit:'MW'}}</small></h2>
+  <h2>{{tr('Trendgrafiek')}} <small>{{demo?tr('Voorbeeldgegevens'):tr('30 dagen bewaard')}} · {{metric?tr(transport(metric).unit):'MW'}}</small></h2>
   <div class="filters">
    <select :aria-label="tr('Spelsessie')" v-model="session" @change="metric=''">
     <option v-if="session&&!result?.sessions.some(s=>s.session===session)" :value="session">{{session}}</option>

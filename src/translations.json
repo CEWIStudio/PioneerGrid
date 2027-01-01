@@ -1,4 +1,12 @@
 {
+ "over": ["surplus","Überschuss","de excedente"],
+ "st/min": ["items/min","Stk./min","uds./min"],
+ "u": ["h","Std.","h"],
+ "Nog circa {time} produceren": ["About {time} of production left","Noch etwa {time} Produktionszeit","Quedan unos {time} de producción"],
+ "WATERWINNING": ["WATER EXTRACTION","WASSERGEWINNUNG","EXTRACCIÓN DE AGUA"],
+ "IJZERERTS · NORMALE ZUIVERHEID": ["IRON ORE · NORMAL PURITY","EISENERZ · NORMALE REINHEIT","MINERAL DE HIERRO · PUREZA NORMAL"],
+ "IJZER SMELTEN": ["IRON SMELTING","EISENVERHÜTTUNG","FUNDICIÓN DE HIERRO"],
+ "OLIEWINNING · NORMALE ZUIVERHEID": ["OIL EXTRACTION · NORMAL PURITY","ÖLFÖRDERUNG · NORMALE REINHEIT","EXTRACCIÓN DE PETRÓLEO · PUREZA NORMAL"],
  "Wereldraster": ["World grid","Weltraster","Cuadrícula mundial"],
  "Kaartlaag ontbreekt · Opnieuw proberen": ["Map layer unavailable · Retry","Kartenebene fehlt · Erneut versuchen","Capa no disponible · Reintentar"],
  "Eerste wereld": ["First world","Erste Welt","Primer mundo"],

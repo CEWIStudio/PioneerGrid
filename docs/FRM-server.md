@@ -1,61 +1,69 @@
-# PioneerGrid op de server, Satisfactory op je game-pc
+# Run PioneerGrid and Satisfactory on separate computers
 
-Je kunt per save een FRM-bron kiezen. Open **Mijn profiel → Mijn werelden → FRM** onder de gewenste wereld. Kies **Eigen IP-adres en poort**, vul het adres van je game-pc in en klik op **Verbinding testen**. De server vraagt de naam van de actieve spelsessie op. Controleer de naam en kies **FRM opslaan**. Je kunt ook opslaan terwijl de game uitstaat.
+You can select a different FICSIT Remote Monitoring (FRM) source for each save. The PioneerGrid server connects to the game host, so the address must be reachable **from the server**.
 
-De koppeling kiest een game-pc en poort. FRM leest de wereld die daar op dat moment draait. Je kunt via PioneerGrid geen andere wereld laden in de game. Het dashboard en de live voortgang gebruiken dezelfde koppeling. Historische metingen blijven per profiel, wereld en sessienaam bewaard. Kies **Serverstandaard** en sla opnieuw op om de eigen koppeling te verwijderen.
+1. Open **My profile → My worlds** and expand **FRM** for the world you want to monitor.
+2. Select **Custom IP and port**, enter the game host's address and select **Test connection**.
+3. Check the active session name and select **Save FRM**. You can also save the address while the game is offline.
 
-## 1. Game-pc
+FRM reports whichever world is running on that host. Selecting a source in PioneerGrid does not load a save in Satisfactory. The dashboard and live progress use the same connection. PioneerGrid keeps historical readings separate by profile, world and session name. To remove an override, select **Server default** and save again.
 
-Geef de pc een vast LAN-adres of gebruik een stabiel VPN-adres. In dit voorbeeld is de game-pc 192.168.1.50 en de server 192.168.1.10. Vervang beide adressen door die van je eigen apparaten.
+## Set up the game host
 
-Laad de wereld met FRM en typ `/frm http start` in de spelchat. Controleer op de game-pc [de actieve sessie](http://127.0.0.1:8080/getSessionInfo). Gebruik de ingestelde FRM-poort als die afwijkt.
+Give the game PC a fixed LAN address or a stable VPN address. In the examples, the game PC is `192.168.1.50` and the PioneerGrid server is `192.168.1.10`. Replace both with your own addresses.
 
-Sta inkomend TCP-verkeer op de FRM-poort alleen toe vanaf het serveradres. Controleer ook bestaande uitzonderingen voor de game. Gebruik een privéverbinding via een VPN als de server buiten je LAN staat. Maak geen portforward op je router voor FRM.
+Load your world with FRM enabled and type `/frm http start` in game chat. On the game PC, check the [active session](http://127.0.0.1:8080/getSessionInfo). Adjust the port if necessary.
 
-## 2. Docker-server
+Allow incoming TCP connections to the FRM port only from the PioneerGrid server. Review any existing firewall exceptions for the game. If the server is outside your LAN, use a private VPN connection. Do not forward the FRM port on your router.
 
-Voor een eigen adres per save is geen aanpassing aan .env nodig. Ondersteund zijn privé-IPv4-adressen uit 10/8, 172.16/12, 192.168/16 en VPN-adressen uit 100.64/10 via HTTP.
+## Configure Docker
 
-Gebruik de stack alleen met vertrouwde gebruikers. Standaard kunnen ingelogde gebruikers de FRM-functies op alle ondersteunde adressen en poorten gebruiken. Beperk dit bij gedeeld gebruik tot expliciete adressen en poorten met `FRM_ALLOWED`. De serverstandaard `FRM_URL` blijft daarnaast beschikbaar voor alle profielen. Voorbeeld voor twee game-pc’s in `.env` naast `compose.yaml`
+Per-save addresses work without editing `.env`. Supported HTTP destinations include private IPv4 addresses in `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16`, plus VPN addresses in `100.64.0.0/10`.
+
+By default, signed-in users can use FRM on any supported address and port. Share the server only with trusted users. On a shared installation, restrict the available endpoints with `FRM_ALLOWED`. The default `FRM_URL` remains available to every profile.
+
+For two game PCs, your `.env` next to `compose.yaml` might contain the following settings.
 
 ```dotenv
 FRM_URL=http://192.168.1.50:8080
 FRM_ALLOWED=192.168.1.50:8080,192.168.1.51:8181
 ```
 
-Gebruik alleen het basisadres. Zonder deze instelling gebruikt Docker Desktop `http://host.docker.internal:8080`. Bouw de stack en controleer vanuit de accounts-container of de serverstandaard bereikbaar is.
+Use a base URL without an endpoint path. Docker Desktop defaults to `http://host.docker.internal:8080`. Build the stack and test the default connection from the accounts container.
 
 ```sh
 docker compose up -d --build
 docker compose exec accounts node -e "fetch(new URL('/getSessionInfo',process.env.FRM_URL),{signal:AbortSignal.timeout(6000)}).then(async r=>console.log(r.status,(await r.json()).SessionName))"
 ```
 
-Bij een time-out controleer je de firewall, het netwerk vanuit Docker en of FRM ook op het netwerkadres luistert. Na een wijziging aan de accounts-container moet je mogelijk opnieuw inloggen.
+If the request times out, check the firewall, Docker networking and whether FRM listens on the game PC's network address. You may need to sign in again after the accounts container restarts.
 
-## 3. PioneerGrid openen via SSH
+## Connect over SSH
 
-De webapp luistert standaard alleen op de server zelf. Als je SSH-toegang hebt, open dan vanaf je pc een tunnel. Gebruik je eigen gebruikersnaam en serveradres.
+By default, the web app listens only on the server's loopback interface. If you have SSH access, run this command on your PC with your own username and server address.
 
 ```sh
-ssh -N -L 127.0.0.1:5180:127.0.0.1:5180 gebruiker@192.168.1.10
+ssh -N -L 127.0.0.1:5180:127.0.0.1:5180 user@192.168.1.10
 ```
 
-Houd het venster open en ga naar [PioneerGrid](http://127.0.0.1:5180/). Kies **Productiedashboard → Opnieuw verbinden**. Als je lokale stack poort 5180 al gebruikt, kies dan op de server bijvoorbeeld `PIONEERGRID_PORT=5182` in .env en vervang beide poortnummers in de tunnel en het poortnummer in de browser door 5182. De toegestane hostnaam en poort worden ook door de backend gecontroleerd.
+Keep the terminal open, visit [PioneerGrid](http://127.0.0.1:5180/) and select **Production dashboard → Reconnect**. If a local stack already uses port 5180, set `PIONEERGRID_PORT=5182` in the server's `.env` and recreate the stack. Use 5182 for both tunnel ports and the browser URL. The backend checks the host and port.
 
-[FRM-webserver](https://docs.ficsit.app/ficsitremotemonitoring/latest/webserver.html) · [Sessiemeting](https://docs.ficsit.app/ficsitremotemonitoring/latest/json/Read/getSessionInfo.html) · [OpenSSH](https://man.openbsd.org/ssh.1)
+[FRM web server](https://docs.ficsit.app/ficsitremotemonitoring/latest/webserver.html) · [Session information](https://docs.ficsit.app/ficsitremotemonitoring/latest/json/Read/getSessionInfo.html) · [OpenSSH](https://man.openbsd.org/ssh.1)
 
-## 4. Ritregistratie
+## Track round trips
 
-Ga in de juiste save naar **Productiedashboard → Ritregistratie → Ritregistratie starten**. Controleer de spelsessie. De server blijft ongeveer elke vijf seconden meten, ook na uitloggen of een herstart van Docker. Kies **Ritregistratie stoppen** om dit voor deze save uit te zetten. Bij een andere sessienaam of seed wacht de server tot de gekoppelde sessie terug is.
+Open the correct save and select **Production dashboard → Trip tracking → Start trip tracking**. Confirm the session. The server samples roughly every five seconds, even after you sign out or restart Docker. Use **Stop trip tracking** to disable tracking for that save. If the session name or seed changes, tracking waits for the linked session to return.
 
-PioneerGrid volgt de volgende halte van iedere trein of vrachtwagen met minstens twee stations. De eerste waargenomen haltewissel start de meting. Pas wanneer alle haltes in de juiste volgorde zijn gepasseerd en hetzelfde punt opnieuw wordt bereikt, telt de ronde mee. Wachttijd bij de stations telt mee. Ontbrekende haltes, gewijzigde routes, pauzes of verbindingsverlies kunnen de lopende meting ongeldig maken. De tijd heeft de nauwkeurigheid van het meetinterval. SQLite bewaart per profiel, wereld, bron, spelsessie, voertuig en route de laatste twintig volledige rondetijden en het gemiddelde. Er wordt geen volledig GPS-spoor bewaard.
+PioneerGrid monitors the next stop of each train or truck with at least two stations. Timing starts at the first observed stop change. A trip counts once the vehicle visits every stop in order and returns to the starting point. Station waits count toward the total. Missing stops, route changes, pauses or connection loss can invalidate a trip. Timing accuracy depends on the sampling interval.
 
-Kies op een transportlijn in het fabrieksoverzicht **Trein** of **Vrachtwagen → Ritten meten via FRM → Koppel aan lijn**. Zolang er geen volledige ronde is gemeten, gebruikt PioneerGrid de kaartschatting als beide pins beschikbaar zijn. Na stoppen blijft het laatst gemeten gemiddelde beschikbaar. Loskoppelen zet de lijn terug op de kaartschatting. Controleer na wijziging van de route of de koppeling nog overeenkomt met de in-game dienstregeling.
+SQLite stores the last 20 complete trips and their average for each profile, world, source, session, vehicle and route. It does not store a full GPS trail.
 
-FRM-documentatie voor [treinen](https://docs.ficsit.app/ficsitremotemonitoring/latest/json/Read/getTrains.html), [voertuigen](https://docs.ficsit.app/ficsitremotemonitoring/latest/json/Read/getVehicles.html) en [speeltijd](https://docs.ficsit.app/ficsitremotemonitoring/latest/json/Read/getSessionInfo.html).
+In **Factory overview**, select a transport line, choose **Train** or **Truck**, then **Track trips via FRM → Link to route**. Until the first complete trip, PioneerGrid estimates travel time from the map if both factories have pins. Stopping tracking keeps the last measured average. Unlinking the route restores the map estimate. Check the link after changing the in-game timetable.
 
-## Samenwerken via HTTPS
+FRM references for [trains](https://docs.ficsit.app/ficsitremotemonitoring/latest/json/Read/getTrains.html), [vehicles](https://docs.ficsit.app/ficsitremotemonitoring/latest/json/Read/getVehicles.html) and [playtime](https://docs.ficsit.app/ficsitremotemonitoring/latest/json/Read/getSessionInfo.html).
 
-Laat de webcontainer op 127.0.0.1 luisteren. Gebruik desgewenst op dezelfde host een eigen reverse proxy met geldig certificaat en toegangscontrole voor je team. Geef de oorspronkelijke Host-header door en stuur verkeer door naar http://127.0.0.1:5180. Stel in .env bijvoorbeeld PIONEERGRID_ORIGIN=https://grid.example.org in met je werkelijke HTTPS-adres zonder afsluitende slash. Herstart met docker compose up -d. Profielen en uitnodigingen werken alleen binnen dezelfde installatie. Een SSH-tunnel is ook mogelijk.
+## Share the app over HTTPS
 
-Deel de installatie alleen met vertrouwde spelers. Beperk FRM_ALLOWED tot de game-server. FRM toont de actieve spelsessie, inclusief spelersinventarissen. Een wereldrol regelt de plannen en geeft geen afzonderlijke autorisatie in FRM zelf.
+Keep the web container bound to `127.0.0.1`. On the same host, configure a reverse proxy with a valid certificate and team access controls. Preserve the original `Host` header and forward traffic to `http://127.0.0.1:5180`. Set `PIONEERGRID_ORIGIN=https://grid.example.org` in `.env` using your actual HTTPS origin without a trailing slash. Apply the change with `docker compose up -d`.
+
+Profiles and invitations belong to a single installation. Restrict `FRM_ALLOWED` to the game server. FRM exposes the active session, including player inventories. World roles control access to shared plans and do not provide separate permission checks inside FRM.
