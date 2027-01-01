@@ -141,7 +141,7 @@ In the FRM panel, select **All miners** and **Stopped** to check every miner tie
 Click a legend symbol to filter by status. The legend counts machines of the selected type in the visible area. The counter above the filters shows how many match both filters. Click a machine to investigate downtime. A dotted border indicates a saved reading. Storage and vehicles have separate toggles.
 
 > [!NOTE]
-> To add optional game icons, place files such as `Iron_Ore.png` in `public/icons` and rebuild the editor. The default image uses a generic icon when artwork is missing.
+> The editor image includes the product icons from [public/icons](public/icons). The planner and HUB milestones use the same local artwork, with a generic icon for unknown items. No external icon service is required.
 
 ### 3D factory
 

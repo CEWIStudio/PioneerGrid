@@ -8,7 +8,8 @@ game.js
 *.sfmd
 *.modeler.json
 dist/
-public/icons/
+/public/icons/*
+!/public/icons/*.png
 map-source.json
 /public/maps/
 *.pmtiles

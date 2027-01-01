@@ -46,7 +46,10 @@ for(const {Name:item} of game.Parts)for(const mode of ['split','merge']){
  const machine=transport(item).fluid?'Leidingkruising':mode==='split'?'Splitter':'Merger'
  byName.set(name,{...recipes[0],name,machine,mw:0,mineral:false,purity:false,adjustable:false,slots:0,icon:item,inputs:[{item,rate:-1}],outputs:[{item,rate:1}]})
 }
-export const icon=(s:string)=>'/icons/'+encodeURIComponent(s.replaceAll(' ','_'))+'.png'
+export function icon(name:string){
+ const item=name==='Screws'?'Screw':name
+ return '/icons/'+encodeURIComponent(item.replaceAll(' ','_'))+'.png?v=2'
+}
 export const fmt=(n:number)=>n.toLocaleString(typeof document==='undefined'?'nl-NL':document.documentElement.lang||'nl-NL',{maximumFractionDigits:2})
 export const factor=(n:Machine)=>n.data.count*n.data.clock/100
 export const recipe=(n:Machine)=>byName.get(n.data.recipe)!
