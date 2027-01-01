@@ -74,6 +74,14 @@ Klik op de mijlpaal voor de berekening per materiaal. Als de netto productie onv
 </tr>
 </table>
 
+### Hoe lang duurt de volgende HUB-mijlpaal?
+
+Klik op de tier in het **Productiedashboard**. Groene stippen markeren afgeronde tiers en mijlpalen. Het venster blijft even groot als je tussen mijlpalen wisselt, zodat je de materiaalbehoefte makkelijk kunt vergelijken.
+
+![HUB-mijlpalen met tiers 0 tot en met 5 afgerond en de materiaalberekening voor Industrial Manufacturing in tier 6](docs/screenshots/hub.png)
+
+In dit rekenvoorbeeld bepaalt **Motor** de wachttijd. Van de 200 benodigde motoren liggen er 120 in de opslag en 16 in de inventarissen van het team. Met 8 extra motoren per minuut zijn de resterende 64 na **8 minuten** klaar. De andere productielijnen draaien tegelijk en zijn eerder klaar.
+
 ### Knelpuntanalyse
 
 Kies **Productiedashboard → Indelen → Pioneer Assistant**. Blader door de meldingen en kies een betrokken machine om die op de wereldkaart te openen.
@@ -114,6 +122,14 @@ Pas de verdeling, kloksnelheid of transportband aan om te zien waar een tekort o
 
 ## Wereldkaart
 
+De kaart opent met het gebied dat je team heeft verkend. Kies **Toon hele wereld** voor het volledige overzicht. Filter grondstoffen op zuiverheid en plaats fabrieken om de afstand tussen locaties te berekenen.
+
+![Volledige terreinkaart met ijzererts, pure kolen en een wereldraster van 512 meter](docs/screenshots/kaart.png)
+
+Met **Wereldraster** schakel je het raster op elke kaartlaag in of uit. De knop toont de breedte van één vak. Zoom in tot **8 × 8 meter** om op het formaat van één fundering te plannen.
+
+Ontbreekt de gekozen kaartlaag, dan probeert PioneerGrid de andere lokale laag en daarna **Schema**. Je voorkeur blijft bewaard. Zie [lokale kaarttegels herstellen](tools/maps/README.md) voor de installatie op een andere server.
+
 | Wat wil je zien? | Wat heb je nodig? |
 | --- | --- |
 | Een voorbeeldfabriek verkennen | Alleen de demo |
@@ -125,7 +141,9 @@ Pas de verdeling, kloksnelheid of transportband aan om te zien waar een tekort o
 
 Open **Wereldkaart → Fabriek in 3D**. Kies eerst een machine op de kaart om daar te beginnen. Met **Demo** kun je ook zonder FRM een fabriek met drie verdiepingen bekijken.
 
-![Interactieve 3D-demo met drie verdiepingen in PioneerGrid](docs/screenshots/factory3d.png)
+![Fabriek met drie verdiepingen, oranje machinearmen, transportbanden en opslagcontainers](docs/screenshots/factory3d.png)
+
+Zoom in om de enkele set machinearmen van een Constructor te vergelijken met de dubbele set van een Assembler. De gekleurde lampen laten zien welke machines draaien, stilstaan of gepauzeerd zijn.
 
 #### PioneerGrid LiveLink · bèta
 
@@ -171,10 +189,6 @@ Kies in het FRM-paneel **Alle miners** en **Stilstaand** om alle Mk.-niveaus te 
 | Grijs ? | Status onbekend |
 
 Klik op een symbool in de legenda om op die status te filteren. De legenda telt per machinetype in het gekozen gebied. De teller boven de filters laat zien hoeveel machines aan beide filters voldoen. Klik op een machine voor de mogelijke oorzaak van stilstand. Een stippelrand geeft een opgeslagen meting aan. Opslag en voertuigen hebben eigen schakelaars.
-
-![Terreinkaart met de grondstoflagen voor kalksteen, ijzererts, kopererts en kolen](docs/screenshots/kaart.png)
-
-De kaart opent met het gebied dat je team heeft verkend. Kies **Toon hele wereld** voor het overzicht hierboven. Filter grondstoffen op zuiverheid en plaats fabrieken om de afstand tussen locaties te berekenen.
 
 > [!NOTE]
 > **Schema** werkt direct na installatie. De terreinkaart op de afbeelding en de reliëflaag gebruiken extra lokale bestanden. Volg de [kaartinstructies](tools/maps/README.md) om deze lagen op te bouwen. Optionele speliconen gaan in `public/icons`, bijvoorbeeld `Iron_Ore.png`. Bouw daarna de editor opnieuw. Zonder speliconen toont Docker een algemeen pictogram.

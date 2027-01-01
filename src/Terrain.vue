@@ -1,9 +1,14 @@
 <script setup lang="ts">
-import {tr} from "./i18n"
-import {computed,ref,watch} from 'vue'
+import {computed} from 'vue'
 const props=defineProps<{focus:{x:number,y:number},scale:number,w:number,h:number,layer:string}>()
-const failed=ref(false)
-watch(()=>props.layer,()=>failed.value=false)
+const emit=defineEmits<{unavailable:[]}>()
+const missing=new Set<string>()
+function failed(url:string,event:Event){
+ (event.target as HTMLImageElement).hidden=true
+ missing.add(url)
+ const base=view.value.list.filter(t=>t.z===view.value.min)
+ if(base.length&&base.every(t=>missing.has(t.url)))emit('unavailable')
+}
 // Each local pyramid has its own origin in game centimetres and tile grid.
 const grids={
  realisticLayer:{x:-467871,y:-526962,span:1048576,min:2,max:7,columns:4,pixels:512},
@@ -32,19 +37,17 @@ const view=computed(()=>{
  const left=x0+margin*scale,top=y0+margin*scale
  const width=(grid.span-2*margin)*scale
  const clipPath='inset('+[top,w-left-width,h-top-width,left].map(v=>v+'px').join(' ')+')'
- return {list,clipPath}
+ return {list,clipPath,min:grid.min}
 })
 </script>
 <template>
 <div class="terrain" :class="layer" :style="{clipPath:view.clipPath}">
-<img v-for="t in view.list" :key="t.url" :src="t.url" referrerpolicy="no-referrer" alt="" :style="{left:t.left+'px',top:t.top+'px',width:t.size+'px',height:t.size+'px'}" @error="failed=true;($event.target as HTMLImageElement).hidden=true">
+<img v-for="t in view.list" :key="t.url" :src="t.url" referrerpolicy="no-referrer" alt="" :style="{left:t.left+'px',top:t.top+'px',width:t.size+'px',height:t.size+'px'}" @load="missing.delete(t.url)" @error="failed(t.url,$event)">
 </div>
-<small v-if="failed" class="offline">{{tr('Lokale kaarttegels ontbreken. Kies Schema om verder te gaan.')}}</small>
 </template>
 <style scoped>
 .terrain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .terrain img{position:absolute;filter:none;object-fit:fill}
 .realisticLayer{filter:saturate(1.16) brightness(.83) contrast(1.1)}
 .gameLayer{filter:contrast(1.13) brightness(.85) saturate(1.22)}
-.offline{position:absolute;top:10px;right:10px;background:#101826;padding:8px;z-index:2}
 </style>

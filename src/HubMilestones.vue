@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {tr,language} from "./i18n"
 import {computed,onMounted,ref} from 'vue'
-import {Check,LockKeyhole,X,ChevronRight} from '@lucide/vue'
+import {LockKeyhole,X,ChevronRight} from '@lucide/vue'
 import {fmt,icon} from './model'
 import {estimate,duration,type Product} from './hubEstimate'
 export type Bag={location?:{x:number,y:number},id:string,name:string,items:Record<string,number>}
@@ -38,32 +38,32 @@ const amount=(n:number|null)=>n===null?'—':fmt(n)
 </script>
 <template>
  <dialog ref="dialog" class="hub" :aria-label="tr('HUB-mijlpalen')" @close.stop="$emit('close')" @click.self="dialog?.close()">
-  <div class="sheet">
+  <div class="hub-sheet">
    <div class="heading">
-    <div><small>{{session}} · {{demo?'Demo':stale?tr('Verbinding onderbroken · laatste meting'):tr('Live via FRM')}} {{!demo&&at?new Date(at).toLocaleTimeString(language):''}}</small>
+    <div><small>{{demo?session.replace(/ · Demo$/, ''):session}} · {{demo?'Demo':stale?tr('Verbinding onderbroken · laatste meting'):tr('Live via FRM')}} {{!demo&&at?new Date(at).toLocaleTimeString(language):''}}</small>
      <h2>{{tr('HUB-mijlpalen')}}</h2></div>
     <button :aria-label="tr('Mijlpalen sluiten')" @click="dialog?.close()"><X/></button>
    </div>
    <template v-if="group&&selected">
     <nav :aria-label="tr('Tiers')">
      <button v-for="g in groups" :key="g.tier" :aria-pressed="g===group" @click="choice=preferred(g.list).id">
-      {{tr('Tier')}} {{g.tier}}<small :class="{done:g.count===g.list.length}">{{g.count}} / {{g.list.length}}</small>
+      <span>{{tr('Tier')}} {{g.tier}}</span><small :class="{done:g.count===g.list.length}">{{g.count}} / {{g.list.length}}</small>
      </button>
     </nav>
     <div class="columns">
-     <div class="steps">
+     <div class="milestones" :key="group.tier">
       <button v-for="s in group.list" :key="s.id" :aria-pressed="selected.id===s.id" @click="choice=s.id">
-       <Check v-if="s.done" class="done"/><LockKeyhole v-else-if="s.locked"/><ChevronRight v-else/>
-       <span>{{s.name}}<small>{{tr(status(s))}}</small></span>
+       <span v-if="s.done" class="marker" aria-hidden="true"/><LockKeyhole v-else-if="s.locked"/><ChevronRight v-else/>
+       <span>{{s.name}}<small :class="{done:s.done}">{{tr(status(s))}}</small></span>
       </button>
      </div>
-     <section>
+     <section :key="selected.id">
       <small>{{tr('Tier')}} {{selected.tier}} · {{tr(status(selected))}}</small>
       <h3>{{selected.name}}</h3>
       <p v-if="selected.done" class="done">{{tr('Deze mijlpaal is afgerond.')}}</p>
       <p v-else-if="selected.locked">{{tr('Deze mijlpaal is nog vergrendeld.')}}</p>
       <p v-else-if="selected.costs.length&&selected.costs.every(c=>c.left===0)" class="done">{{tr('Alle materialen zijn ingeleverd.')}}</p>
-      <div class="summary" v-if="!selected.done&&rows.length">
+      <div class="estimate" v-if="!selected.done&&rows.length">
        <strong v-if="!stale||demo">{{tr(eta)}}</strong>
        <label>{{tr('Inventaris')}}
         <select :value="player||bag?.id||''" @change="player=($event.target as HTMLSelectElement).value">
@@ -75,7 +75,7 @@ const amount=(n:number|null)=>n===null?'—':fmt(n)
        </label>
       </div>
       <div class="scroll" v-if="rows.length">
-       <table>
+       <table :class="{finished:selected.done}">
         <thead><tr><th>{{tr('Materiaal')}}</th><th>{{tr('Totaal')}}</th><th>{{tr('Nog inleveren')}}</th>
          <template v-if="!selected.done"><th>{{tr('Opslag')}}</th><th>{{tr('Inventaris')}}</th><th>{{tr('Te maken')}}</th><th>{{tr('Netto/min')}}</th><th>{{tr('Wachttijd')}}</th></template>
         </tr></thead>
@@ -101,21 +101,62 @@ const amount=(n:number|null)=>n===null?'—':fmt(n)
  </dialog>
 </template>
 <style scoped>
-.hub{margin:auto;padding:0;width:min(1200px,96vw);max-height:92dvh;background:#131d2b;color:#edf4ff;border:1px solid #39485c;border-radius:16px;box-shadow:0 20px 70px #0008}
+.hub{
+ margin:auto;padding:0;width:min(1200px,96vw);height:min(760px,92dvh);overflow:hidden;
+ background:#131d2b;color:#edf4ff;border:1px solid #39485c;border-radius:16px;box-shadow:0 20px 70px #0008;
+ --complete:#65e5a0;
+}
 .hub::backdrop{background:#050a12bd;backdrop-filter:blur(4px)}
-.sheet{padding:clamp(12px,3vw,26px)}
-.heading,.item{display:flex;align-items:center;gap:8px}.heading{justify-content:space-between}
-h2,h3{margin:5px 0 12px;font-size:22px}
-small{display:block;color:#a6bad0;font-size:12px;line-height:1.55}.heading small,.hub .done{color:var(--mint)}
-nav{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 20px}
-nav button{display:grid;gap:2px;flex:1;white-space:nowrap;justify-items:center;padding:8px;font-size:13px}
+.hub-sheet{height:100%;padding:clamp(12px,2vw,26px);display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:18px}
+.heading,.item{display:flex;align-items:center;gap:8px;min-width:0}
+.heading{justify-content:space-between}
+.heading>div{min-width:0}
+.heading small{color:var(--mint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+h2,h3{margin:4px 0 0;font-size:22px;overflow-wrap:anywhere}
+small{display:block;color:#a6bad0;font-size:12px;line-height:1.55}
+nav{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+nav button{display:grid;gap:2px;white-space:nowrap;justify-items:center;padding:8px 2px;font-size:13px}
 button[aria-pressed=true]{border-color:var(--amber);color:var(--amber);background:#302b24}
-.columns{display:grid;grid-template-columns:minmax(190px,23%) 1fr;gap:18px}
-.steps{display:grid;gap:6px;align-content:start}.steps button{text-align:left;white-space:normal}
-svg{width:17px;height:17px;flex:none}
-section{padding:18px;border-radius:10px;background:#0e1621;min-width:0}
-table{width:100%;margin:16px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{text-align:right;padding:9px 3px;border-bottom:1px solid #283545}th{font-size:12px;color:#a6bad0}th:first-child,td:first-child{text-align:left}td.need{font-weight:bold;color:var(--amber)}img{width:33px;height:33px;object-fit:contain}
-.summary,.summary label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.summary{justify-content:space-between;color:var(--mint)}.summary label{color:#a6bad0;font-size:13px}.summary select{padding:6px;max-width:180px}.scroll{overflow:auto}.scroll table{min-width:655px}.scroll th{padding:7px}.scroll td{padding:9px 7px}.scroll td:last-child{white-space:nowrap}
-@media(max-width:980px){.columns{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:10px}table{font-size:12px}.item{overflow-wrap:anywhere}}
+button .done,p.done{color:var(--complete)}
+.marker,nav .done::before,p.done::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--complete);margin-right:6px;vertical-align:1px}
+.marker{justify-self:center;margin:0}
+.columns{display:grid;grid-template-columns:minmax(210px,23%) minmax(0,1fr);gap:18px;min-height:0}
+.milestones{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-content:start;overflow:auto;scrollbar-gutter:stable}
+.milestones button{display:grid;grid-template-columns:17px minmax(0,1fr);width:100%;min-height:56px;text-align:left;white-space:normal;overflow-wrap:anywhere;padding:7px 10px}
+svg{width:17px;height:17px}
+section{padding:18px;border-radius:10px;background:#0e1621;min-width:0;overflow:auto;scrollbar-gutter:stable}
+.estimate{display:flex;gap:12px;align-items:center;justify-content:space-between;color:var(--mint);margin:18px 0}
+.estimate strong{font-size:18px}
+.estimate label{display:grid;gap:4px;color:#a6bad0;font-size:13px;flex:0 0 180px}
+.estimate select{width:100%;padding:6px}
+.scroll{overflow:auto;margin:16px 0}
+table{width:100%;min-width:730px;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 5px;border-bottom:1px solid #283545;overflow-wrap:anywhere}
+th{font-size:12px;color:#a6bad0;vertical-align:bottom;hyphens:auto}
+th:first-child,td:first-child{width:23%;text-align:left;padding-left:0}
+th:last-child,td:last-child{width:15%;padding-right:0}
+th:nth-child(3){width:13%}
+.finished{min-width:0}
+.finished th:first-child{width:50%}
+.finished th:nth-child(3){width:25%}
+td.need{font-weight:bold;color:var(--amber)}
+td.done{color:var(--mint)}
+img{width:33px;height:33px;object-fit:contain;flex:none}
+@media(max-width:980px){
+ .hub-sheet{gap:10px}
+ .columns{grid-template-columns:minmax(0,1fr);grid-template-rows:min(24dvh,186px) minmax(0,1fr);gap:10px}
+ .milestones{grid-template-columns:repeat(2,minmax(0,1fr))}
+ section{padding:12px}
+ table{font-size:12px}
+}
+@media(max-width:680px){
+ nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+ nav button{padding:3px 0;font-size:12px}
+ .milestones button{font-size:12px;gap:5px;padding:5px}
+ .estimate{display:grid;grid-template-columns:minmax(0,1fr)}
+ h2,h3{font-size:18px}
+}
+@media(max-height:540px){
+ .hub-sheet{overflow:auto;grid-template-rows:auto auto minmax(350px,1fr)}
+}
 </style>

@@ -2,7 +2,7 @@
 import {tr} from "./i18n"
 import Brand from "./Brand.vue"
 import {computed,ref,onMounted,onUnmounted} from 'vue'
-import {ArrowLeft,Factory,MapPin,Plus,Minus,Maximize2,X,Route,Check,Search} from '@lucide/vue'
+import {ArrowLeft,Factory,MapPin,Plus,Minus,Maximize2,X,Route,Check,Search,Grid3x3} from '@lucide/vue'
 import type {MachineTarget} from './machines'
 import MapFog from './MapFog.vue'
 import {useExploration} from './exploration'
@@ -17,10 +17,15 @@ type Site={id:string,name:string,pin?:Point}
 const props=defineProps<{target?:MachineTarget,saveWorld:World,items:Site[],fromGrid?:boolean,active:string,worldName:string,status:string,layers?:boolean[][]}>()
 const emit=defineEmits<{layers:[v:boolean[][]],back:[],open:[id:string],pin:[p?:Point,id?:string]}>()
 const preference=defineModel<MapLayer>('mapLayer')
+const fallback=ref<MapLayer>()
+const gridVisible=ref(true)
 const layer=computed<MapLayer>({
- get:()=>preference.value===''||preference.value==='gameLayer'?preference.value:'realisticLayer',
- set:value=>{preference.value=value}
+ get:()=>fallback.value??(preference.value===''||preference.value==='gameLayer'?preference.value:'realisticLayer'),
+ set:value=>{fallback.value=undefined;preference.value=value}
 })
+function unavailable(){
+ fallback.value=fallback.value!==undefined?'':layer.value==='realisticLayer'?'gameLayer':'realisticLayer'
+}
 const current=computed(()=>props.items.find(f=>f.id===props.active)!)
 const names=['Onzuiver','Normaal','Puur']
 const colors=['#eddaae','#86c7ff','#f99e68','#ffdc4c','#d4cafa','#8f9cf5','#ede545','#ef9174','#ffa3dd','#80e78c','#ce88ff','#90ede7','#aaa6ff','#4fb0ee','#e8f4fc']
@@ -78,11 +83,14 @@ const selected=ref<typeof all[number]>()
 const placing=ref(props.saveWorld.role!=='viewer'&&!!props.fromGrid&&!current.value.pin),roads=ref(false)
 const board=ref<HTMLElement>(),w=ref(1),h=ref(1)
 const focus=ref({x:49935,y:56030}),scale=ref(.001)
+// Multiples of an 8 m foundation, anchored at the world origin in centimetres.
+const gridMeters=computed(()=>8*2**Math.max(0,Math.ceil(Math.log2(36/(800*scale.value)))))
+const cell=computed(()=>gridMeters.value*100*scale.value)
 const sx=(x:number)=>(x-focus.value.x)*scale.value+w.value/2
 const sy=(y:number)=>(y-focus.value.y)*scale.value+h.value/2
 function fit(){
- focus.value={x:54250,y:-17500}
- scale.value=Math.min(w.value/840000,h.value/775000)
+ focus.value={x:54250,y:-2674}
+ scale.value=Math.min(w.value/810000,h.value/810000)
 }
 function zoom(f:number,x=w.value/2,y=h.value/2){
  const next=Math.max(.00025,Math.min(.06,scale.value*f))
@@ -193,13 +201,19 @@ const distance=computed(()=>{const a=current.value.pin,b=selected.value;return a
 <button v-if="current.pin&&discovered(current.pin)" @click="focus={...current.pin};scale=.004">{{tr('Centreren')}}</button>
 <button v-if="current.pin&&saveWorld.role!=='viewer'" @click="emit('pin',undefined)">{{tr('Pin wissen')}}</button>
 <select v-model="layer" :aria-label="tr('Kaartlaag')" style="width:auto;margin:0"><option value="realisticLayer">{{tr('Terrein')}}</option><option value="gameLayer">{{tr('Reliëf')}}</option><option value="">{{tr('Schema')}}</option></select>
+<button :class="{on:gridVisible}" :aria-pressed="gridVisible" @click="gridVisible=!gridVisible"><Grid3x3/>{{tr('Wereldraster')}} {{gridVisible?gridMeters+' m':''}}</button>
 <button :class="{on:roads}" @click="roads=!roads"><Route/>{{tr('Wegen')}}</button></div>
 <main class="map" ref="board" :class="{placing}" @wheel.prevent="wheel" @pointerdown="down" @pointermove="pan" @lostpointercapture="start=undefined" @pointerup="start=undefined">
-<Terrain v-if="layer" :focus="focus" :w="w" :h="h" :layer="layer" :scale="scale"/>
+<Terrain v-if="layer" :key="layer" :focus="focus" :w="w" :h="h" :layer="layer" :scale="scale" @unavailable="unavailable"/>
 <svg style="position:relative" width="100%" height="100%">
- <defs><pattern id="grid" :width="50000*scale" :height="50000*scale" :x="sx(0)" :y="sy(0)" patternUnits="userSpaceOnUse"><path :d="'M0 '+50000*scale+'V0H'+50000*scale" fill="none" stroke="#698394" stroke-opacity=".23"/></pattern></defs>
+ <defs><pattern id="world-grid" :width="cell" :height="cell" :x="sx(0)" :y="sy(0)" patternUnits="userSpaceOnUse">
+  <path :d="'M.5 '+cell+'V.5H'+cell" fill="none" stroke="#e0f3ff" stroke-opacity=".24"/>
+ </pattern></defs>
  <polygon v-if="!layer" :points="line(world.border)" :transform="'translate('+sx(0)+' '+sy(0)+') scale('+scale+')'" fill="#172e39" stroke="#527988" vector-effect="non-scaling-stroke"/>
- <rect v-if="!layer" width="100%" height="100%" fill="url(#grid)"/>
+ <g v-if="gridVisible" pointer-events="none">
+  <rect width="100%" height="100%" fill="url(#world-grid)"/>
+  <path :d="'M'+sx(0)+' 0V'+h+'M0 '+sy(0)+'H'+w" stroke="#ffbf69" stroke-opacity=".6"/>
+ </g>
  <g v-if="roads" :transform="'translate('+sx(0)+' '+sy(0)+') scale('+scale+')'">
  <polyline v-for="(r,i) in world.roads" :key="i" :points="line(r)" fill="none" stroke="#60828c" stroke-opacity=".55" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
  </g>
@@ -226,6 +240,7 @@ const distance=computed(()=>{const a=current.value.pin,b=selected.value;return a
 <FleetLayer ref="fleet" :target="pendingTarget" @located="pendingTarget=undefined" :discovered="discovered" @arrival="arrival" :world="saveWorld" :scale="scale" :width="w" :height="h" @inspect="focus={x:$event.x,y:$event.y};scale=Math.min(.06,Math.max(scale*2,.03))" :sx="sx" :sy="sy" :placing="placing" @select="selected=undefined" @center="focus={...$event};scale=Math.max(scale,.004)"/>
 <div class="tools" @pointerdown.stop><button :aria-label="tr('Inzoomen')" @click="zoom(1.5)"><Plus/></button><button :aria-label="tr('Uitzoomen')" @click="zoom(1/1.5)"><Minus/></button><button :aria-label="tr('Hele kaart')" @click="fit"><Maximize2/></button></div>
 <div class="scale" :style="{width:scaleBar*100*scale+'px'}">{{scaleBar}} m</div>
+<button v-if="fallback!==undefined" class="map-retry" @pointerdown.stop @click="fallback=undefined">{{tr('Kaartlaag ontbreekt · Opnieuw proberen')}}</button>
 <div class="hint" v-if="placing&&(full||points.length)">{{tr('Klik op de locatie van je fabriek')}}</div>
 <div class="detail" v-if="selected" @pointerdown.stop>
 <button style="float:right" :aria-label="tr('Sluiten')" @click="selected=undefined"><X/></button>
@@ -279,5 +294,7 @@ a{color:#96acbe;padding:4px 0;font-size:12px}
 .hint{top:12px;left:50%;transform:translateX(-50%);background:#152433;border-radius:8px;padding:12px;color:var(--amber)}
 .detail{bottom:20px;right:20px;padding:18px;background:#101c29;border:1px solid #405469;border-radius:12px;width:272px;box-shadow:0 6px 24px #0005}
 .detail strong{font-size:17px}.detail button{padding:6px;margin-top:8px}
-.metrics{gap:9px;padding:10px 16px}.metrics strong{margin-right:auto}
+.metrics{gap:9px;padding:10px 16px;overflow-x:auto}.metrics strong{margin-right:auto}
+.metrics button{white-space:nowrap;flex:none}
+.map-retry{position:absolute;left:16px;bottom:60px;font-size:12px;color:var(--amber);z-index:3}
 </style>
