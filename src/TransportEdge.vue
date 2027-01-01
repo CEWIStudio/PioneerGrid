@@ -39,7 +39,7 @@ const badge=computed(()=>{
 <template>
  <BaseEdge :class="{bottleneck:traffic?.limited}" :id="id" :path="path[0]" :style="{stroke:color,strokeWidth:2}" :interaction-width="22"/>
  <g v-if="!drag" :data-belt="id" class="belt-label" :class="{blocked:traffic?.limited}" :transform="'translate('+badge.x+' '+badge.y+')'">
-  <title>{{item}} · {{traffic?traffic.name+' '+label+' · '+fmt(traffic.actual)+' / '+fmt(traffic.capacity)+' '+traffic.unit:tr('Geen doorvoer berekend')}} {{tr('· Klik om te wijzigen')}}</title>
+  <title>{{item}} · {{traffic?tr(traffic.name)+' '+label+' · '+fmt(traffic.actual)+' / '+fmt(traffic.capacity)+' '+tr(traffic.unit):tr('Geen doorvoer berekend')}} {{tr('· Klik om te wijzigen')}}</title>
   <line v-if="badge.dx||badge.dy" :x2="badge.dx" :y2="badge.dy" :stroke="color" opacity=".7" stroke-dasharray="2 2"/>
   <text v-if="branch&&traffic" y="23" text-anchor="middle" fill="#d2e8eb" stroke="#101620" stroke-width="4" paint-order="stroke">{{fmt(traffic.actual)}}/min</text>
   <rect :x="-Math.max(20,label.length*3.5+5)" y="-10" :width="Math.max(40,label.length*7+10)" height="20" rx="6" fill="#101c29" :stroke="color"/>

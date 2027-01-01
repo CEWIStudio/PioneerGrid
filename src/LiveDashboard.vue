@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {tr,language} from "./i18n"
+import {messageText,tr,language} from "./i18n"
 import Brand from "./Brand.vue"
 import {journeyKey} from './journeys'
 import Insight from './Insight.vue'
@@ -166,10 +166,10 @@ const warnings=computed(()=>{
  if(!d)return []
  const messages:string[]=[]
  for(const g of d.grids??[]){
-  if(g.trip)messages.push('Net '+g.id+' · zekering uitgevallen')
-  else if(g.used>g.capacity)messages.push('Net '+g.id+' · verbruik boven capaciteit')
+  if(g.trip)messages.push(messageText('Net {id} · zekering uitgevallen',{id:g.id}))
+  else if(g.used>g.capacity)messages.push(messageText('Net {id} · verbruik boven capaciteit',{id:g.id}))
  }
- if(d.derailed)messages.push('Ontspoorde treinen · '+d.derailed)
+ if(d.derailed)messages.push(tr('Ontspoorde treinen')+' · '+d.derailed)
  return messages
 })
 const hubOpen=ref(false),tierStale=ref(false)
@@ -218,17 +218,17 @@ onUnmounted(()=>{recording.value='';close()})
    <button @click="panel?.close();$emit('map')"><MapPinned/>{{tr('Wereldkaart')}}</button>
    <button :aria-pressed="historyOpen" @click="historyOpen=!historyOpen">{{historyOpen?(demo?tr('Demo-overzicht'):tr('Live overzicht')):tr('Trends')}}</button>
    <button v-if="!historyOpen" :aria-pressed="editing" @click="customize"><PanelsTopLeft/>{{editing?tr('Indelen afronden'):tr('Indelen')}}</button>
-   <button :disabled="!!recording" :title="recording?'Stop eerst de registratie om een demo te starten':undefined" :aria-pressed="demo" @click="switchMode">{{demo?tr('Demo stoppen'):'Demo'}}</button>
+   <button :disabled="!!recording" :title="recording?tr('Stop eerst de registratie om een demo te starten'):undefined" :aria-pressed="demo" @click="switchMode">{{demo?tr('Demo stoppen'):tr('Demo')}}</button>
    <span v-if="data">{{data.session}}
     <button v-if="demo" class="tier" @click="openHub()">{{tr('Tier 6 · demo ▾')}}</button>
-    <button v-else-if="liveTier&&liveTier.session===data.session" class="tier" @click="openHub()" aria-haspopup="dialog" :title="'Hoogste toegankelijke tier via FRM · '+liveTier.done+' van '+liveTier.total+' mijlpalen afgerond'">{{tr('t/m Tier')}} {{liveTier.tier}} {{tierStale?'!':'▾'}}</button>
+    <button v-else-if="liveTier&&liveTier.session===data.session" class="tier" @click="openHub()" aria-haspopup="dialog" :title="messageText('Hoogste toegankelijke tier via FRM · {done} van {total} mijlpalen afgerond',{done:liveTier.done,total:liveTier.total})">{{tr('t/m Tier')}} {{liveTier.tier}} {{tierStale?'!':'▾'}}</button>
     <small v-else-if="world.progress.tier>=0&&world.name===data.session" class="tier">{{tr('Tier')}} {{world.progress.tier}} {{tr('· planner')}}</small>
    </span>
    <span v-if="data?.playSeconds!=null" class="playtime" :title="tr('Totale speeltijd van deze wereld')">
     <Clock3 aria-hidden="true"/>{{tr('Speeltijd')}} <b>{{playtime(data.playSeconds)}}</b>
     <em v-if="offline">{{tr('Laatste meting')}}</em><em v-else-if="data.paused">{{tr('Gepauzeerd')}}</em>
    </span>
-   <small role="status">{{demo?tr('Demomodus'):offline?(data?tr('Verbinding verbroken · laatste meting'):tr('Niet verbonden')):busy?tr('Ophalen…'):'Live'}} {{data?new Date(data.at).toLocaleTimeString(language):''}}</small>
+   <small role="status">{{demo?tr('Demomodus'):offline?(data?tr('Verbinding verbroken · laatste meting'):tr('Niet verbonden')):busy?tr('Ophalen…'):tr('Live')}} {{data?new Date(data.at).toLocaleTimeString(language):''}}</small>
    <button :disabled="busy" :aria-label="tr('Nu vernieuwen')" @click="refresh"><RefreshCw/></button>
    <button :aria-label="tr('Dashboard sluiten')" @click="panel?.close()"><X/></button>
   </div>
@@ -236,7 +236,7 @@ onUnmounted(()=>{recording.value='';close()})
   <div class="record" v-else-if="historyOpen&&(data||notice)">
    <span>{{world.name}} · {{recording?tr('Trendopslag actief voor ')+recording:tr('Trendopslag uit')}}</span>
    <button v-if="data" :disabled="offline&&!recording" @click="toggleRecord">{{recording?tr('Registratie stoppen'):tr('Metingen opslaan')}}</button>
-   <small>{{notice||tr('Stroom per 10 seconden · Producten per minuut · Ook tijdens het plannen in deze wereld')}}</small>
+   <small>{{tr(notice)||tr('Stroom per 10 seconden · Producten per minuut · Ook tijdens het plannen in deze wereld')}}</small>
   </div>
   <div v-if="historyOpen" class="body"><Trends :key="String(demo)" :demo="demo" :world="world.id" :session="data?.session" :updated="demo?data!.at:saved"/></div>
   <div v-else class="stage" :class="{disconnected:blocked}">
@@ -250,7 +250,7 @@ onUnmounted(()=>{recording.value='';close()})
     <code>/frm http start</code>
     <button :disabled="busy" @click="refresh">{{busy?tr('Verbinden…'):tr('Opnieuw verbinden')}}</button>
    </div>
-   <div v-if="data?.missing.length" class="alert">{{tr('Ontbrekende gegevens ·')}} {{data.missing.join(' · ')}}</div>
+   <div v-if="data?.missing.length" class="alert">{{tr('Ontbrekende gegevens ·')}} {{data.missing.map(label=>tr(label)).join(' · ')}}</div>
    <WidgetBoard v-model="world.widgets" :editing="editing" :status="status" @finish="editing=false">
     <template #made><div class="card kpi"><small><Zap/>{{tr('Opwekking')}}</small><strong class="generation">{{power?fmt(power.made)+' MW':'— MW'}}</strong></div></template>
     <template #used><div class="card kpi"><small>{{tr('Verbruik')}}</small><strong class="consumption">{{power?fmt(power.used)+' MW':'— MW'}}</strong></div></template>
@@ -311,8 +311,8 @@ onUnmounted(()=>{recording.value='';close()})
     <tbody><tr v-for="p in products" :key="p.name"><td>{{p.name}}</td><td>{{fmt(p.stock)}}</td></tr></tbody></table>
     <div v-else class="goods">
      <div v-for="p in visible" :key="p.name" class="good" :class="{short:!partial&&state(p)==='Tekort'}">
-      <div class="product"><img :src="icon(p.name)" alt="" @error="($event.target as HTMLImageElement).hidden=true"><strong>{{p.name}}</strong><small>{{transport(p.name).unit}}</small></div>
-      <b :class="{generation:!partial&&state(p)==='Overschot',bad:!partial&&state(p)==='Tekort'}">{{partial?tr('Onbekend'):state(p)==='In balans'?tr('In balans'):state(p)+' '+fmt(Math.abs(p.made-p.used))}}</b>
+      <div class="product"><img :src="icon(p.name)" alt="" @error="($event.target as HTMLImageElement).hidden=true"><strong>{{p.name}}</strong><small>{{tr(transport(p.name).unit)}}</small></div>
+      <b :class="{generation:!partial&&state(p)==='Overschot',bad:!partial&&state(p)==='Tekort'}">{{partial?tr('Onbekend'):state(p)==='In balans'?tr('In balans'):tr(state(p))+' '+fmt(Math.abs(p.made-p.used))}}</b>
       <div class="numbers"><span>{{tr('Productie')}} <strong>{{fmt(p.made)}}</strong></span><span>{{tr('Maximum')}} <strong>{{fmt(p.max)}}</strong></span><span>{{tr('Verbruik')}} <strong>{{fmt(p.used)}}</strong></span></div>
       <div class="bar" :title="tr('Productie ten opzichte van maximum')"><i :style="{width:(p.max?Math.min(100,p.made/p.max*100):0)+'%'}"></i></div>
      </div>

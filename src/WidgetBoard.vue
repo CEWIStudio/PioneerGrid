@@ -131,13 +131,13 @@ function width(i:number,event:Event){
    <div v-if="editing" class="editbar" @pointerdown="begin($event,i)">
     <GripVertical/><strong>{{tr(title(w.id))}}</strong>
     <div class="actions-row">
-     <button :disabled="i===0" :aria-label="title(w.id)+' eerder'" @click="move(i,i-1)"><ArrowLeft/></button>
-     <button :disabled="i===list.length-1" :aria-label="title(w.id)+' later'" @click="move(i,i+1)"><ArrowRight/></button>
-     <select :aria-label="'Breedte '+title(w.id)" :value="w.width" @change="width(i,$event)">
+     <button :disabled="i===0" :aria-label="tr(title(w.id))+tr(' eerder')" @click="move(i,i-1)"><ArrowLeft/></button>
+     <button :disabled="i===list.length-1" :aria-label="tr(title(w.id))+tr(' later')" @click="move(i,i+1)"><ArrowRight/></button>
+     <select :aria-label="tr('Breedte ')+tr(title(w.id))" :value="w.width" @change="width(i,$event)">
       <option v-for="size in widths" :key="size" :value="size">{{Math.round(100*size/12)}}%</option>
      </select>
      <button :aria-label="tr('Dupliceren')+' · '+tr(title(w.id))" :title="tr('Dupliceren')" @click="add(w,i+1)"><Copy/></button>
-     <button :disabled="list.length===1" :aria-label="title(w.id)+' verbergen'" @click="saved=list.filter(a=>keyOf(a)!==keyOf(w))"><X/></button>
+     <button :disabled="list.length===1" :aria-label="tr(title(w.id))+tr(' verbergen')" @click="saved=list.filter(a=>keyOf(a)!==keyOf(w))"><X/></button>
     </div>
    </div>
    <slot :name="w.id" :widget="w" :update="(patch:Pick<Widget,'tab'|'query'|'balance'>)=>update(i,patch)" :filter="(field:'machine'|'state',value:string)=>filter(i,field,value)"/>

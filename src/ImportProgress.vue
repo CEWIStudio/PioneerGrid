@@ -34,7 +34,7 @@ const rows=computed(()=>['HUB','MAM','FICSMAS','Alternatieven'].map((name,i)=>({
    <button :aria-expanded="showLive" @click="showLive=!showLive"><Radio/>{{tr('Live via FRM')}}</button>
   </div>
   <div v-if="(showLive&&!(busy||preview||active))||mode==='live'&&(busy||preview||active||error)" class="frm" :class="{connected:mode==='live'&&(preview||active)&&!error}">
-   <h3><Radio/> {{mode==='live'&&error?(error.startsWith(tr('Andere'))?tr('Volgen gestopt'):tr('FRM niet bereikbaar of geen actieve wereld')):mode==='live'&&(preview||active)?tr('FRM verbonden'):tr('Live monitoring vereist FICSIT Remote Monitoring')}}</h3>
+   <h3><Radio/> {{mode==='live'&&error?(error.startsWith('Andere spelsessie')?tr('Volgen gestopt'):tr('FRM niet bereikbaar of geen actieve wereld')):mode==='live'&&(preview||active)?tr('FRM verbonden'):tr('Live monitoring vereist FICSIT Remote Monitoring')}}</h3>
    <template v-if="!active&&!preview||error">
     <ol>
      <li>{{tr('Installeer of activeer')}} <b>FICSIT Remote Monitoring (FRM)</b> {{tr('in je actieve modprofiel.')}}</li>
@@ -48,10 +48,10 @@ const rows=computed(()=>['HUB','MAM','FICSMAS','Alternatieven'].map((name,i)=>({
   </div>
   <p v-if="busy" role="status">{{tr('Voortgang lezen…')}}</p>
   <p v-if="error" role="alert">{{tr(error)}}</p>
-  <p v-if="active||status" role="status"><em v-if="active">{{mode==='auto'?'Autosaves':'Live'}} · {{active}}</em> {{tr(status)}}</p>
+  <p v-if="active||status" role="status"><em v-if="active">{{mode==='auto'?tr('Autosaves'):tr('Live')}} · {{active}}</em> {{tr(status)}}</p>
   <div v-if="preview">
    <h3>{{preview.session}} → {{world}}</h3>
-   <div class="comparison"><div v-for="r in rows" :key="r.name"><small>{{r.name}}</small>{{r.old}} → {{r.value}}</div></div>
+   <div class="comparison"><div v-for="r in rows" :key="r.name"><small>{{tr(r.name)}}</small>{{r.old}} → {{r.value}}</div></div>
    <label><input type="checkbox" v-model="replace"> {{tr('Bestaande voortgang eenmalig vervangen, ook als vinkjes verdwijnen')}}</label>
    <p>{{replace?tr('Je huidige selectie wordt vervangen.'):tr('Alleen nieuwe vrijgaven worden toegevoegd.')}} {{tr('Vrij plannen gaat uit.')}}</p>
    <button class="apply" @click="confirm">{{mode==='file'?tr('Voortgang toepassen'):tr('Toepassen en volgen')}}</button>

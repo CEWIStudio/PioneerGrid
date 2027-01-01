@@ -17,11 +17,11 @@ export async function api(path:string,body?:object,method=body?'POST':'GET',worl
  if(!r.ok)throw Object.assign(Error(data.error||'Server niet beschikbaar.'),{status:r.status})
  return data
 }
-export function entry(raw:string):Entry{
- return {id:crypto.randomUUID(),raw,name:raw?JSON.parse(raw).name:'IJzerproductie'}
+export function entry(raw:string,defaultName='IJzerproductie'):Entry{
+ return {id:crypto.randomUUID(),raw,name:raw?JSON.parse(raw).name:defaultName}
 }
-export function newWorld(name:string,legacy=false):World{
- const first=entry(legacy?localStorage.getItem('pioneergrid.editor.v1')||'':'')
+export function newWorld(name:string,legacy=false,defaultName='IJzerproductie'):World{
+ const first=entry(legacy?localStorage.getItem('pioneergrid.editor.v1')||'':'',defaultName)
  const saved=legacy&&JSON.parse(localStorage.getItem('pioneergrid.factories.v2')||'null')
  const progress=legacy&&JSON.parse(localStorage.getItem('pioneergrid.progress.v1')||'null')
  return {id:crypto.randomUUID(),name,progress:progress||{tier:-1,alts:[]},items:saved?.items||[first],active:saved?.active||first.id}

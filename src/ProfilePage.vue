@@ -59,7 +59,7 @@ function save(){
      <div v-for="w in profile.worlds" :key="w.id">
      <button class="save" :class="{active:w.id===profile.active}" @click="emit('open',w.id)">
       <span><strong>{{w.name}}</strong><em v-if="w.role"> {{tr('· Gedeeld door')}} {{w.owner}}</em> <em v-if="online===w.id">{{tr('Online')}}</em> <em v-if="w.id===profile.active">{{tr('Actief')}}</em>
-       <small>{{w.progress.tier<0?tr('Vrij plannen'):summary(w.progress)}} · {{w.items.length}} {{w.items.length===1?tr('fabriek'):tr('fabrieken')}} · {{w.mapLayer===''?tr('Schema'):w.mapLayer==='gameLayer'?tr('Reliëf'):tr('Terrein')}}</small>
+       <small>{{w.progress.tier<0?tr('Vrij plannen'):summary(w.progress,tr)}} · {{w.items.length}} {{w.items.length===1?tr('fabriek'):tr('fabrieken')}} · {{w.mapLayer===''?tr('Schema'):w.mapLayer==='gameLayer'?tr('Reliëf'):tr('Terrein')}}</small>
        <span class="sites">{{w.items.map(f=>f.name||tr('Naamloos')).join(' · ')}}</span>
       </span><ArrowRight/>
      </button>

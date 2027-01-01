@@ -21,18 +21,18 @@ const fallback=new Map([
  ['Reanimated SAM','9-1'],['SAM Fluctuator','9-1']
 ])
 export const fromResearch=(name:string)=>source.get(name)
-export function requirement(p:Progress,r:{name:string,step:string,alt?:boolean,machine:string},machineStep:string){
+export function requirement(p:Progress,r:{name:string,step:string,alt?:boolean,machine:string},machineStep:string,translate=(key:string)=>key){
  if(p.tier<0)return ''
  const node=source.get(r.name)
  if(node){
   const hub=fallback.get(r.name)
-  if(!knows(p,node.id)&&!(hub&&hasStep(p,hub)))return node.group+' · '+node.name+(hub?' of '+stepName(hub):'')
+  if(!knows(p,node.id)&&!(hub&&hasStep(p,hub)))return node.group+' · '+node.name+(hub?' '+translate('of')+' '+stepName(hub):'')
  }else if(!hasStep(p,r.step))return stepName(r.step)
  const machineNode=source.get(r.machine)
  if(machineNode){
   if(!knows(p,machineNode.id))return machineNode.name
  }else if(!hasStep(p,machineStep))return stepName(machineStep)
- if(r.alt&&!node&&!p.alts.includes(r.name)&&!(r.name==='Distilled Silica'&&p.alts.includes('Quartz Purification')))return 'Alternatief recept'
+ if(r.alt&&!node&&!p.alts.includes(r.name)&&!(r.name==='Distilled Silica'&&p.alts.includes('Quartz Purification')))return translate('Alternatief recept')
  return ''
 }
 

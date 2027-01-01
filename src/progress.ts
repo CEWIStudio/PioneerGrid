@@ -10,11 +10,11 @@ export function hasStep(p:Progress|number,id:string){
  if(typeof p!=='number'&&p.milestones)return p.milestones.includes(id)
  return Number(id.split('-')[0])<=tier
 }
-export function summary(p:Progress){
- if(p.tier<0)return 'Alles'
- if(!p.milestones)return 'Tier '+p.tier
+export function summary(p:Progress,translate=(key:string)=>key){
+ if(p.tier<0)return translate('Alles')
+ if(!p.milestones)return translate('Tier')+' '+p.tier
  const partial=steps.some(s=>p.milestones!.includes(s.id)!==(s.tier<=p.tier))
- return partial?p.milestones.length+'/'+steps.length:'Tier '+p.tier
+ return partial?p.milestones.length+'/'+steps.length:translate('Tier')+' '+p.tier
 }
 export const transportStep=(fluid:boolean,mk:number)=>(fluid?['3-1','6-4']:['0-4','2-5','4-2','5-3','7-3','9-5'])[mk-1]
 export const stepName=(id:string)=>steps.find(s=>s.id===id)?.name??id

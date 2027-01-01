@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {tr} from "./i18n"
+import {messageText,tr} from "./i18n"
 import {computed,ref} from 'vue'
 import {UsersRound} from '@lucide/vue'
 import {api,type World} from './account'
@@ -13,7 +13,7 @@ const manage=computed(()=>owner.value===props.user||props.world?.role==='admin')
 const list=computed(()=>props.roster.filter(m=>props.world?m.owner===owner.value&&m.world===id.value:m.member===props.user&&!m.accepted))
 async function send(action:string,m?:Member,newRole?:string){
  if(busy.value||props.pending)return
- if(['leave','remove'].includes(action)&&!confirm(action==='leave'?'Deze gedeelde wereld verlaten?':'Toegang of uitnodiging voor '+m?.member+' intrekken?'))return
+ if(['leave','remove'].includes(action)&&!confirm(action==='leave'?tr('Deze gedeelde wereld verlaten?'):messageText('Toegang of uitnodiging voor {name} intrekken?',{name:m?.member??''})))return
  busy.value=true
  error.value=''
  try{
@@ -48,7 +48,7 @@ async function send(action:string,m?:Member,newRole?:string){
   <div class="line" v-for="m in list" :key="m.member">
    <span>{{m.member}} · {{m.accepted?tr('Lid'):tr('Uitgenodigd')}}</span>
    <template v-if="owner===user||manage&&m.role!=='admin'">
-    <select :key="m.role" :aria-label="'Rol van '+m.member" :disabled="pending||busy" :value="m.role" @change="send('role',m,($event.target as HTMLSelectElement).value)">
+    <select :key="m.role" :aria-label="tr('Rol van ')+m.member" :disabled="pending||busy" :value="m.role" @change="send('role',m,($event.target as HTMLSelectElement).value)">
      <option value="viewer">{{tr('Kijker')}}</option><option value="editor">{{tr('Speler')}}</option><option v-if="owner===user" value="admin">{{tr('Beheerder')}}</option>
     </select>
     <button :disabled="pending||busy" @click="send('remove',m)">{{tr('Intrekken')}}</button>

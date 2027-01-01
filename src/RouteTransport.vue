@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {tr,language} from "./i18n"
+import {messageText,transportLabel,tr,language} from "./i18n"
 import JourneyPanel from './JourneyPanel.vue'
 import {computed,ref} from 'vue'
 import {api,type World,type DroneTime} from './account'
@@ -17,7 +17,7 @@ async function loadTimes(){
  try{
   const result=await api('drone-times',undefined,'GET',props.world)
   stations.value=result.trips
-  message.value=result.trips.length?'Kies de dronehaven in '+result.session:'Geen gemeten retourtijden in '+result.session+'. Laat de drone eerst enkele ritten maken.'
+  message.value=result.trips.length?messageText('Kies de dronehaven in {session}',{session:result.session}):messageText('Geen gemeten retourtijden in {session}. Laat de drone eerst enkele ritten maken.',{session:result.session})
  }catch(e){message.value=(e as Error).message}
  finally{busy.value=false}
 }
@@ -40,15 +40,15 @@ function numberField(e:Event,key:'lanes'|'vehicles'|'minutes'|'wagons'|'station'
  <div class="freight">
  <label>{{tr('Vervoer')}}
  <select :aria-label="tr('Vervoer')" :value="route.mode??'auto'" @change="route.mode=($event.target as HTMLSelectElement).value as Route['mode']">
- <option value="auto">{{tr('Automatisch ·')}} {{spec.name}}</option>
- <option value="belt">{{spec.name}}</option>
+ <option value="auto">{{tr('Automatisch ·')}} {{tr(spec.name)}}</option>
+ <option value="belt">{{tr(spec.name)}}</option>
  <option value="truck">{{spec.fluid?tr('Tankwagen'):tr('Vrachtwagen')}}</option>
  <option value="train">{{tr('Trein')}}</option>
  <option v-if="!spec.fluid" value="drone">{{tr('Drone')}}</option>
  </select></label>
  <template v-if="route.mode==='belt'">
  <label>{{tr('Type')}}<select :value="route.tier??1" @change="route.tier=Number(($event.target as HTMLSelectElement).value)">
- <option v-for="(v,i) in spec.rates" :key="i" :value="i+1">Mk.{{i+1}} · {{fmt(v)}} {{spec.unit}}</option>
+ <option v-for="(v,i) in spec.rates" :key="i" :value="i+1">Mk.{{i+1}} · {{fmt(v)}} {{tr(spec.unit)}}</option>
  </select></label>
  <label>{{tr('Parallelle')}} {{spec.fluid?tr('leidingen'):tr('banden')}}<input type="number" min="1" max="9999" :value="route.lanes??1" @change="numberField($event,'lanes')"></label>
  </template>
@@ -56,7 +56,7 @@ function numberField(e:Event,key:'lanes'|'vehicles'|'minutes'|'wagons'|'station'
  <label>{{tr('Aantal')}} {{route.mode==='train'?tr('treinen'):route.mode==='drone'?'drones':tr('wagens')}}<input type="number" min="1" max="999" :value="route.vehicles??1" @change="numberField($event,'vehicles')"></label>
  <label v-if="route.mode==='train'">{{tr('Wagons per trein voor dit product')}}<input type="number" min="1" max="999" :value="route.wagons??1" @change="numberField($event,'wagons')"></label>
  <div class="journey">
- <strong>{{timing.source}} · {{timing.minutes?fmt(timing.minutes)+' min':tr('geen retourtijd')}}</strong>
+ <strong>{{tr(timing.source)}} · {{timing.minutes?fmt(timing.minutes)+' min':tr('geen retourtijd')}}</strong>
  <small v-if="timing.distance!==null">{{fmt(Math.round(timing.distance))}} {{tr('m hemelsbreed')}}</small>
  <small v-if="timing.sample">{{timing.sample.station}} → {{timing.sample.destination}} · {{timing.sample.session}} {{tr('· opgehaald')}} {{new Date(timing.sample.at).toLocaleString(language)}}</small>
  <small v-if="timing.estimate&&timing.defaults">{{tr('Kaartschatting')}} {{fmt(timing.estimate)}} {{tr('min bij')}} {{timing.defaults.speed}} {{tr('km/u,')}} {{fmt(timing.defaults.factor)}}{{tr('× de afstand en')}} {{timing.defaults.stops}} {{tr('s voor beide stops.')}}</small>
@@ -81,17 +81,17 @@ function numberField(e:Event,key:'lanes'|'vehicles'|'minutes'|'wagons'|'station'
  </template>
  </div>
  <label>{{tr('Retourtijd in minuten · handmatig')}}<input type="number" min="0.01" step="any" :value="route.minutes" :placeholder="tr('Inclusief laden en lossen')" @change="numberField($event,'minutes')"></label>
- <small>{{tr('Per volle rit ·')}} {{fmt(trip.cargo)}} {{spec.fluid?'m³':'st'}}<template v-if="!spec.fluid"> ({{trip.slots*trip.wagons}} × {{trip.stack}})</template></small>
- <label>{{tr('Stationlimiet in')}} {{spec.unit}}<input type="number" min="0" step="any" :value="route.station" :placeholder="tr('Optioneel')" @change="numberField($event,'station')"></label>
+ <small>{{tr('Per volle rit ·')}} {{fmt(trip.cargo)}} {{spec.fluid?'m³':tr('st')}}<template v-if="!spec.fluid"> ({{trip.slots*trip.wagons}} × {{trip.stack}})</template></small>
+ <label>{{tr('Stationlimiet in')}} {{tr(spec.unit)}}<input type="number" min="0" step="any" :value="route.station" :placeholder="tr('Optioneel')" @change="numberField($event,'station')"></label>
  <small>{{tr('Gebruik de laagste doorvoer van beide stations, inclusief stilstand. Zonder limiet telt alleen het voertuig.')}}</small>
  </template>
  <div class="check" :class="{short:trip.limited}">
- <span>{{tr('Te vervoeren')}} <b>{{fmt(trip.required)}} {{spec.unit}}</b></span>
- <span>{{tr('Capaciteit')}} <b>{{trip.capacity===null?tr('Onbekend'):fmt(trip.capacity)+' '+spec.unit}}</b></span>
+ <span>{{tr('Te vervoeren')}} <b>{{fmt(trip.required)}} {{tr(spec.unit)}}</b></span>
+ <span>{{tr('Capaciteit')}} <b>{{trip.capacity===null?tr('Onbekend'):fmt(trip.capacity)+' '+tr(spec.unit)}}</b></span>
  <template v-if="trip.capacity===null">{{tr('Vul de retourtijd in.')}} {{trip.stationLimited?tr('Het station begrenst de aanvoer.'):tr('De voertuigcapaciteit telt nog niet mee.')}}</template>
- <template v-else-if="trip.limited">{{tr('Tekort')}} {{fmt(trip.required-trip.capacity)}} {{spec.unit}}.
+ <template v-else-if="trip.limited">{{tr('Tekort')}} {{fmt(trip.required-trip.capacity)}} {{tr(spec.unit)}}.
  <template v-if="trip.stationLimited">{{tr('Verhoog de stationlimiet.')}}</template>
- <template v-else>{{tr('Minimaal')}} {{trip.needed}} × {{trip.name.replace(/^\d+× /,'')}} {{tr('nodig.')}}</template></template>
+ <template v-else>{{tr('Minimaal')}} {{trip.needed}} × {{transportLabel(trip.name).replace(/^\d+× /,'')}} {{tr('nodig.')}}</template></template>
  <template v-else>{{trip.required?tr('Capaciteit voldoende'):tr('Geen geplande aanvoer')}}</template>
  </div>
  <small v-if="trip.locked" class="warn">{{tr('Nog niet vrijgespeeld in deze save.')}}</small>

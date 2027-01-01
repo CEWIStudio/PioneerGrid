@@ -101,8 +101,8 @@ const updates=window.setInterval(()=>{
  if(!document.hidden)void (step.value==='account'||step.value==='worlds'||++ticks%4===0?refreshTeam():poll())
 },4000)
 function personal(w:World){
- const fresh=newWorld(w.name+' · privé')
- const first=entry(JSON.stringify({version:1,name:'Eigen fabriek',nodes:[],edges:[]}))
+ const fresh=newWorld(w.name+tr(' · privé'))
+ const first=entry(JSON.stringify({version:1,name:tr('Eigen fabriek'),nodes:[],edges:[]}))
  doc.value!.worlds.push({...fresh,privatePlan:true,progress:copy(w.progress),items:[first],active:first.id})
  open(fresh.id)
 }
@@ -128,7 +128,7 @@ async function flush(){
     const latest=await api('profile')
     if(latest.name!==user.value)throw Error('Meld je opnieuw aan.')
     const remote=latest.doc??{worlds:[],active:''}
-    const {merged,conflict}=reconcile(base,doc.value,remote)
+    const {merged,conflict}=reconcile(base,doc.value,remote,tr(' · privé herstelkopie'))
     base=copy(remote)
     install(merged,latest.revision)
     if(conflict)recoveryNotice.value='Gelijktijdige wijziging of gewijzigde rechten. Je eigen versie staat onder Mijn werelden als privé herstelkopie.'
@@ -170,7 +170,7 @@ async function load(initial=false){
   base=copy(doc.value!)
   stop.value=watch(doc,schedule,{deep:true,flush:'sync'})
   if(!doc.value!.worlds.length){
-   const first=newWorld(tr('Eerste wereld'))
+   const first=newWorld(tr('Eerste wereld'),false,tr('IJzerproductie'))
    doc.value!.worlds.push(first)
    doc.value!.active=first.id
   }
@@ -219,7 +219,7 @@ async function submit(){
 async function logout(){
  if(pending.value){
   await flush()
-  if(pending.value&&!confirm('Wijzigingen zijn nog niet opgeslagen. Toch uitloggen en deze wijzigingen verliezen?'))return
+  if(pending.value&&!confirm(tr('Wijzigingen zijn nog niet opgeslagen. Toch uitloggen en deze wijzigingen verliezen?')))return
  }
  try{
   await api('logout',{})
@@ -266,7 +266,7 @@ watch(()=>doc.value&&world.value&&!world.value.role&&!world.value.privatePlan&&!
    if(!target){
     let label=name,n=2
     while(profile.worlds.some(w=>w.name.toLowerCase()===label.toLowerCase()))label=name+' ('+(n++)+')'
-    const first=entry(JSON.stringify({version:1,name:'Nieuwe fabriek',nodes:[],edges:[]}))
+    const first=entry(JSON.stringify({version:1,name:tr('Nieuwe fabriek'),nodes:[],edges:[]}))
     target={...newWorld(label),frm:from.frm&&{...from.frm},items:[first],active:first.id,onlineId:identity}
     profile.worlds.push(target)
    }else target.onlineId=identity
@@ -300,23 +300,23 @@ async function removeWorld(w:World){
  if(!pending.value)await refreshTeam()
 }
 function create(importLocal=false){
- const name=title.value.trim()||(importLocal?'Lokale wereld':'')
+ const name=title.value.trim()||(importLocal?tr('Lokale wereld'):'')
  if(!name)return
  if(doc.value!.worlds.some(w=>w.name.toLowerCase()===name.toLowerCase())){
   message.value='Kies een unieke wereldnaam.'
   return
  }
  try{
-  const w=newWorld(name,importLocal)
+  const w=newWorld(name,importLocal,tr('IJzerproductie'))
   doc.value!.worlds.push(w)
   open(w.id)
  }catch{message.value='Lokale wereld kon niet worden gelezen.'}
 }
 </script>
 <template>
- <div class="notice-team" v-if="recoveryNotice">{{recoveryNotice}} <button @click="recoveryNotice=''">{{tr('Sluiten')}}</button></div>
+ <div class="notice-team" v-if="recoveryNotice">{{tr(recoveryNotice)}} <button @click="recoveryNotice=''">{{tr('Sluiten')}}</button></div>
  <Workspace :remote-key="remoteKey" ref="workspace" @dashboard="dashboard" v-if="step==='editor'&&world" :key="world.id+(world.role??'')" :world="world" :error="saveError" :status="pending?'Opslaan…':'Opgeslagen'" @menu="change('worlds')">
-  <template #profile><button v-if="detected&&detected.id!==world?.id" class="profile-link" @click="open(detected.id)">Online · {{detected.name}}</button><button class="profile-link" :aria-label="tr('Mijn profiel')" :title="doc?.displayName||user" @click="change('account')"><UserRound/><span>{{tr('Mijn profiel')}}</span><b v-if="invitations" :title="tr('Uitnodigingen')">{{invitations}}</b></button></template>
+  <template #profile><button v-if="detected&&detected.id!==world?.id" class="profile-link" @click="open(detected.id)">{{tr('Online')}} · {{detected.name}}</button><button class="profile-link" :aria-label="tr('Mijn profiel')" :title="doc?.displayName||user" @click="change('account')"><UserRound/><span>{{tr('Mijn profiel')}}</span><b v-if="invitations" :title="tr('Uitnodigingen')">{{invitations}}</b></button></template>
  </Workspace>
  <ProfilePage :roster="roster" @refresh="refreshTeam" @personal="personal" @remove="removeWorld" :online="online" v-else-if="step==='account'&&doc&&world" :profile="doc" :username="user" :pending="pending" :error="saveError" :message="message" @language="doc.language=$event" @rename="doc.displayName=$event" @retry="flush" @open="open" @worlds="change('worlds')" @logout="logout"/>
  <div v-else class="gate">
@@ -325,7 +325,7 @@ function create(importLocal=false){
   <div class="station" :title="tr('Per machine bij 100% kloksnelheid')">
    <span>{{backdrop.number}} &nbsp; / &nbsp; {{tr(backdrop.label)}}</span>
    <strong>{{backdrop.recipe.machine}}</strong>
-   <div>{{fmt(backdrop.rate)}} {{backdrop.unit}} &nbsp; · &nbsp; {{fmt(backdrop.recipe.mw)}} MW &nbsp; · &nbsp; Tier {{backdrop.recipe.tier}}</div>
+   <div>{{fmt(backdrop.rate)}} {{tr(backdrop.unit)}} &nbsp; · &nbsp; {{fmt(backdrop.recipe.mw)}} MW &nbsp; · &nbsp; {{tr('Tier')}} {{backdrop.recipe.tier}}</div>
   </div>
   <div class="panel">
    <div class="eyebrow"><UserRound v-if="step==='worlds'"/><ShieldCheck v-else/>{{step==='worlds'?(doc?.displayName||user):tr('Beveiligd profiel')}}</div>
@@ -335,7 +335,7 @@ function create(importLocal=false){
     <TeamPanel :roster="roster" :user="user" :pending="pending" @refresh="refreshTeam"/>
     <div class="worlds">
      <button v-for="w in doc.worlds" :key="w.id" @click="open(w.id)">
-      <Globe2/><span>{{w.name}}{{w.role?' · '+tr(roleNames[w.role])+tr(' bij ')+w.owner:''}}{{w.id===online?' · Online':''}}<small>{{w.items.length}} {{w.items.length===1?tr('fabriek'):tr('fabrieken')}} · {{w.progress.tier<0?tr('Vrij plannen'):summary(w.progress)}}</small></span><ArrowRight/>
+      <Globe2/><span>{{w.name}}{{w.role?' · '+tr(roleNames[w.role])+tr(' bij ')+w.owner:''}}{{w.id===online?' · '+tr('Online'):''}}<small>{{w.items.length}} {{w.items.length===1?tr('fabriek'):tr('fabrieken')}} · {{w.progress.tier<0?tr('Vrij plannen'):summary(w.progress,tr)}}</small></span><ArrowRight/>
      </button>
     </div>
     <form @submit.prevent="create()">
@@ -369,7 +369,7 @@ function create(importLocal=false){
     <button v-if="locked&&step==='login'" type="button" class="text-btn" @click="restart">{{tr('Ander profiel gebruiken')}}</button>
     <button v-else type="button" class="text-btn" :disabled="busy" @click="change(step==='login'?'register':'login')">{{step==='login'?tr('Nieuw profiel maken'):tr('Terug naar inloggen')}}</button>
    </form>
-   <p role="alert" v-if="message||saveError">{{message||saveError}}</p>
+   <p role="alert" v-if="message||saveError">{{tr(message||saveError)}}</p>
   </div>
  </div>
 </template>

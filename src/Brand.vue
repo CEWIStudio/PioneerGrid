@@ -3,7 +3,7 @@ import {tr} from "./i18n"
 defineProps<{hero?:boolean}>()
 </script>
 <template>
- <div :class="hero?'identity':'brand'" title="PioneerGrid · Plan, bouw en beheer je wereld">
+ <div :class="hero?'identity':'brand'" :title="'PioneerGrid · '+tr('Plan, bouw en beheer je wereld')">
   <img src="/pioneergrid.png" alt="">
   <div><strong>Pioneer<em>Grid</em></strong><small v-if="hero">{{tr('Plan, bouw en beheer je wereld')}}</small></div>
  </div>

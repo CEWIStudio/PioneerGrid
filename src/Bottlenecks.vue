@@ -38,16 +38,16 @@ const rate=(value:number|null)=>value===null?'—':fmt(value)
     <option v-for="f in a.findings" :key="f.key" :value="f.key">{{f.detail}} · {{tr(f.title)}}</option>
    </select>
    <b v-else>{{issue.detail}}</b>
-   <strong class="warning">{{tr(issue.title)}} <span v-if="issue.gap">· −{{fmt(issue.gap)}} {{unit}}</span></strong>
+   <strong class="warning">{{tr(issue.title)}} <span v-if="issue.gap">· −{{fmt(issue.gap)}} {{tr(unit)}}</span></strong>
    <template v-if="belt">
-    <b> Mk.{{belt.mk}} → {{belt.upgrade?'Mk.'+belt.upgrade:tr('Parallelle lijnen')}} · {{fmt(belt.speed)}} / {{fmt(belt.required)}} st/min</b>
+    <b> Mk.{{belt.mk}} → {{belt.upgrade?'Mk.'+belt.upgrade:tr('Parallelle lijnen')}} · {{fmt(belt.speed)}} / {{fmt(belt.required)}} {{tr('st/min')}}</b>
     <small>{{tr('Capaciteit / benodigd bij volle belasting')}} · {{belt.id}}</small>
     <button v-if="belt.first&&a.d" @click="$emit('locate',{segment:true,id:'belt-'+belt.id,position:belt.first,name:belt.id,session:a.d.session})"><MapPinned/>{{tr('Begin op kaart')}}</button>
     <small v-for="p in [belt.first,belt.last].filter(Boolean)" :key="JSON.stringify(p)">X {{fmt(p!.x/100)}} · Y {{fmt(p!.y/100)}} {{p!.z===null?'':'· Z '+fmt(p!.z/100)}} m</small>
    </template>
    <template v-if="issue.flow">
     <div class="rates">
-     <span>{{unit}}</span><span>{{tr('Productie')}}</span><span>{{tr('Verbruik')}}</span>
+     <span>{{tr(unit)}}</span><span>{{tr('Productie')}}</span><span>{{tr('Verbruik')}}</span>
      <span>{{tr('Huidig')}}</span><b>{{rate(issue.flow.made)}}</b><b>{{rate(issue.flow.used)}}</b>
      <span>{{tr('Maximum')}}</span><b>{{rate(issue.flow.supply)}}</b><b>{{rate(issue.flow.demand)}}</b>
     </div>

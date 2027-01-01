@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {tr,language} from "./i18n"
+import {messageText,tr,language} from "./i18n"
 import {inject,computed} from 'vue'
 import {journeyKey} from './journeys'
 import type {Route,VehicleTime} from './account'
@@ -20,7 +20,7 @@ function link(v:VehicleTime){
  <small v-if="data.session">{{data.session}} · {{data.enabled?tr('Actief op de server'):tr('Gestopt')}}</small>
  <small>{{tr('Meet treinen en vrachtwagens elke 5 s, ook met de browser dicht. Gemiddelde over maximaal 20 volledige rondes.')}}</small>
  <small v-if="vehicles.length">{{tr('Doorvoer is een schatting uit afnames van de lading. Laden en lossen tussen twee metingen kan ontbreken.')}}</small>
- <small v-if="error||data.message" role="status" class="notice">{{error||data.message}}</small>
+ <small v-if="error||data.message" role="status" class="notice">{{error?tr(error):data.message==='Andere spelsessie actief. Wachten op '+data.session?messageText('Andere spelsessie actief. Wachten op {session}',{session:data.session??''}):tr(data.message)}}</small>
  <small v-if="route&&data.enabled&&!vehicles.length">{{tr('Nog geen geschikte voertuigen voor deze lijn.')}}</small>
  <div class="fleet" v-if="vehicles.length">
  <div v-for="v in vehicles" :key="v.vehicle" class="vehicle">
@@ -31,7 +31,7 @@ function link(v:VehicleTime){
  <b v-if="v.seconds">{{tr('Gem.')}} {{fmt(v.seconds/60)}} min · {{v.count}} {{v.count===1?tr('rit'):tr('ritten')}}</b>
  <template v-if="v.validTrips">
   <small>{{tr('Doorvoer ·')}} {{v.validTrips}} {{v.validTrips===1?tr('ronde'):tr('rondes')}} {{tr('met laadgegevens')}}</small>
-  <strong v-for="f in v.flows" :key="f.name" class="flow">{{f.name}} · {{fmt(f.rate)}} {{transport(f.name).unit}}</strong>
+  <strong v-for="f in v.flows" :key="f.name" class="flow">{{f.name}} · {{fmt(f.rate)}} {{tr(transport(f.name).unit)}}</strong>
   <small v-if="!v.flows?.length">{{tr('Geen afname gemeten')}}</small>
  </template>
  <small v-else>{{tr('Doorvoer ·')}} {{v.seconds?tr('Geen volledige laadgegevens'):tr('Wacht op de eerste ronde')}}</small>

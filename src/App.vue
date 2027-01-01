@@ -20,7 +20,7 @@ const emit=defineEmits<{'switch-site':[id:string],save:[raw:string],create:[raw:
 const demo=example()
 const initial=upgrade(demo.nodes,demo.edges)
 const nodes=ref<Machine[]>(initial.nodes), edges=ref<Link[]>(initial.edges)
-const name=ref('IJzerproductie'),query=ref(''),filter=ref(''),msg=ref(''),file=ref<HTMLInputElement>()
+const name=ref(tr('IJzerproductie')),query=ref(''),filter=ref(''),msg=ref(''),file=ref<HTMLInputElement>()
 const bounds=computed(()=>nodes.value.map(n=>({
  x:n.position.x,y:n.position.y,w:n.measured?.width??(kind(n)?94:cardWidth),h:cardHeight(n),margin:kind(n)?15:8
 })))
@@ -28,7 +28,7 @@ const grid=computed(()=>props.routes.length?network(props.sites,props.routes,pro
 const routedProducts=computed(()=>new Set(props.routes.filter(r=>r.source===props.active).map(r=>r.item)))
 const shipments=computed(()=>grid.value?.sites.get(props.active)?.exports)
 const deliveries=computed(()=>grid.value?.sites.get(props.active)?.deliveries)
-function siteName(id:string){return props.sites.find(f=>f.id===id)?.name||'Naamloos'}
+function siteName(id:string){return props.sites.find(f=>f.id===id)?.name||tr('Naamloos')}
 const plan=computed(()=>grid.value?.sites.get(props.active)?.plan??calculateChain(nodes.value,edges.value,props.progress))
 const planned=computed(()=>Array.from(plan.value.machines.values()))
 const selectedLink=computed(()=>edges.value.find(e=>e.selected))
@@ -89,13 +89,13 @@ const unavailable=computed(()=>{
   }
   const r=library.find(r=>r.name===n.data.recipe)
   if(r?.mineral&&!canMine(n.data.mk))missing.add('Miner Mk.'+n.data.mk+' · '+stepName(machineSteps.get('Miner Mk.'+n.data.mk)!))
-  if(r&&!available(r))missing.add(r.name+' · '+requirement(progress.value,r,machineSteps.get(r.machine)!))
+  if(r&&!available(r))missing.add(r.name+' · '+requirement(progress.value,r,machineSteps.get(r.machine)!,tr))
   if(n.data.clock!==100&&!canClock(progress.value))missing.add('Power Slugs · Overclock Production')
   if(n.data.loops&&!canBoost(progress.value))missing.add('Alien Technology · Production Amplifier')
  }
  for(const t of plan.value.traffic.values()){
   const tier=transportTier(t.fluid,t.tier)
-  if(!unlocked(transportStep(t.fluid,t.tier)))missing.add(t.name+' Mk.'+t.tier+' · Tier '+tier)
+  if(!unlocked(transportStep(t.fluid,t.tier)))missing.add(tr(t.name)+' Mk.'+t.tier+tr(' · Tier ')+tier)
  }
  return [...missing]
 })
@@ -109,7 +109,7 @@ const gaps=computed(()=>plan.value.gaps)
 const total=computed(()=>planned.value.filter(n=>!kind(n)).reduce((sum,n)=>sum+n.data.count,0))
 const power=computed(()=>powerBudget(plan.value))
 function balanceLabel(value:number){
- if(Math.abs(value)<1e-6)return '0 MW in balans'
+ if(Math.abs(value)<1e-6)return tr('0 MW in balans')
  return fmt(Math.abs(value))+' MW '+tr(value<0?'tekort':'over')
 }
 const report=ref<HTMLDialogElement>()
@@ -185,7 +185,7 @@ function generatorList(){
 }
 function nodeTitle(id:string){
  const n=plan.value.machines.get(id)
- return n?(kind(n)?recipe(n).machine:n.data.recipe):''
+ return n?(kind(n)?tr(recipe(n).machine):n.data.recipe):''
 }
 function valid(c:Connection|Edge){
  if(!c.sourceHandle||!c.targetHandle||c.source===c.target||portItem(c.sourceHandle)!==portItem(c.targetHandle))return false
@@ -204,7 +204,7 @@ function junctionPorts(name:string,id:string){
   const handle=(out?'out-':'in-')+item+(i?'|'+i:'')
   const position=i===1?Position.Top:i===3?Position.Bottom:out?Position.Right:Position.Left
   const edge=edges.value.find(e=>out?e.source===id&&e.sourceHandle===handle:e.target===id&&e.targetHandle===handle)
-  const label=(out?'Uitgang':'Ingang')+(i?' '+i:'')
+  const label=tr(out?'Uitgang':'Ingang')+(i?' '+i:'')
   return {i,handle,position,out,edge,label}
  })
 }
@@ -293,7 +293,7 @@ function portOptions(e:Link,out:boolean){
  return [1,2,3].map(i=>{
   const hit=edges.value.find(a=>a[side]===e[side]&&portNumber(a[key])===i)
   const direction=i===1?'boven':i===3?'onder':out?'rechts':'links'
-  return {i,label:i+' · '+direction+(!hit?' · vrij':hit.id===e.id?'':' · wissel met '+nodeTitle(out?hit.target:hit.source))}
+  return {i,label:i+' · '+tr(direction)+(!hit?tr(' · vrij'):hit.id===e.id?'':tr(' · wissel met ')+nodeTitle(out?hit.target:hit.source))}
  })
 }
 function attach(e:Link){
@@ -460,13 +460,13 @@ watch(autoFit,value=>{
 })
 watch(serialize,value=>emit('save',value),{immediate:!props.raw})
 function download(){
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([serialize()],{type:'application/json'}));a.download=(name.value||'Fabriek')+'.factory.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([serialize()],{type:'application/json'}));a.download=(name.value||tr('Fabriek'))+'.factory.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 function reset(demo:boolean){
- emit('create',demo?'':JSON.stringify({version:1,name:'Nieuwe fabriek',nodes:[],edges:[]}))
+ emit('create',demo?'':JSON.stringify({version:1,name:tr('Nieuwe fabriek'),nodes:[],edges:[]}))
 }
 function cloneFactory(){
- const doc=JSON.parse(serialize());doc.name=(name.value||'Fabriek')+' (kopie)'
+ const doc=JSON.parse(serialize());doc.name=(name.value||tr('Fabriek'))+tr(' (kopie)')
  emit('create',JSON.stringify(doc))
 }
 async function load(){
@@ -490,14 +490,14 @@ const ports=(r:string)=>[...byName.get(r)!.inputs,...byName.get(r)!.outputs]
 <aside>
  <div class="factories">
  <slot/>
- <button class="transfer" v-for="r in routes.filter(r=>r.target===active||r.source===active)" :key="r.id" @click="emit('overview')">{{r.target===active?tr('In'):tr('Uit')}} · {{r.item}} · {{fmt(grid?.rates.get(r.id)??0)}} {{transport(r.item).unit}}</button>
+ <button class="transfer" v-for="r in routes.filter(r=>r.target===active||r.source===active)" :key="r.id" @click="emit('overview')">{{r.target===active?tr('In'):tr('Uit')}} · {{r.item}} · {{fmt(grid?.rates.get(r.id)??0)}} {{tr(transport(r.item).unit)}}</button>
  <div v-if="role!=='viewer'" class="actions">
  <button :title="tr('Fabriek dupliceren')" @click="cloneFactory"><Copy/>{{tr('Dupliceren')}}</button>
  <button v-if="role!=='editor'" :aria-label="tr('Fabriek verwijderen')" @click="emit('remove')"><Trash2/></button>
  </div>
  </div>
  <div class="library">
- <button :disabled="role==='editor'||role==='viewer'" class="progress-open" @click="showProgress"><span>{{tr('Voortgang')}}</span><b>{{tr(summary(progress))}}</b><TriangleAlert v-if="unavailable.length" class="warn"/></button>
+ <button :disabled="role==='editor'||role==='viewer'" class="progress-open" @click="showProgress"><span>{{tr('Voortgang')}}</span><b>{{summary(progress,tr)}}</b><TriangleAlert v-if="unavailable.length" class="warn"/></button>
  <small v-if="role==='viewer'">{{tr('Alleen bekijken · Kies Privé bouwen in je profiel voor een eigen plan.')}}</small>
  <h2>{{tr('Recepten')}} <small>{{filtered.length}}</small></h2>
  <div class="search"><Search/><input :placeholder="tr('Zoek product of recept')" v-model="query" type="search"></div>
@@ -512,11 +512,11 @@ const ports=(r:string)=>[...byName.get(r)!.inputs,...byName.get(r)!.outputs]
 </aside>
 <section>
  <div class="metrics dashboard" :inert="role==='viewer'">
- <button @click="showReport('Machines')"><Boxes/>{{total}} {{tr('machines')}}</button>
+ <button @click="showReport('Machines')"><Boxes/>{{total}} {{tr(total===1?'machine':'machines')}}</button>
  <button @click="showReport('Stroom')" :class="gridBalance< -1e-6?'deficit':'ok'"><Zap/>{{sites.length>1&&gridKnown?tr('Net · '):''}}{{balanceLabel(gridBalance)}}</button>
- <button @click="showReport('Verbindingen')"><Waypoints/>{{edges.length}} {{tr('verbindingen')}}</button>
- <button v-if="limited" class="warn" @click="showReport('Verbindingen')"><TriangleAlert/>{{limited}} {{tr('transportknelpunt')}}{{limited===1?'':'en'}}</button>
- <button :class="gaps.size?'warn':'ok'" @click="showReport('Materialen')"><TriangleAlert v-if="gaps.size"/><Check v-else/>{{gaps.size?gaps.size+tr(' materiaaltekort')+(gaps.size===1?'':'en'):tr('Materialen op peil')}}</button>
+ <button @click="showReport('Verbindingen')"><Waypoints/>{{edges.length}} {{tr(edges.length===1?'verbinding':'verbindingen')}}</button>
+ <button v-if="limited" class="warn" @click="showReport('Verbindingen')"><TriangleAlert/>{{limited}} {{tr(limited===1?'transportknelpunt':'transportknelpunten')}}</button>
+ <button :class="gaps.size?'warn':'ok'" @click="showReport('Materialen')"><TriangleAlert v-if="gaps.size"/><Check v-else/>{{gaps.size?gaps.size+tr(gaps.size===1?' materiaaltekort':' materiaaltekorten'):tr('Materialen op peil')}}</button>
  </div>
  <dialog v-if="tracking" @close="tracking=false" class="progress-panel" ref="progressDialog" @keydown.stop>
   <ProgressPage :progress="progress" :world="worldName" :factory="name" :missing="unavailable" :count="accessible.length" :total="library.length" :status="error||status" @close="progressDialog?.close()"/>
@@ -541,19 +541,19 @@ const ports=(r:string)=>[...byName.get(r)!.inputs,...byName.get(r)!.outputs]
  <span>{{c.name}}<small>{{fmt(c.oldClock)}}% → {{fmt(c.clock)}}{{tr('% klok per machine')}}</small></span>
  <b>{{c.added?'+'+c.added+' extra':tr('Geen extra')}} · {{c.count}} {{tr('totaal')}}</b>
  </div>
- <small v-for="l in a.lines" :key="l.name">{{l.name}} · {{fmt(l.actual)}} {{l.unit}} · {{l.lanes}} × Mk.{{l.tier}}</small>
+ <small v-for="l in a.lines" :key="l.name">{{tr(l.name)}} · {{fmt(l.actual)}} {{tr(l.unit)}} · {{l.lanes}} × Mk.{{l.tier}}</small>
  <div class="station-row net">{{tr('Reserve na aanpassing')}} <b>{{fmt(Math.max(0,a.reserve))}} MW</b></div>
  </div>
  <small>{{tr('Gebruik de bestaande bronkwaliteit en zet het aantal generatoren vast. Extra pompen zijn niet meegerekend.')}}</small>
  </template>
  <template v-else-if="proposal">
  <div class="mine-options">
- <label>Miner<select v-model.number="stationMk" :aria-label="tr('Miner voor kolen')"><option v-for="i in 3" :key="i" :value="i" :disabled="!canMine(i)">Miner Mk.{{i}}{{canMine(i)?'':' · Tier '+machineTiers.get('Miner Mk.'+i)}}</option></select></label>
+ <label>Miner<select v-model.number="stationMk" :aria-label="tr('Miner voor kolen')"><option v-for="i in 3" :key="i" :value="i" :disabled="!canMine(i)">Miner Mk.{{i}}{{canMine(i)?'':tr(' · Tier ')+machineTiers.get('Miner Mk.'+i)}}</option></select></label>
  <label>{{tr('Kolenbron')}}<select v-model.number="stationPurity" :aria-label="tr('Zuiverheid kolenbron')"><option value="0.5">{{tr('Onzuiver')}}</option><option value="1">{{tr('Normaal')}}</option><option value="2">{{tr('Puur')}}</option></select></label>
  </div>
  <div class="station-row"><span>{{proposal.generator.data.count}} × Coal Generator</span><b>+{{fmt(proposal.budget.produced)}} MW</b></div>
  <div class="station-row" v-for="(n,i) in [proposal.coal,proposal.water]" :key="n.id">
- <span>{{n.data.count}} × {{machineName(n.data)}} · {{fmt(n.data.clock)}}%<small>{{fmt(proposal.lines[i].actual)}} {{proposal.lines[i].unit}} · {{proposal.lines[i].lanes}} × {{proposal.lines[i].name}} Mk.{{proposal.lines[i].tier}}</small></span><b>−{{fmt(watts(n.data))}} MW</b></div>
+ <span>{{n.data.count}} × {{machineName(n.data)}} · {{fmt(n.data.clock)}}%<small>{{fmt(proposal.lines[i].actual)}} {{tr(proposal.lines[i].unit)}} · {{proposal.lines[i].lanes}} × {{tr(proposal.lines[i].name)}} Mk.{{proposal.lines[i].tier}}</small></span><b>−{{fmt(watts(n.data))}} MW</b></div>
  <div class="station-row net"><span>{{tr('Netto')}} {{fmt(proposal.budget.balance)}} MW</span><b class="ok">{{fmt(Math.max(0,proposal.margin))}} {{tr('MW reserve')}}</b></div>
  <small>{{tr('Zonder extra pompen. Voor het opstarten is tijdelijk externe stroom nodig.')}}</small>
  <small v-if="!unlocked('3-1')||!canMine(stationMk)" class="warn">{{tr('Vereist Coal Power en de gekozen miner.')}}</small>
@@ -572,19 +572,19 @@ const ports=(r:string)=>[...byName.get(r)!.inputs,...byName.get(r)!.outputs]
  <img :src="icon(recipe(r.n).icon)" alt=""><span>{{r.n.data.recipe}}<small>{{r.n.data.count}} × {{machineName(r.n.data)}}{{r.nominal<0?' · '+fmt(r.running*100)+tr('% benut'):''}}</small></span><b :class="{ok:r.nominal<0}">{{r.nominal<0?'+':'−'}}{{fmt(r.nominal<0?r.produced:r.load)}} MW</b><ChevronRight/></button>
  </template>
  <template v-if="tab==='Machines'">
- <h3>{{tr('Bouwlijst')}} <b>{{total}} {{tr('machines')}}</b></h3>
+ <h3>{{tr('Bouwlijst')}} <b>{{total}} {{tr(total===1?'machine':'machines')}}</b></h3>
  <button v-for="{n} in buildingList" :key="n.id" class="entry" @click="jump(n.id)"><img :src="icon(recipe(n).icon)" alt=""><span>{{n.data.count}} × {{machineName(n.data)}}<small>{{n.data.recipe}} · {{fmt(n.data.clock)}}{{tr('% klok')}}</small></span><small>{{shards(n.data)*n.data.count}} shards · {{n.data.loops*n.data.count}} loops</small><ChevronRight/></button>
  </template>
  <template v-if="tab==='Verbindingen'">
  <small>{{tr('Doorvoer en capaciteit per verbinding. Klik om het type te wijzigen.')}}</small>
  <button v-for="e in edges" :key="e.id" class="entry" @click="jump(e.id,true)">
  <img :src="icon(e.data!.item)" alt=""><span>{{e.data!.item}}<small>{{nodeTitle(e.source)}} → {{nodeTitle(e.target)}}</small></span>
- <b v-for="t in [plan.traffic.get(e.id)]" :key="e.id" :class="{deficit:t?.limited}">{{t?(t.lanes>1?t.lanes+' × ':'')+'Mk.'+t.tier:'?'}}<small v-if="t">{{fmt(t.actual)}} / {{fmt(t.capacity)}} {{t.unit}}</small></b><ChevronRight/></button>
+ <b v-for="t in [plan.traffic.get(e.id)]" :key="e.id" :class="{deficit:t?.limited}">{{t?(t.lanes>1?t.lanes+' × ':'')+'Mk.'+t.tier:'?'}}<small v-if="t">{{fmt(t.actual)}} / {{fmt(t.capacity)}} {{tr(t.unit)}}</small></b><ChevronRight/></button>
  <p v-if="!edges.length">{{tr('Nog geen verbindingen.')}}</p>
  </template>
  <template v-if="tab==='Materialen'">
  <p v-if="!missing.length">{{tr('Geen tekorten op de materiaalingangen.')}}</p>
- <button v-for="m in missing" :key="m.id+m.item" class="entry" @click="jump(m.id)"><span>{{m.item}}<small>{{nodeTitle(m.id)}}</small></span><b class="deficit">{{fmt(m.value)}} {{transport(m.item).unit}} {{tr('tekort')}}</b><ChevronRight/></button>
+ <button v-for="m in missing" :key="m.id+m.item" class="entry" @click="jump(m.id)"><span>{{m.item}}<small>{{nodeTitle(m.id)}}</small></span><b class="deficit">{{fmt(m.value)}} {{tr(transport(m.item).unit)}} {{tr('tekort')}}</b><ChevronRight/></button>
  </template>
  </div></dialog>
  <small v-if="plan.unresolved.length" class="warn">{{tr('Terugkoppeling gevonden. Voor')}} {{plan.unresolved.length}} {{tr('kaarten wordt alleen de ingestelde capaciteit getoond.')}}</small>
@@ -598,27 +598,27 @@ const ports=(r:string)=>[...byName.get(r)!.inputs,...byName.get(r)!.outputs]
  <div v-if="junction(data.recipe)" :class="['junction',junction(data.recipe),{active}]" :title="byName.get(data.recipe)!.icon">
  <Handle v-for="p in junctionPorts(data.recipe,id)" :key="p.handle" :id="p.handle" :type="p.out?'source':'target'" :position="p.position"
  :data-slot="p.i||undefined" :data-belt="p.edge?.id"
- :class="{occupied:!!p.edge,free:!p.edge,inlet:!p.out,dropzone:p.i&&rewire?.node===id&&rewire.slot===p.i}" :is-connectable="!p.edge" :aria-label="p.label" :title="p.label+(p.edge?p.i?' · sleep om te verplaatsen':' · verbonden':' · sleep een lijn')">{{p.i||(p.out?'→':'➜')}}</Handle>
- <strong>{{byName.get(data.recipe)!.machine}}</strong>
+ :class="{occupied:!!p.edge,free:!p.edge,inlet:!p.out,dropzone:p.i&&rewire?.node===id&&rewire.slot===p.i}" :is-connectable="!p.edge" :aria-label="p.label" :title="p.label+tr(p.edge?p.i?' · sleep om te verplaatsen':' · verbonden':' · sleep een lijn')">{{p.i||(p.out?'→':'➜')}}</Handle>
+ <strong>{{tr(byName.get(data.recipe)!.machine)}}</strong>
  <small>{{fmt(throughput(id,1))}} / min</small>
 
  </div>
  <template v-else>
  <article v-for="d in [plan.machines.get(id)?.data??data]" :key="id" :class="{active,raw:!byName.get(data.recipe)!.inputs.length}">
- <div class="head"><img :src="icon(byName.get(data.recipe)!.icon)" alt=""><div>{{data.recipe}}<small>{{d.count}} × {{machineName(d)}} {{plan.automatic.has(id)?'· Auto':''}}</small></div></div>
+ <div class="head"><img :src="icon(byName.get(data.recipe)!.icon)" alt=""><div>{{data.recipe}}<small>{{d.count}} × {{machineName(d)}} {{plan.automatic.has(id)?tr('· Auto'):''}}</small></div></div>
  <div v-for="p in ports(data.recipe)" :key="p.item+p.rate" class="port" :class="{output:p.rate>0,warn:p.rate<0&&gaps.has(id+'|'+p.item)}">
  <Handle :type="p.rate>0?'source':'target'" :position="p.rate>0?Position.Right:Position.Left" :id="(p.rate>0?'out-':'in-')+p.item"/>
  <span>{{p.item}}</span><b v-if="p.rate<0&&deliveries?.has(id+'|'+p.item)">{{fmt(throughput(id,p.rate))}} {{tr('/ min verwerkt')}}</b><b v-else>{{fmt(throughput(id,p.rate))}} / min</b>
  <template v-if="p.rate<0">
- <button v-for="part in deliveries?.get(id+'|'+p.item)" :key="part.source" class="shipment incoming nodrag" :title="'Aanvoer vanuit '+siteName(part.source)+' · Open fabrieksoverzicht'" @click.stop="emit('overview')">
- <strong>{{tr('→ IN')}}</strong><span>{{siteName(part.source)}}</span><b>{{fmt(part.rate)}} {{transport(p.item).unit}}</b>
+ <button v-for="part in deliveries?.get(id+'|'+p.item)" :key="part.source" class="shipment incoming nodrag" :title="tr('Aanvoer vanuit ')+siteName(part.source)+tr(' · Open fabrieksoverzicht')" @click.stop="emit('overview')">
+ <strong>{{tr('→ IN')}}</strong><span>{{siteName(part.source)}}</span><b>{{fmt(part.rate)}} {{tr(transport(p.item).unit)}}</b>
  </button>
  </template>
  <template v-else-if="shipments&&routedProducts.has(p.item)">
- <button v-for="part in shipments.get(id+'|'+p.item)" :key="part.target" class="shipment outgoing nodrag" :title="tr('Naar ')+siteName(part.target)+' · Open fabrieksoverzicht'" @click.stop="emit('overview')">
- <strong>{{tr('UIT →')}}</strong><span>{{siteName(part.target)}}</span><b>{{fmt(part.rate)}} {{transport(p.item).unit}}</b>
+ <button v-for="part in shipments.get(id+'|'+p.item)" :key="part.target" class="shipment outgoing nodrag" :title="tr('Naar ')+siteName(part.target)+tr(' · Open fabrieksoverzicht')" @click.stop="emit('overview')">
+ <strong>{{tr('UIT →')}}</strong><span>{{siteName(part.target)}}</span><b>{{fmt(part.rate)}} {{tr(transport(p.item).unit)}}</b>
  </button>
- <small class="remainder">{{tr('Nog vrij')}} <b>{{fmt(plan.spare.get(id+'|'+p.item)??0)}} {{transport(p.item).unit}}</b></small>
+ <small class="remainder">{{tr('Nog vrij')}} <b>{{fmt(plan.spare.get(id+'|'+p.item)??0)}} {{tr(transport(p.item).unit)}}</b></small>
  </template>
  <small v-if="p.rate<0&&gaps.has(id+'|'+p.item)">{{tr('Tekort')}} {{fmt(gaps.get(id+'|'+p.item)!)}} / min</small>
  </div>
@@ -644,7 +644,7 @@ const ports=(r:string)=>[...byName.get(r)!.inputs,...byName.get(r)!.outputs]
  <p v-if="!options.length">{{tr('Geen passend recept gevonden.')}}</p>
  </div><small>{{picker.remaining>0?fmt(picker.remaining)+' / min '+(picker.out?tr('beschikbaar'):tr('nodig'))+tr(' · bij 100% klok'):tr('Volledig verbonden · suggesties voor de hele aansluiting')}}</small></div></div>
  <div v-if="info&&selectedLink&&!picker" class="inspector transport" :key="selectedLink.id">
- <div class="rowtitle"><img :src="icon(info.item)" alt=""><div><strong>{{info.item}}</strong><small>{{info.name}}</small></div>
+ <div class="rowtitle"><img :src="icon(info.item)" alt=""><div><strong>{{info.item}}</strong><small>{{tr(info.name)}}</small></div>
  <button :aria-label="tr('Sluiten')" @click="closeLink"><X/></button></div>
  <template v-for="out in [true,false]" :key="String(out)">
  <label v-if="portNumber(out?selectedLink.sourceHandle:selectedLink.targetHandle)" class="choose-port">{{out?tr('Uitgang splitter'):tr('Ingang merger')}}
@@ -653,21 +653,21 @@ const ports=(r:string)=>[...byName.get(r)!.inputs,...byName.get(r)!.outputs]
  </select></label>
  </template>
  <div v-if="info.traffic" class="summary">
- <div>{{tr('Doorvoer')}} <b>{{fmt(info.traffic.actual)}} {{info.unit}}</b></div>
- <div>{{tr('Benodigd')}} <b>{{fmt(info.traffic.required)}} {{info.unit}}</b></div>
- <div>{{tr('Capaciteit')}} <b>{{fmt(info.traffic.capacity)}} {{info.unit}}</b></div>
- <div v-if="info.traffic.limited" class="blocked">{{tr('Knelpunt ·')}} {{fmt(info.traffic.required-info.traffic.capacity)}} {{info.unit}} {{tr('te weinig')}}</div>
+ <div>{{tr('Doorvoer')}} <b>{{fmt(info.traffic.actual)}} {{tr(info.unit)}}</b></div>
+ <div>{{tr('Benodigd')}} <b>{{fmt(info.traffic.required)}} {{tr(info.unit)}}</b></div>
+ <div>{{tr('Capaciteit')}} <b>{{fmt(info.traffic.capacity)}} {{tr(info.unit)}}</b></div>
+ <div v-if="info.traffic.limited" class="blocked">{{tr('Knelpunt ·')}} {{fmt(info.traffic.required-info.traffic.capacity)}} {{tr(info.unit)}} {{tr('te weinig')}}</div>
  </div>
  <p v-else>{{tr('Doorvoer onbekend door terugkoppeling.')}}</p>
  <button :class="{chosen:!info.tier}" @click="setTransport(0)">{{tr('Automatisch')}} <small v-if="info.traffic">{{info.auto.lanes>1?info.auto.lanes+' × ':''}}Mk.{{info.auto.tier}}</small></button>
- <button v-for="(rate,i) in info.rates" :key="rate" :disabled="!unlocked(transportStep(info.fluid,i+1))" :class="{chosen:info.tier===i+1,slow:info.traffic&&rate*info.lanes+1e-6<info.traffic.required}" @click="setTransport(i+1,info.lanes)">Mk.{{i+1}} <small>{{unlocked(transportStep(info.fluid,i+1))?fmt(rate)+' '+info.unit:tr('Tier ')+transportTier(info.fluid,i+1)}}</small></button>
+ <button v-for="(rate,i) in info.rates" :key="rate" :disabled="!unlocked(transportStep(info.fluid,i+1))" :class="{chosen:info.tier===i+1,slow:info.traffic&&rate*info.lanes+1e-6<info.traffic.required}" @click="setTransport(i+1,info.lanes)">Mk.{{i+1}} <small>{{unlocked(transportStep(info.fluid,i+1))?fmt(rate)+' '+tr(info.unit):tr('Tier ')+transportTier(info.fluid,i+1)}}</small></button>
  <label v-if="info.tier">{{tr('Parallelle lijnen')}} <input type="number" min="1" max="9999" :value="info.lanes" @change="setTransport(info.tier,+($event.target as HTMLInputElement).value)"></label>
  <WaterAdvice v-if="info.item==='Water'&&info.traffic" :key="selectedLink.id" :rate="info.traffic.required" :lanes="info.traffic.lanes" :tier="waterTier" :source="plan.machines.get(selectedLink.source)?.data.recipe==='Water'"/>
  <small>{{tr('Rood geeft een te lage capaciteit aan. Een stip boven het type betekent dat je het zelf hebt gekozen.')}}</small>
  <button class="warn" @click="flow.deleteElements({edges:[selectedLink]})"><Trash2/>{{tr('Verbinding verwijderen')}}</button>
  </div>
  <div v-else-if="selected&&kind(selected)&&!picker" class="inspector">
- <div class="rowtitle"><img :src="icon(recipe(selected).icon)" alt=""><div><strong>{{recipe(selected).machine}}</strong><small>{{recipe(selected).icon}}</small></div>
+ <div class="rowtitle"><img :src="icon(recipe(selected).icon)" alt=""><div><strong>{{tr(recipe(selected).machine)}}</strong><small>{{recipe(selected).icon}}</small></div>
  <button :aria-label="tr('Sluiten')" @click="nodes=nodes.map(n=>({...n,selected:false}))"><X/></button></div>
  <div class="routing">
  <strong>{{kind(selected)==='split'?tr('Uitgangen'):tr('Ingangen')}} · {{recipe(selected).icon}}</strong>
@@ -685,8 +685,8 @@ const ports=(r:string)=>[...byName.get(r)!.inputs,...byName.get(r)!.outputs]
  </select></label>
  <div v-if="selected.data.shares" class="shares">
  <div v-for="p in outlets" :key="p.i" class="share">
- <label>{{p.label}}<span><input type="number" min="0" max="100" step="0.01" :aria-label="'Percentage '+p.label" :value="+selected.data.shares[p.i].toFixed(2)" @change="adjust(selected,p.i,$event)" @keydown.enter="($event.target as HTMLInputElement).blur()"> %</span></label>
- <input type="range" min="0" max="100" step="0.01" :aria-label="'Schuif '+p.label" :value="selected.data.shares[p.i]" @input="adjust(selected,p.i,$event)">
+ <label>{{p.label}}<span><input type="number" min="0" max="100" step="0.01" :aria-label="tr('Percentage ')+p.label" :value="+selected.data.shares[p.i].toFixed(2)" @change="adjust(selected,p.i,$event)" @keydown.enter="($event.target as HTMLInputElement).blur()"> %</span></label>
+ <input type="range" min="0" max="100" step="0.01" :aria-label="tr('Schuif ')+p.label" :value="selected.data.shares[p.i]" @input="adjust(selected,p.i,$event)">
  <small>{{nodeTitle(p.edge!.target)}} {{tr('· doel')}} {{fmt(plan.offered.get(p.edge!.id)??0)}} / min</small>
  </div>
  <button @click="update(selected,{shares:equalShares(outlets.map(p=>p.i))})">{{tr('Gelijk verdelen')}}</button>
@@ -699,7 +699,7 @@ const ports=(r:string)=>[...byName.get(r)!.inputs,...byName.get(r)!.outputs]
  <span>{{p.label}}<small v-if="p.edge">{{p.edge.data?.item}}</small></span>
  <template v-if="p.edge">
  <span v-for="t in [plan.traffic.get(p.edge.id)]" :key="p.edge.id">
- <template v-if="t"><b>{{fmt(t.actual)}} {{t.unit}}</b><small :class="{warn:t.limited}">{{throughput(selected.id,1)>0?fmt(100*t.actual/throughput(selected.id,1)):0}}% · {{t.lanes>1?t.lanes+'× ':''}}Mk.{{t.tier}} · max. {{fmt(t.capacity)}}</small></template>
+ <template v-if="t"><b>{{fmt(t.actual)}} {{tr(t.unit)}}</b><small :class="{warn:t.limited}">{{throughput(selected.id,1)>0?fmt(100*t.actual/throughput(selected.id,1)):0}}% · {{t.lanes>1?t.lanes+'× ':''}}Mk.{{t.tier}} · max. {{fmt(t.capacity)}}</small></template>
  <small v-else>{{tr('Onbekend')}}</small>
  </span>
  </template><small v-else>{{tr('Vrij')}}</small>
@@ -716,7 +716,7 @@ const ports=(r:string)=>[...byName.get(r)!.inputs,...byName.get(r)!.outputs]
  <label>{{tr('Machines')}} <input type="number" min="1" max="9999" :value="selected.data.count" @change="change(selected,'count',$event)"></label>
  <small v-if="plan.automatic.has(selected.id)">{{tr('Volgt de aanvoer bij de eigen klok. Vul een aantal in om het vast te zetten.')}}</small>
  <small v-if="plan.usage.has(selected.id)">{{tr('Benutting')}} {{fmt(plan.usage.get(selected.id)!*100)}}{{tr('% · vermogen bij volle belasting')}}</small>
- <label v-if="recipe(selected).mineral">Miner<select :aria-label="tr('Minerniveau')" :value="selected.data.mk" @change="update(selected,{mk:+($event.target as HTMLSelectElement).value})"><option v-for="i in 3" :key="i" :value="i" :disabled="!canMine(i)">Miner Mk.{{i}}{{canMine(i)?'':' · Tier '+machineTiers.get('Miner Mk.'+i)}}</option></select></label>
+ <label v-if="recipe(selected).mineral">Miner<select :aria-label="tr('Minerniveau')" :value="selected.data.mk" @change="update(selected,{mk:+($event.target as HTMLSelectElement).value})"><option v-for="i in 3" :key="i" :value="i" :disabled="!canMine(i)">Miner Mk.{{i}}{{canMine(i)?'':tr(' · Tier ')+machineTiers.get('Miner Mk.'+i)}}</option></select></label>
  <label v-if="recipe(selected).purity">{{tr('Zuiverheid')}}<select :value="selected.data.purity" @change="update(selected,{purity:+($event.target as HTMLSelectElement).value})"><option value="0.5">{{tr('Onzuiver')}}</option><option value="1">{{tr('Normaal')}}</option><option value="2">{{tr('Puur')}}</option></select></label>
  <template v-if="recipe(selected).adjustable">
  <small v-if="!canClock(progress)" class="warn">{{tr('Vereist Power Slugs · Overclock Production')}}</small>

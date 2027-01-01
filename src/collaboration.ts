@@ -4,7 +4,7 @@ export type Member={owner:string,world:string,member:string,role:keyof typeof ro
 export const copy=<T>(v:T):T=>JSON.parse(JSON.stringify(v))
 const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b)
 // Merge separate factories independently. Never combine competing graph edits.
-export function reconcile(base:Profile,local:Profile,remote:Profile){
+export function reconcile(base:Profile,local:Profile,remote:Profile,recoverySuffix=' · privé herstelkopie'){
  const merged=copy(remote)
  const backups:World[]=[]
  function choose<T>(before:T,mine:T,theirs:T):T{
@@ -32,7 +32,7 @@ export function reconcile(base:Profile,local:Profile,remote:Profile){
    if(!items.some(i=>i.id===next.active))next.active=items[0].id
    Object.assign(result,next)
   }catch{
-   backups.push({name:mine.name+' · privé herstelkopie',privatePlan:true,id:crypto.randomUUID(),active:mine.active,
+   backups.push({name:mine.name+recoverySuffix,privatePlan:true,id:crypto.randomUUID(),active:mine.active,
     items:mine.items,routes:mine.routes,progress:mine.progress})
   }
  }

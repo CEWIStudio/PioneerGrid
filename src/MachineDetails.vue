@@ -26,7 +26,7 @@ const rows=computed(()=>machines.value.filter(m=>matches(m,filter.value)&&
   <div class="sheet">
    <header><Factory/><h2 id="detail-title">{{tr(machineTitle(widget.machine))}}</h2>
     <button :aria-label="tr('Sluiten')" @click="panel?.close()"><X/></button></header>
-   <small v-if="data">{{data.session}} · {{demo?'Demo':offline?tr('Laatste meting'):'Live'}} · {{new Date(data.at).toLocaleString(language)}} {{partial?tr(' · onvolledig'):''}}</small>
+   <small v-if="data">{{data.session}} · {{demo?tr('Demo'):offline?tr('Laatste meting'):tr('Live')}} · {{new Date(data.at).toLocaleString(language)}} {{partial?tr(' · onvolledig'):''}}</small>
    <nav><button v-for="f in filters" :key="f" :aria-pressed="filter===f" @click="filter=f">{{tr(f)}} · {{machines.filter(m=>matches(m,f)).length}}</button></nav>
    <input v-model="query" type="search" :aria-label="tr('Zoeken…')" :placeholder="tr('Zoeken…')">
    <div class="results">

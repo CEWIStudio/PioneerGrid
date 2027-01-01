@@ -55,9 +55,9 @@ function save(){
     <button class="accent" :disabled="busy||!valid||!dirty" type="submit"><Check/>{{tr('FRM opslaan')}}</button>
    </div>
    <div v-if="session" role="status">{{tr('Verbonden met spelsessie “')}}{{session}}”</div>
-   <small v-if="failure" role="alert">{{failure}}</small>
+   <small v-if="failure" role="alert">{{tr(failure)}}</small>
    <small v-if="dirty">{{tr('Nog niet opgeslagen. Wijzigen van de FRM-bron stopt de ritregistratie en ontkoppelt treinen en vrachtwagens bij deze save.')}}</small>
-   <small v-else-if="submitted" role="status">{{error||(pending?tr('Opslaan…'):tr('FRM-instellingen opgeslagen'))}}</small>
+   <small v-else-if="submitted" role="status">{{tr(error)||(pending?tr('Opslaan…'):tr('FRM-instellingen opgeslagen'))}}</small>
   </form>
  </details>
 </template>

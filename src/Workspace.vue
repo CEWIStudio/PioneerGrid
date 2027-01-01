@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {tr} from "./i18n"
+import {messageText,tr} from "./i18n"
 import type {MachineTarget} from './machines'
 import {ref,computed,provide,watch} from 'vue'
 import {useJourneys,journeyKey} from './journeys'
@@ -44,15 +44,15 @@ function save(raw:string){
 
 }
 function create(raw:string){
- const f=entry(raw)
+ const f=entry(raw,tr('IJzerproductie'))
  state.value.items.push(f)
  state.value.active=f.id
  gridOpen.value=false
 }
 function remove(){
- if(!confirm('Fabriek “'+current.value.name+'” verwijderen? Dit kan niet ongedaan worden gemaakt.'))return
+ if(!confirm(messageText('Fabriek “{name}” verwijderen? Dit kan niet ongedaan worden gemaakt.',{name:current.value.name})))return
  const items=state.value.items.filter(f=>f.id!==state.value.active)
- if(!items.length)items.push(entry(JSON.stringify({version:1,name:'Nieuwe fabriek',nodes:[],edges:[]})))
+ if(!items.length)items.push(entry(JSON.stringify({version:1,name:tr('Nieuwe fabriek'),nodes:[],edges:[]})))
  state.value.routes=state.value.routes?.filter(r=>r.source!==state.value.active&&r.target!==state.value.active)
  Object.assign(state.value,{items,active:items[0].id})
 }
@@ -65,8 +65,8 @@ function remove(){
  </WorldGrid>
  <App :role="world.role" v-else :routes="world.routes??[]" @overview="mapRoute='';gridOpen=true" :world-name="world.name" :progress="world.progress" :status="status" :sites="state.items" :active="state.active" @switch-site="state.active=$event" @map="mapOpen=true" :key="state.active+':'+remoteKey" :raw="current.raw" :error="error" @save="save" @create="create" @remove="remove">
   <template #mode><ModeSwitch :recording="!!live?.recording" @planner="mapOpen=false" @monitor="$emit('dashboard')"/></template><template #profile><slot name="profile"/></template>
-  <button v-if="sync.active.value" class="sync-state" :title="sync.error.value||sync.status.value" @click="sync.stop">{{sync.error.value?tr('Controle mislukt'):sync.mode.value==='auto'?'Autosaves':'Live'}} {{tr('· Stoppen')}}</button>
-  <button class="world-button" @click="$emit('menu')" :aria-label="tr('Profiel en werelden')"><span>◈</span> {{world.name}}{{world.role?' · '+roleNames[world.role]:''}} <b>›</b></button>
+  <button v-if="sync.active.value" class="sync-state" :title="tr(sync.error.value||sync.status.value)" @click="sync.stop">{{sync.error.value?tr('Controle mislukt'):sync.mode.value==='auto'?tr('Autosaves'):tr('Live')}} {{tr('· Stoppen')}}</button>
+  <button class="world-button" @click="$emit('menu')" :aria-label="tr('Profiel en werelden')"><span>◈</span> {{world.name}}{{world.role?' · '+tr(roleNames[world.role]):''}} <b>›</b></button>
   <button class="overview" @click="mapRoute='';gridOpen=true"><Network/>{{tr('Fabrieksoverzicht')}} <b>{{state.items.length}}</b></button>
   <select v-model="state.active" :aria-label="tr('Actieve fabriek')">
    <option v-for="(f,i) in state.items" :key="f.id" :value="f.id">{{i+1}} · {{f.name||tr('Naamloos')}}</option>

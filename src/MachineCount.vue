@@ -2,13 +2,15 @@
 import {computed,ref} from 'vue'
 import {includesMachine,machineTitle,minerGroup} from './machines'
 import {Factory,ListFilter,ChevronRight} from '@lucide/vue'
-import {tr} from './i18n'
+import {language,tr} from './i18n'
 import {recipes} from './model'
 import type {Widget} from './account'
 const props=defineProps<{types?:{name:string,count:number,active:number,paused:number}[],partial?:boolean,widget:Widget}>()
 defineEmits<{inspect:[],filter:[field:'machine'|'state',value:string]}>()
 const open=ref(false)
+const singular=['actieve machine','stilstaande machine','gepauzeerde machine','inactieve machine zonder pauze']
 const statuses=['Actief','Stilstaand','Gepauzeerd','Inactief zonder pauze']
+const plural=['actieve machines','stilstaande machines','gepauzeerde machines','inactieve machines zonder pauze']
 const state=computed(()=>statuses.includes(props.widget.state??'')?props.widget.state!:'Actief')
 const options=computed(()=>[...new Set([...(props.types??[]).map(t=>t.name),...recipes.filter(r=>r.mw>0).map(r=>r.machine),'Miner Mk.2','Miner Mk.3',props.widget.machine].filter((m):m is string=>!!m&&m!==minerGroup))].sort())
 const total=computed(()=>{
@@ -23,7 +25,7 @@ const total=computed(()=>{
   <small><Factory/>{{tr(machineTitle(widget.machine))}}{{partial?tr(' · onvolledig'):''}}</small>
   <button :aria-expanded="open" :aria-label="tr('Filter')" :class="{filtered:widget.machine||state!=='Actief'}" @click="open=!open"><ListFilter/></button>
  </div>
- <button class="inspect" :aria-label="tr('Machines bekijken')+' · '+tr(machineTitle(widget.machine))" :title="tr('Machines bekijken')" @click="$emit('inspect')"><strong>{{types?total.matched+' / '+total.count:'— / —'}} {{tr(state).toLowerCase()}}</strong><ChevronRight/></button>
+ <button class="inspect" :aria-label="tr('Machines bekijken')+' · '+tr(machineTitle(widget.machine))" :title="tr('Machines bekijken')" @click="$emit('inspect')"><strong>{{types?total.matched+' / '+total.count:'— / —'}} {{language==='nl'?state.toLowerCase():tr((total.matched===1?singular:plural)[statuses.indexOf(state)]).toLowerCase()}}</strong><ChevronRight/></button>
  <div v-if="open" class="filters">
   <select :aria-label="tr('Machinetype')" :value="widget.machine||''" @change="$emit('filter','machine',($event.target as HTMLSelectElement).value)">
    <option value="">{{tr('Alle machines')}}</option><option :value="minerGroup">{{tr('Alle miners')}}</option><option v-for="name in options" :key="name">{{name}}</option>

@@ -265,7 +265,7 @@ onUnmounted(()=>{document.removeEventListener('visibilitychange',reset);siteVers
   <small v-if="frame?.offlineAt">{{tr('Laatst bekende positie ·')}} {{new Date(frame.offlineAt).toLocaleString(language)}}</small>
   <small v-if="sites?.offlineAt&&!machines">{{tr('Gebouwen ·')}} {{new Date(sites.offlineAt).toLocaleString(language)}}</small>
   <small v-else-if="siteError&&!sites">{{tr('Gebouwgegevens ontbreken')}}</small>
-  <small v-if="frame&&(frame.missing.length||sites?.missing.length)">{{tr('Geen gegevens voor')}} {{[...frame.missing,...(sites?.missing??[])].map(m=>labels[m]).join(', ')}}</small>
+  <small v-if="frame&&(frame.missing.length||sites?.missing.length)">{{tr('Geen gegevens voor')}} {{[...frame.missing,...(sites?.missing??[])].map(m=>tr(labels[m])).join(', ')}}</small>
   <button class="locate" v-for="p in visible.filter(v=>v.mode==='player')" :key="p.id" @click="pick(p.id);emit('inspect',p)"><LocateFixed/>{{p.name}}</button>
   <select v-if="visible.some(v=>v.mode!=='player')" :aria-label="tr('Voertuig opzoeken')" :value="selected" @change="pick(($event.target as HTMLSelectElement).value,true)">
    <option value="">{{tr('Voertuig opzoeken…')}}</option>
@@ -274,7 +274,7 @@ onUnmounted(()=>{document.removeEventListener('visibilitychange',reset);siteVers
   <div v-if="active" class="info">
    <div class="heading"><b>{{active.name}}</b><button :title="tr('Centreren')" :aria-label="tr('Voertuig centreren')" @click="emit('center',point(active))"><LocateFixed/></button><button :aria-label="tr('Voertuig sluiten')" @click="clear"><X/></button></div>
    <template v-if="active.mode!=='player'">
-   <small>{{tr(label(active))}} · {{active.id.split('-').slice(1).join('-').slice(-6)}} · {{tr(active.state)}} {{active.speed===null?'':' · '+fmt(active.speed)+' km/u'}}</small>
+   <small>{{tr(label(active))}} · {{active.id.split('-').slice(1).join('-').slice(-6)}} · {{tr(active.state)}} {{active.speed===null?'':' · '+fmt(active.speed)+tr(' km/u')}}</small>
    <div class="destination">{{tr('Volgende halte')}} <strong>{{active.next||tr('Onbekend')}}</strong></div>
    <small v-if="active.stops.length">{{active.stops.join(' → ')}}</small>
    </template>
@@ -296,7 +296,7 @@ onUnmounted(()=>{document.removeEventListener('visibilitychange',reset);siteVers
    <h3 v-if="current.recipe">{{current.recipe}}</h3>
    <template v-for="part in [{title:'Productie',items:current.made},{title:'Verbruik',items:current.used}]" :key="part.title">
     <h3 v-if="part.items?.length">{{tr(part.title)}}</h3>
-    <div v-for="row in part.items" :key="row.name" class="cargo">{{row.name}}<b>{{row.rate==null?'—':fmt(row.rate)+' '+transport(row.name).unit}}</b></div>
+    <div v-for="row in part.items" :key="row.name" class="cargo">{{row.name}}<b>{{row.rate==null?'—':fmt(row.rate)+' '+tr(transport(row.name).unit)}}</b></div>
    </template>
    <template v-for="entry in stocks(current)" :key="entry.name">
     <h3>{{tr(entry.name)}}</h3>

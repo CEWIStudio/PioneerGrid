@@ -1,3 +1,4 @@
+import {language,tr} from './i18n'
 import {computed,onUnmounted,ref,shallowRef,type InjectionKey} from 'vue'
 import {api,type Progress,type World} from './account'
 import {headerInfo} from './readSave'
@@ -86,7 +87,7 @@ export function useSync(getProgress:()=>Progress,world:World){
     const merged=withProgress(p,result)
     if(p.tier<0)merged.tier=-1
     if((['tier','milestones','research','alts'] as const).some(key=>JSON.stringify(merged[key])!==JSON.stringify(p[key])))Object.assign(p,merged)
-    status.value='Gecontroleerd om '+new Date().toLocaleTimeString('nl-NL')
+    status.value=tr('Gecontroleerd om ')+new Date().toLocaleTimeString(language.value)
    }
   }catch(e){
    if(epoch===token&&(e as Error).name!=='AbortError')error.value=source==='live'?'Geen bruikbare vrijgaven ontvangen. Controleer of de juiste wereld geladen is en probeer opnieuw.':(e as Error).message

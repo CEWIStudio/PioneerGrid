@@ -53,7 +53,7 @@ const goalTime=(s:number)=>!s?tr('Voldoende'):Number.isFinite(s)?'≈ '+Math.cei
 </script>
 <template>
  <section class="insight" :class="{hero:kind==='assistant'}">
-  <h2><Sparkles v-if="kind==='assistant'"/><TriangleAlert v-if="kind==='warnings'"/>{{tr(title)}}<small v-if="a.offline">Offline</small></h2>
+  <h2><Sparkles v-if="kind==='assistant'"/><TriangleAlert v-if="kind==='warnings'"/>{{tr(title)}}<small v-if="a.offline">{{tr('Offline')}}</small></h2>
   <div class="content">
   <small v-if="!a.d">{{tr('Nog geen meting')}}</small>
   <template v-else-if="kind==='assistant'||kind==='next'">
@@ -61,7 +61,7 @@ const goalTime=(s:number)=>!s?tr('Voldoende'):Number.isFinite(s)?'≈ '+Math.cei
    <button v-if="goal" class="target" @click="$emit('goal',goal.step.id)"><strong>{{goal.step.name}}</strong><ArrowRight/></button>
    <Bottlenecks v-if="kind==='assistant'" :a="a" :key="a.d.session" @locate="$emit('locate',$event)"/>
    <template v-if="goal">
-    <small>Tier {{goal.step.tier}} · {{goalTime(goal.seconds)}} · {{tr('Opslag + team')}}</small>
+    <small>{{tr('Tier')}} {{goal.step.tier}} · {{goalTime(goal.seconds)}} · {{tr('Opslag + team')}}</small>
     <div v-for="r in goal.rows" :key="r.name" class="line">
      {{r.name}}<b :class="{warn:r.need}">{{r.need===null?'—':r.need?fmt(r.need)+' '+tr('nodig'):'✓'}}</b>
     </div>
@@ -97,7 +97,7 @@ const goalTime=(s:number)=>!s?tr('Voldoende'):Number.isFinite(s)?'≈ '+Math.cei
    <small>{{tr('Productie / maximum per product')}}</small>
    <div v-for="p in a.efficiency" :key="p.name">
     <div class="line">{{p.name}}<b :class="{warn:p.pct<80}">{{fmt(p.pct)}}%</b></div>
-    <progress :value="p.pct" max="100"/><small>{{fmt(p.made)}} / {{fmt(p.max)}} {{transport(p.name).unit}}</small>
+    <progress :value="p.pct" max="100"/><small>{{fmt(p.made)}} / {{fmt(p.max)}} {{tr(transport(p.name).unit)}}</small>
    </div>
    <small v-if="!a.efficiency.length">{{tr('Geen productiegegevens')}}</small>
   </template>
@@ -120,7 +120,7 @@ const goalTime=(s:number)=>!s?tr('Voldoende'):Number.isFinite(s)?'≈ '+Math.cei
    <div v-for="v in a.vehicles" :key="v.vehicle">
     <div class="line"><strong>{{v.name}}</strong><span v-if="v.next">→ {{v.next}}</span></div>
     <small>{{tr('Retour')}} {{v.seconds?fmt(v.seconds)+' s':'—'}} · {{tr('Stilstand')}} {{v.stationary==null||a.offline?'—':fmt(v.stationary)+' s'}}</small>
-    <div v-for="f in v.flows" class="line">{{f.name}}<b>{{fmt(f.rate)}} {{transport(f.name).unit}}</b></div>
+    <div v-for="f in v.flows" class="line">{{f.name}}<b>{{fmt(f.rate)}} {{tr(transport(f.name).unit)}}</b></div>
     <small v-if="v.validTrips&&!v.flows?.length" class="warn">{{tr('Geen lossing gemeten')}}</small>
     <small v-if="!v.validTrips">{{tr('Wacht op volledige rit')}}</small>
    </div>
@@ -143,7 +143,7 @@ const goalTime=(s:number)=>!s?tr('Voldoende'):Number.isFinite(s)?'≈ '+Math.cei
    <select v-if="metric" :value="metric" :aria-label="tr('Product')" @change="product=($event.target as HTMLSelectElement).value"><option v-for="name in options" :key="name">{{name}}</option></select>
    <select v-model="minutes" :aria-label="tr('Tijdvak')"><option :value="60">1 h</option><option :value="1440">24 h</option><option :value="10080">7 d</option></select>
    <template v-if="change&&metric">
-    <div class="line">{{fmt(change.first)}} → {{fmt(change.last)}} {{transport(metric).unit}}<b :class="{warn:change.delta<0}">{{change.pct===null?'—':(change.delta>0?'+':'')+fmt(change.pct)+'%'}}</b></div>
+    <div class="line">{{fmt(change.first)}} → {{fmt(change.last)}} {{tr(transport(metric).unit)}}<b :class="{warn:change.delta<0}">{{change.pct===null?'—':(change.delta>0?'+':'')+fmt(change.pct)+'%'}}</b></div>
     <svg viewBox="0 0 300 60" width="100%" aria-hidden="true"><polyline :points="curve" stroke="var(--mint)" stroke-width="2" fill="none"/></svg>
     <small>{{tr('Eerste tot laatste meting')}} · {{fmt(change.span)}} min</small>
    </template>

@@ -40,7 +40,7 @@ const amount=(n:number|null)=>n===null?'—':fmt(n)
  <dialog ref="dialog" class="hub" :aria-label="tr('HUB-mijlpalen')" @close.stop="$emit('close')" @click.self="dialog?.close()">
   <div class="hub-sheet">
    <div class="heading">
-    <div><small>{{demo?session.replace(/ · Demo$/, ''):session}} · {{demo?'Demo':stale?tr('Verbinding onderbroken · laatste meting'):tr('Live via FRM')}} {{!demo&&at?new Date(at).toLocaleTimeString(language):''}}</small>
+    <div><small>{{demo?session.replace(/ · Demo$/, ''):session}} · {{demo?tr('Demo'):stale?tr('Verbinding onderbroken · laatste meting'):tr('Live via FRM')}} {{!demo&&at?new Date(at).toLocaleTimeString(language):''}}</small>
      <h2>{{tr('HUB-mijlpalen')}}</h2></div>
     <button :aria-label="tr('Mijlpalen sluiten')" @click="dialog?.close()"><X/></button>
    </div>

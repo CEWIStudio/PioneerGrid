@@ -80,7 +80,7 @@ function toggle(ids:string[],checked:boolean){
     <button @click="p.tier=-1">{{tr('Vrij plannen')}}</button>
    </div>
    <div class="tabs">
-    <button v-for="name in ['HUB','MAM','Evenementen','Import en live']" :key="name" :aria-pressed="tab===name" @click="tab=name">{{name}}
+    <button v-for="name in ['HUB','MAM','Evenementen','Import en live']" :key="name" :aria-pressed="tab===name" @click="tab=name">{{tr(name)}}
      <small v-if="name==='MAM'">{{amount(mam)}} / {{mam.length}}</small>
      <small v-if="name==='Evenementen'">{{amount(eventItems)}} / {{eventItems.length}}</small>
     </button>

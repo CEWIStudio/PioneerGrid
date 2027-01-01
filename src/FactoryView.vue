@@ -245,7 +245,7 @@ onUnmounted(()=>{stopped=true;clearInterval(timer);worker?.terminate();view?.dis
     <button v-if="layout" @click="layout=undefined;demo=false;origin=initial">{{tr('Terug naar FRM')}}</button>
     <label v-if="saved"><input type="checkbox" v-model="showTiles"> {{tr('Funderingen')}} · {{tiles.length}}</label>
     <label v-if="saved&&showTiles"><input type="checkbox" v-model="hideRoof"> {{tr('Dak verbergen')}}</label>
-    <small v-if="saved">{{tr('Lokale save')}} · {{saved.session===session&&!offline?'FRM':'Snapshot'}}</small>
+    <small v-if="saved">{{tr('Lokale save')}} · {{saved.session===session&&!offline?'FRM':tr('Snapshot')}}</small>
     <details class="model-library shared">
      <summary>{{tr('Gedeelde modellen')}} · {{shared.length}}</summary>
      <small>{{tr('Voor alle ingelogde gebruikers. Gedeelde modellen hebben voorrang op lokale modellen.')}}</small>
@@ -300,11 +300,11 @@ onUnmounted(()=>{stopped=true;clearInterval(timer);worker?.terminate();view?.dis
       <small v-if="current.reason&&current.state==='Inactief'">{{tr(current.reason)}}</small>
       <span>{{current.recipe}}</span>
       <label class="upload">{{tr('GLB voor dit type')}}<input type="file" accept=".glb" :disabled="loading" @change="loadModel($event)"></label>
-      <span v-for="p in current.made" :key="p.name">{{p.name}} · {{p.rate==null?'—':fmt(p.rate)+' '+transport(p.name).unit}}</span>
+      <span v-for="p in current.made" :key="p.name">{{p.name}} · {{p.rate==null?'—':fmt(p.rate)+' '+tr(transport(p.name).unit)}}</span>
       <span v-for="p in current.cargo?.items" :key="p.name">{{p.name}} · {{fmt(p.amount)}}</span>
       <small>X {{fmt(current.x/100)}} · Y {{fmt(current.y/100)}} · Z {{fmt(current.z!/100)}} m</small>
      </template>
-     <template v-else-if="line"><strong>{{tr(line.pipe?'Leiding':line.lift?'Lift':'Transportband')}}</strong><span v-if="!line.pipe">{{line.speed==null?'—':fmt(line.speed)+' st/min'}}</span><small>{{line.id}}</small></template>
+     <template v-else-if="line"><strong>{{tr(line.pipe?'Leiding':line.lift?'Lift':'Transportband')}}</strong><span v-if="!line.pipe">{{line.speed==null?'—':fmt(line.speed)+tr(' st/min')}}</span><small>{{line.id}}</small></template>
      <template v-if="surface">
       <small v-if="current">{{tr('Rotatie')}} · X {{fmt(surface.roll)}}° · Y {{fmt(surface.pitch)}}° · Z {{fmt(current.rotation??0)}}°</small>
       <span>{{surface.material||tr('Standaardmateriaal')}} {{surface.finish}}</span>

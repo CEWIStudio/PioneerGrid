@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {tr} from "./i18n"
+import {transportLabel,tr} from "./i18n"
 import Brand from "./Brand.vue"
 import RouteTransport from './RouteTransport.vue'
 import {computed,ref,watchEffect,nextTick} from 'vue'
@@ -15,7 +15,7 @@ const routes=computed(()=>world.routes??[])
 const result=computed(()=>network(world.items,routes.value,world.progress))
 const ordered=computed(()=>[...result.value.sites.keys()].flatMap(id=>routes.value.filter(r=>r.target===id)))
 const site=(id:string)=>result.value.sites.get(id)
-const name=(id:string)=>world.items.find(f=>f.id===id)?.name||'Naamloos'
+const name=(id:string)=>world.items.find(f=>f.id===id)?.name||tr('Naamloos')
 const rate=(id:string)=>result.value.rates.get(id)??0
 const selected=ref(props.initialRoute??'')
 const trip=(id:string)=>result.value.transportPlans.get(id)
@@ -54,7 +54,7 @@ watchEffect(()=>{
   const t=trip(r.id)
   const color=t?.limited?'#ff6767':t?.capacity===null||t?.locked?'#ffbf6a':amount?'#66dec5':'#9baec5'
   return {id:r.id,source:r.source,target:r.target,sourceHandle:'out-'+r.item,targetHandle:'in-'+r.item,
-   type:'freight',data:{color,name:t?.name,rate:fmt(amount)+' / '+(t?.capacity==null?'?':fmt(t.capacity))+' '+transport(r.item).unit},
+   type:'freight',data:{color,name:transportLabel(t?.name),rate:fmt(amount)+' / '+(t?.capacity==null?'?':fmt(t.capacity))+' '+tr(transport(r.item).unit)},
    animated:amount>0,style:{stroke:color,strokeWidth:selected.value===r.id?3.5:2.5}}
  })
 })
@@ -65,15 +65,15 @@ watchEffect(()=>{
 <div class="layout">
 <aside>
  <button @click="$emit('open',world.active)"><ArrowLeft/>{{tr('Terug naar de fabriek')}}</button>
- <button v-if="world.role!=='viewer'" class="accent" @click="$emit('create',JSON.stringify({version:1,name:'Fabriek '+(world.items.length+1),nodes:[],edges:[]}))"><Plus/>{{tr('Nieuwe fabriek')}}</button>
+ <button v-if="world.role!=='viewer'" class="accent" @click="$emit('create',JSON.stringify({version:1,name:tr('Fabriek ')+(world.items.length+1),nodes:[],edges:[]}))"><Plus/>{{tr('Nieuwe fabriek')}}</button>
  <h2>{{tr('Transport')}} <small>{{routes.length}}</small></h2>
  <small>{{tr('Sleep van een')}} <b>{{tr('uitgang rechts')}}</b> {{tr('naar de')}} <span>{{tr('ingang links')}}</span> {{tr('van hetzelfde product. Laat die ingang in de fabriek vrij. Terugkoppelingen zijn niet mogelijk.')}}</small>
  <small v-if="routes.length">{{tr('Bij gedeeld aanbod krijgen de bovenste routes voorrang. Op de lijn staat doorvoer / capaciteit. Klik erop om het vervoer te kiezen.')}}</small>
  <div v-for="r in ordered" :key="r.id" class="route" :class="{chosen:selected===r.id,blocked:trip(r.id)?.limited}">
- <button @click="selected=selected===r.id?'':r.id"><strong>{{r.item}}</strong><small>{{name(r.source)}} → {{name(r.target)}}</small><small>{{trip(r.id)?.name}}<template v-if="trip(r.id)?.vehicle&&trip(r.id)?.timing.minutes"> · {{trip(r.id)?.timing.source}} {{fmt(trip(r.id)!.timing.minutes!)}} min</template></small><b :class="{empty:trip(r.id)?.limited}">{{fmt(rate(r.id))}} {{transport(r.item).unit}} {{trip(r.id)?.limited?tr('· Knelpunt'):trip(r.id)?.capacity===null?tr('· Tijd nodig'):''}}</b></button>
+ <button @click="selected=selected===r.id?'':r.id"><strong>{{r.item}}</strong><small>{{name(r.source)}} → {{name(r.target)}}</small><small>{{transportLabel(trip(r.id)?.name)}}<template v-if="trip(r.id)?.vehicle&&trip(r.id)?.timing.minutes"> · {{tr(trip(r.id)?.timing.source)}} {{fmt(trip(r.id)!.timing.minutes!)}} min</template></small><b :class="{empty:trip(r.id)?.limited}">{{fmt(rate(r.id))}} {{tr(transport(r.item).unit)}} {{trip(r.id)?.limited?tr('· Knelpunt'):trip(r.id)?.capacity===null?tr('· Tijd nodig'):''}}</b></button>
  <div v-if="selected===r.id&&world.role!=='viewer'" class="edit">
  <RouteTransport v-if="trip(r.id)" :route="r" :world="world" :trip="trip(r.id)!" @map="$emit('map',$event,r.id)"/>
- <label>{{tr('Limiet in')}} {{transport(r.item).unit}}<input type="number" min="0" step="any" :placeholder="tr('Automatisch')" :value="r.limit" @change="e=>{const el=e.target as HTMLInputElement;if(el.validity.valid)r.limit=el.value?el.valueAsNumber:undefined;else el.value=String(r.limit??'')}"></label>
+ <label>{{tr('Limiet in')}} {{tr(transport(r.item).unit)}}<input type="number" min="0" step="any" :placeholder="tr('Automatisch')" :value="r.limit" @change="e=>{const el=e.target as HTMLInputElement;if(el.validity.valid)r.limit=el.value?el.valueAsNumber:undefined;else el.value=String(r.limit??'')}"></label>
  <button @click="world.routes=routes.filter(x=>x.id!==r.id)"><Trash2/>{{tr('Route verwijderen')}}</button></div>
  </div>
 </aside>
@@ -97,11 +97,11 @@ watchEffect(()=>{
  <div v-if="ports(id,out).length" class="sub">{{out?tr('Uitvoer · vrij'):tr('Invoer · binnen')}} <small>{{out?tr('van totaal'):tr('van benodigd')}}</small></div>
  <div v-for="p in ports(id,out)" :key="p.item" class="socket">
  <Handle :type="out?'source':'target'" :id="(out?'out-':'in-')+p.item" :position="out?Position.Right:Position.Left"/>
- <img :src="icon(p.item)" alt=""><div>{{p.item}}<small v-if="!out&&p.left>1e-6" class="empty">{{tr('Tekort')}} {{fmt(p.left)}} {{transport(p.item).unit}}</small></div>
- <strong :class="{received:!out}">{{fmt(out?p.left:p.total-p.left)}}</strong><small>/ {{fmt(p.total)}} {{transport(p.item).unit}}</small>
+ <img :src="icon(p.item)" alt=""><div>{{p.item}}<small v-if="!out&&p.left>1e-6" class="empty">{{tr('Tekort')}} {{fmt(p.left)}} {{tr(transport(p.item).unit)}}</small></div>
+ <strong :class="{received:!out}">{{fmt(out?p.left:p.total-p.left)}}</strong><small>/ {{fmt(p.total)}} {{tr(transport(p.item).unit)}}</small>
  </div></template>
  <div v-for="r in ordered.filter(r=>r.source===id)" :key="r.id" class="dispatch">
- <button class="nodrag" @dblclick.stop @click.stop="inspect(r.id)"><span>{{tr('UIT →')}} {{name(r.target)}}</span><b>{{r.item}} · {{fmt(rate(r.id))}} {{transport(r.item).unit}}</b></button>
+ <button class="nodrag" @dblclick.stop @click.stop="inspect(r.id)"><span>{{tr('UIT →')}} {{name(r.target)}}</span><b>{{r.item}} · {{fmt(rate(r.id))}} {{tr(transport(r.item).unit)}}</b></button>
  </div>
  </div>
 </template>
