@@ -24,6 +24,9 @@ map-source.json
 .env
 .env.*
 !.env.example
+# Keep host-specific Compose files local. The shared stack uses compose.yaml.
+/compose.*.yaml
+/compose.*.yml
 *.log
 /data/
 /keys/
